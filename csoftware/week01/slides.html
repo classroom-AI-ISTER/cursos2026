@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Calidad de Software — Semana 01</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/night.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/styles/atom-one-dark.min.css">
+  <style>
+    :root { --ister-orange: #e67e22; }
+    .reveal h1, .reveal h2 { color: var(--ister-orange); }
+    .reveal h3 { color: #7ec8e3; }
+    .orange { color: var(--ister-orange); }
+    .badge-tag { background:var(--ister-orange); color:#fff; padding:3px 12px; border-radius:20px; font-size:0.65em; }
+    .card-slide { background:rgba(255,255,255,0.05); border-left:4px solid var(--ister-orange); border-radius:8px; padding:0.6em 1em; margin:0.4em 0; text-align:left; }
+    .v-card { background:rgba(255,255,255,0.07); border-radius:10px; padding:1em; }
+    .two-col { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+    .three-col { display:grid; grid-template-columns:1fr 1fr 1fr; gap:0.8rem; }
+    .reveal pre { font-size:0.7em; }
+  </style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+<section>
+  <p class="badge-tag">ISTER 2026-1 &nbsp;|&nbsp; Semana 01</p>
+  <h1 style="font-size:1.7em; margin-top:0.5em;">Conceptos Fundamentales<br><span style="color:#fff">de Calidad de Software</span></h1>
+  <h3 style="font-size:0.9em; color:rgba(255,255,255,0.6);">Ing. Juan Minango, PhD</h3>
+  <p style="font-size:0.65em; opacity:0.5; margin-top:2em;">Sistemas y Gestión de Data &nbsp;|&nbsp; Tercer Nivel &nbsp;|&nbsp; 2026-1</p>
+</section>
+
+<section>
+  <h2>🎯 Objetivos</h2>
+  <div class="card-slide">📌 Definir el concepto de calidad de software desde múltiples perspectivas</div>
+  <div class="card-slide">📌 Identificar las dimensiones de la calidad: del proceso y del producto</div>
+  <div class="card-slide">📌 Reconocer los modelos de calidad de McCall y Boehm</div>
+  <div class="card-slide">📌 Aplicar métricas básicas de calidad de código en Python</div>
+</section>
+
+<section>
+  <h2>¿Qué es la Calidad de Software?</h2>
+  <p style="font-size:0.82em;">La <strong class="orange">calidad del software</strong> es el grado en que un sistema, componente o proceso cumple con los requisitos especificados y satisface las necesidades del usuario o cliente.</p>
+  <div class="two-col" style="margin-top:0.8em; font-size:0.72em;">
+    <div class="v-card">
+      <h3 style="font-size:0.85em;">Perspectiva del usuario</h3>
+      <ul><li>¿El software hace lo que necesito?</li><li>¿Es fácil de usar?</li><li>¿Es confiable y rápido?</li><li>¿Cumple mis expectativas?</li></ul>
+    </div>
+    <div class="v-card">
+      <h3 style="font-size:0.85em;">Perspectiva del desarrollador</h3>
+      <ul><li>¿El código es legible y mantenible?</li><li>¿Está bien estructurado?</li><li>¿Tiene cobertura de pruebas?</li><li>¿Sigue estándares?</li></ul>
+    </div>
+  </div>
+  <div class="card-slide" style="font-size:0.72em; margin-top:0.6em;">
+    <strong>IEEE Std 610:</strong> "La totalidad de características de un producto de software que influyen en su capacidad de satisfacer necesidades explícitas o implícitas"
+  </div>
+</section>
+
+<section>
+  <h2>📐 Modelo de McCall (1977)</h2>
+  <p style="font-size:0.8em;">McCall propone <strong class="orange">11 factores de calidad</strong> agrupados en 3 perspectivas:</p>
+  <div class="three-col" style="font-size:0.68em; margin-top:0.6em;">
+    <div class="v-card" style="border-top:3px solid #27ae60;">
+      <strong style="color:#27ae60;">Operación del Producto</strong>
+      <ul><li>Corrección (Correctness)</li><li>Fiabilidad (Reliability)</li><li>Eficiencia (Efficiency)</li><li>Integridad (Integrity)</li><li>Usabilidad (Usability)</li></ul>
+    </div>
+    <div class="v-card" style="border-top:3px solid var(--ister-orange);">
+      <strong style="color:var(--ister-orange);">Revisión del Producto</strong>
+      <ul><li>Mantenibilidad</li><li>Flexibilidad</li><li>Testabilidad</li></ul>
+    </div>
+    <div class="v-card" style="border-top:3px solid #2980b9;">
+      <strong style="color:#2980b9;">Transición del Producto</strong>
+      <ul><li>Portabilidad</li><li>Reusabilidad</li><li>Interoperabilidad</li></ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>🏗 Modelo de Boehm (1978)</h2>
+  <p style="font-size:0.8em;">Boehm propone una jerarquía de calidad con <strong class="orange">características de alto, medio e inferior nivel</strong>:</p>
+  <div class="card-slide" style="font-size:0.72em;"><strong class="orange">Nivel Alto:</strong> Portabilidad, Utilidad general, Mantenibilidad</div>
+  <div class="card-slide" style="font-size:0.72em;"><strong>Nivel Medio:</strong> Independencia del dispositivo, Autocontenido, Precisión, Completitud, Consistencia, Legibilidad del código, Augmentabilidad</div>
+  <div class="card-slide" style="font-size:0.72em;"><strong>Primitivas:</strong> Independencia de máquina, Fiabilidad, Eficiencia, Comprensibilidad humana, Testeabilidad, Modificabilidad</div>
+  <p style="font-size:0.7em; margin-top:0.6em; opacity:0.8;">→ Diferencia clave vs McCall: Boehm incluye la <em>utilidad general</em> como atributo de primer nivel</p>
+</section>
+
+<section>
+  <h2>📊 Calidad del Proceso vs Calidad del Producto</h2>
+  <div class="two-col" style="font-size:0.72em;">
+    <div class="v-card">
+      <h3 style="font-size:0.85em;">Calidad del Proceso</h3>
+      <div class="card-slide">Metodologías (Scrum, XP, Kanban)</div>
+      <div class="card-slide">Revisiones de código (Code Review)</div>
+      <div class="card-slide">Integración Continua (CI/CD)</div>
+      <div class="card-slide">Documentación del proceso</div>
+      <div class="card-slide">Capacitación del equipo</div>
+      <p style="margin-top:0.5em; font-size:0.9em;"><em>Un buen proceso tiende a producir un buen producto</em></p>
+    </div>
+    <div class="v-card">
+      <h3 style="font-size:0.85em;">Calidad del Producto</h3>
+      <div class="card-slide">Funcionalidad correcta</div>
+      <div class="card-slide">Rendimiento y eficiencia</div>
+      <div class="card-slide">Seguridad y confiabilidad</div>
+      <div class="card-slide">Usabilidad e interfaz</div>
+      <div class="card-slide">Mantenibilidad del código</div>
+      <p style="margin-top:0.5em; font-size:0.9em;"><em>Medible mediante métricas y pruebas</em></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>📏 Métricas Básicas de Calidad</h2>
+  <div class="two-col" style="font-size:0.72em;">
+    <div>
+      <h3 style="font-size:0.85em;">Métricas de código</h3>
+      <div class="card-slide"><strong>LOC:</strong> Líneas de código (Lines of Code)</div>
+      <div class="card-slide"><strong>CC:</strong> Complejidad ciclomática de McCabe</div>
+      <div class="card-slide"><strong>Cobertura:</strong> % de código cubierto por pruebas</div>
+      <div class="card-slide"><strong>Duplicación:</strong> % de código duplicado</div>
+    </div>
+    <div>
+      <h3 style="font-size:0.85em;">Métricas de proceso</h3>
+      <div class="card-slide"><strong>Densidad de defectos:</strong> bugs / KLOC</div>
+      <div class="card-slide"><strong>MTBF:</strong> Mean Time Between Failures</div>
+      <div class="card-slide"><strong>Velocidad:</strong> story points por sprint</div>
+      <div class="card-slide"><strong>Tiempo de resolución</strong> de bugs</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>🐍 Métricas en Python</h2>
+  <pre><code class="language-python">import ast, math
+
+def contar_loc(codigo):
+    """Contar líneas de código no vacías y no comentarios"""
+    lineas = codigo.strip().split('\n')
+    return sum(1 for l in lineas if l.strip() and not l.strip().startswith('#'))
+
+def complejidad_ciclomatica(codigo):
+    """Calcular CC básica: 1 + decisiones lógicas"""
+    palabras_decision = ['if', 'elif', 'for', 'while', 'and', 'or', 'except']
+    cc = 1
+    for linea in codigo.split('\n'):
+        for palabra in palabras_decision:
+            if f' {palabra} ' in linea or linea.strip().startswith(palabra):
+                cc += 1
+    return cc
+
+# Ejemplo
+codigo_ejemplo = """
+def calcular_descuento(precio, cliente_vip):
+    if precio > 100:
+        if cliente_vip:
+            return precio * 0.8
+        else:
+            return precio * 0.9
+    return precio
+"""
+print(f"LOC: {contar_loc(codigo_ejemplo)}")
+print(f"CC:  {complejidad_ciclomatica(codigo_ejemplo)}")</code></pre>
+</section>
+
+<section>
+  <h2>📝 Resumen</h2>
+  <div class="card-slide">✔ La calidad del software considera perspectivas del usuario, del desarrollador y del negocio</div>
+  <div class="card-slide">✔ <strong class="orange">Modelo McCall:</strong> 11 factores agrupados en Operación, Revisión y Transición</div>
+  <div class="card-slide">✔ <strong class="orange">Modelo Boehm:</strong> jerarquía de características con portabilidad, utilidad y mantenibilidad</div>
+  <div class="card-slide">✔ Calidad del <strong>proceso</strong> y calidad del <strong>producto</strong> son complementarias</div>
+  <div class="card-slide">✔ Las métricas (LOC, CC, cobertura) permiten medir la calidad objetivamente</div>
+  <p style="font-size:0.7em; opacity:0.6; margin-top:1em;">💻 <strong>Próximo:</strong> Taller — Script Python que evalúa métricas básicas de código</p>
+</section>
+
+</div></div>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/highlight/highlight.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes/notes.js"></script>
+<script>Reveal.initialize({ hash:true, slideNumber:'c/t', transition:'slide', plugins:[RevealHighlight,RevealNotes] });</script>
+</body>
+</html>

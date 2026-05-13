@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Machine Learning — Semana 06 — K-Nearest Neighbors</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/night.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/styles/atom-one-dark.min.css">
+  <style>
+    :root { --ister-orange: #e67e22; }
+    .reveal h1, .reveal h2 { color: var(--ister-orange); }
+    .reveal h3 { color: #7ec8e3; }
+    .orange { color: var(--ister-orange); }
+    .badge-tag { background:var(--ister-orange); color:#fff; padding:3px 12px; border-radius:20px; font-size:0.65em; }
+    .card-slide { background:rgba(255,255,255,0.05); border-left:4px solid var(--ister-orange); border-radius:8px; padding:0.6em 1em; margin:0.4em 0; text-align:left; }
+    .v-card { background:rgba(255,255,255,0.07); border-radius:10px; padding:1em; }
+    .two-col { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+    .reveal pre { font-size:0.68em; }
+  </style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+<section>
+  <p class="badge-tag">ISTER 2026-1 &nbsp;|&nbsp; Semana 06</p>
+  <h1 style="font-size:1.7em; margin-top:0.5em;">K-Nearest<br><span style="color:#fff">Neighbors (K-NN)</span></h1>
+  <h3 style="font-size:0.9em; color:rgba(255,255,255,0.6);">Distancias · Elección de K · Clasificación y Regresión</h3>
+  <p style="font-size:0.65em; opacity:0.5; margin-top:2em;">Ing. Juan Minango, PhD &nbsp;|&nbsp; Machine Learning &nbsp;|&nbsp; 2026-1</p>
+</section>
+
+<section>
+  <h2>🎯 Objetivos</h2>
+  <div class="card-slide">📌 Comprender el algoritmo K-NN: "dime con quién andas y te diré quién eres"</div>
+  <div class="card-slide">📌 Conocer las métricas de distancia: Euclidiana, Manhattan, Minkowski</div>
+  <div class="card-slide">📌 Elegir el K óptimo y entender la maldición de la dimensionalidad</div>
+  <div class="card-slide">📌 Implementar KNeighborsClassifier y compararlo con SVM</div>
+</section>
+
+<section>
+  <h2>🤝 ¿Cómo funciona K-NN?</h2>
+  <p style="font-size:0.82em;"><strong class="orange">K-NN</strong> es un algoritmo perezoso (lazy learning): NO entrena un modelo, simplemente memoriza todo el dataset y clasifica por votación de los K vecinos más cercanos.</p>
+  <div class="card-slide" style="font-size:0.72em;"><strong>Paso 1:</strong> Calcular la distancia del punto nuevo a TODOS los puntos del training set</div>
+  <div class="card-slide" style="font-size:0.72em;"><strong>Paso 2:</strong> Seleccionar los K puntos más cercanos (vecinos)</div>
+  <div class="card-slide" style="font-size:0.72em;"><strong>Paso 3:</strong> Clasificación: voto mayoritario de los K vecinos. Regresión: promedio de sus valores</div>
+  <div class="two-col" style="font-size:0.7em; margin-top:0.5em;">
+    <div class="v-card">
+      <strong>✅ Ventajas</strong>
+      <div class="card-slide">Sin suposiciones sobre distribución</div>
+      <div class="card-slide">Fácil de entender e implementar</div>
+      <div class="card-slide">Naturalmente multiclase</div>
+    </div>
+    <div class="v-card">
+      <strong>❌ Desventajas</strong>
+      <div class="card-slide">Lento en predicción O(n·d)</div>
+      <div class="card-slide">Alta memoria (guarda todo el dataset)</div>
+      <div class="card-slide">Afectado por la escala de features</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>📏 Métricas de Distancia</h2>
+  <div class="two-col" style="font-size:0.72em; margin-top:0.3em;">
+    <div>
+      <div class="card-slide"><strong class="orange">Euclidiana (p=2):</strong><br><code>d = √(Σ(xᵢ-yᵢ)²)</code><br>La distancia "en línea recta". La más común y default en sklearn.</div>
+      <div class="card-slide"><strong class="orange">Manhattan (p=1):</strong><br><code>d = Σ|xᵢ-yᵢ|</code><br>Distancia en cuadrícula (como caminar por calles). Mejor con alta dimensionalidad.</div>
+      <div class="card-slide"><strong class="orange">Minkowski (p):</strong><br><code>d = (Σ|xᵢ-yᵢ|ᵖ)^(1/p)</code><br>Generalización: p=1→Manhattan, p=2→Euclidiana</div>
+    </div>
+    <div class="v-card">
+      <h3 style="font-size:0.85em;">Elegir la distancia</h3>
+      <div class="card-slide">Euclidiana: datos continuos, pocas dimensiones</div>
+      <div class="card-slide">Manhattan: datos de alta dimensión o con outliers</div>
+      <div class="card-slide">Siempre normalizar antes (StandardScaler)</div>
+      <p style="font-size:0.85em; margin-top:0.5em;"><strong>La maldición de la dimensionalidad:</strong> con muchas features, todas las distancias tienden a ser iguales → K-NN pierde efectividad. Usar PCA antes.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>🎯 Elegir K óptimo</h2>
+  <p style="font-size:0.8em;">El valor de <strong class="orange">K</strong> es el hiperparámetro más importante en K-NN:</p>
+  <div class="card-slide" style="font-size:0.72em;"><strong class="orange">K pequeño (K=1):</strong> El modelo memoriza el training set. Alta varianza, overfitting. Frontera de decisión muy irregular.</div>
+  <div class="card-slide" style="font-size:0.72em;"><strong class="orange">K grande (K=n):</strong> La predicción siempre es la clase mayoritaria. Alto sesgo, underfitting.</div>
+  <div class="card-slide" style="font-size:0.72em;"><strong class="orange">Regla práctica:</strong> K ≈ √n (raíz cuadrada del número de muestras). Para n=150 → K≈12. Usar siempre K impar en problemas binarios.</div>
+  <div class="card-slide" style="font-size:0.72em;"><strong class="orange">Mejor práctica:</strong> Validación cruzada para probar K de 1 a 20 y elegir el de mejor accuracy.</div>
+</section>
+
+<section>
+  <h2>🐍 K-NN en Python</h2>
+  <pre><code class="language-python">from sklearn.neighbors import KNeighborsClassifier
+from sklearn.datasets import load_iris
+from sklearn.model_selection import train_test_split, cross_val_score
+from sklearn.preprocessing import StandardScaler
+import matplotlib.pyplot as plt
+import numpy as np
+
+iris = load_iris()
+X, y = iris.data, iris.target
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42, stratify=y)
+
+scaler = StandardScaler()
+X_train_sc = scaler.fit_transform(X_train)
+X_test_sc  = scaler.transform(X_test)
+
+# Curva de K
+ks = range(1, 21)
+scores = []
+for k in ks:
+    knn = KNeighborsClassifier(n_neighbors=k)
+    score = cross_val_score(knn, X_train_sc, y_train, cv=5).mean()
+    scores.append(score)
+
+mejor_k = ks[np.argmax(scores)]
+print(f"Mejor K: {mejor_k} | CV Accuracy: {max(scores):.4f}")
+
+# Modelo final
+knn_final = KNeighborsClassifier(n_neighbors=mejor_k, weights='distance')
+knn_final.fit(X_train_sc, y_train)
+print(f"Test Accuracy: {knn_final.score(X_test_sc, y_test):.4f}")</code></pre>
+</section>
+
+<section>
+  <h2>📝 Resumen</h2>
+  <div class="card-slide">✔ K-NN es un algoritmo lazy: no entrena, memoriza y clasifica por votación de vecinos</div>
+  <div class="card-slide">✔ <strong class="orange">Distancia Euclidiana</strong>: la más común. Manhattan es mejor con alta dimensionalidad.</div>
+  <div class="card-slide">✔ <strong class="orange">K pequeño</strong>: overfitting | <strong class="orange">K grande</strong>: underfitting | K óptimo: validación cruzada</div>
+  <div class="card-slide">✔ Siempre normalizar antes de aplicar K-NN (sensible a la escala)</div>
+  <div class="card-slide">✔ La maldición de la dimensionalidad afecta K-NN en espacios de alta dimensión → usar PCA</div>
+  <p style="font-size:0.7em; opacity:0.6; margin-top:1em;">💻 <strong>Próximo:</strong> Taller — K-NN con curva de K óptimo + comparativa con SVM + K-NN para regresión</p>
+</section>
+
+</div></div>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/highlight/highlight.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes/notes.js"></script>
+<script>Reveal.initialize({ hash:true, slideNumber:'c/t', transition:'slide', plugins:[RevealHighlight,RevealNotes] });</script>
+</body>
+</html>

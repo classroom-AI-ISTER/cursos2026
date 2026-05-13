@@ -1,0 +1,238 @@
+﻿<!DOCTYPE html>
+<html lang="es" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calidad de Software — Taller Semana 03</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/styles/atom-one-dark.min.css">
+  <link rel="stylesheet" href="../../assets/css/shared.css">
+</head>
+<body>
+<script src="../../assets/js/auth.js"></script>
+<script>checkAuth('csoftware', '../login.html');</script>
+<nav class="navbar navbar-dark navbar-ister px-3 sticky-top">
+  <a class="navbar-brand" href="../../index.html">🏛 ISTER</a>
+  <span class="course-title ms-2">✅ Calidad de Software</span>
+  <div class="ms-auto d-flex gap-2">
+    <button id="darkModeToggle" class="btn btn-sm btn-outline-light"><i id="themeIcon" class="bi bi-sun-fill"></i></button>
+    <button class="btn btn-sm btn-outline-danger" onclick="logout('csoftware','../login.html')"><i class="bi bi-box-arrow-right"></i></button>
+  </div>
+</nav>
+<div class="d-flex">
+  <nav class="sidebar bg-dark sidebar-nav">
+    <div class="nav-section">Navegación</div>
+    <a class="nav-link" href="../home.html"><i class="bi bi-house-fill"></i> Inicio</a>
+    <div class="nav-section mt-2">Semanas</div>
+    <div><a class="nav-link week-toggle" data-bs-toggle="collapse" data-bs-target="#sem1"><i class="bi bi-calendar-week"></i> Semana 01</a>
+      <div class="collapse" id="sem1"><a class="nav-link week-sub" href="../week01/page.html"><i class="bi bi-easel2"></i> Material</a><a class="nav-link week-sub" href="../week01/lab.html"><i class="bi bi-terminal"></i> Taller</a></div>
+    </div>
+    <div><a class="nav-link week-toggle" data-bs-toggle="collapse" data-bs-target="#sem2"><i class="bi bi-calendar-week"></i> Semana 02</a>
+      <div class="collapse" id="sem2"><a class="nav-link week-sub" href="../week02/page.html"><i class="bi bi-easel2"></i> Material</a><a class="nav-link week-sub" href="../week02/lab.html"><i class="bi bi-terminal"></i> Taller</a></div>
+    </div>
+    <div><a class="nav-link week-toggle" data-bs-toggle="collapse" data-bs-target="#sem3" aria-expanded="true"><i class="bi bi-calendar-week"></i> Semana 03</a>
+      <div class="collapse show" id="sem3"><a class="nav-link week-sub" href="page.html"><i class="bi bi-easel2"></i> Material</a><a class="nav-link week-sub active" href="lab.html"><i class="bi bi-terminal"></i> Taller</a></div>
+    </div>
+    <div><a class="nav-link week-toggle" data-bs-toggle="collapse" data-bs-target="#sem4"><i class="bi bi-calendar-week"></i> Semana 04</a>
+      <div class="collapse" id="sem4"><a class="nav-link week-sub" href="../week04/page.html"><i class="bi bi-easel2"></i> Material</a><a class="nav-link week-sub" href="../week04/lab.html"><i class="bi bi-terminal"></i> Taller</a></div>
+    </div>
+    <div><a class="nav-link week-toggle" data-bs-toggle="collapse" data-bs-target="#sem5"><i class="bi bi-calendar-week"></i> Semana 05</a>
+      <div class="collapse" id="sem5"><a class="nav-link week-sub" href="../week05/page.html"><i class="bi bi-easel2"></i> Material</a><a class="nav-link week-sub" href="../week05/lab.html"><i class="bi bi-terminal"></i> Taller</a></div>
+    </div>
+    <div><a class="nav-link week-toggle" data-bs-toggle="collapse" data-bs-target="#sem6"><i class="bi bi-calendar-week"></i> Semana 06</a>
+      <div class="collapse" id="sem6"><a class="nav-link week-sub" href="../week06/page.html"><i class="bi bi-easel2"></i> Material</a><a class="nav-link week-sub" href="../week06/lab.html"><i class="bi bi-terminal"></i> Taller</a></div>
+    </div>
+    <div><a class="nav-link week-toggle" data-bs-toggle="collapse" data-bs-target="#sem7"><i class="bi bi-calendar-week"></i> Semana 07</a>
+      <div class="collapse" id="sem7"><a class="nav-link week-sub" href="../week07/page.html"><i class="bi bi-easel2"></i> Material</a><a class="nav-link week-sub" href="../week07/lab.html"><i class="bi bi-terminal"></i> Taller</a></div>
+    </div>  
+  </nav>
+  <main class="main-content">
+    <nav aria-label="breadcrumb" class="breadcrumb-bar">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="../home.html">✅ Calidad de Software</a></li>
+        <li class="breadcrumb-item"><a href="page.html">🗓 Semana 03</a></li>
+        <li class="breadcrumb-item active">💻 Taller Práctico</li>
+      </ol>
+    </nav>
+    <div class="week-header">
+      <h1>💻 Taller 03 — Suite de Pruebas Unitarias con unittest</h1>
+      <p class="subtitle">Semana 03 &nbsp;|&nbsp; Calidad de Software &nbsp;|&nbsp; Duración estimada: 60 minutos</p>
+    </div>
+    <div class="row g-3 mb-4">
+      <div class="col-md-3"><div class="section-card text-center" style="padding:1rem;"><div style="font-size:1.8rem;">🎯</div><div class="small fw-bold mt-1">Objetivo</div><div class="small opacity-75">Escribir pruebas unitarias completas con unittest</div></div></div>
+      <div class="col-md-3"><div class="section-card text-center" style="padding:1rem;"><div style="font-size:1.8rem;">🐍</div><div class="small fw-bold mt-1">Lenguaje</div><div class="small opacity-75">Python 3.x</div></div></div>
+      <div class="col-md-3"><div class="section-card text-center" style="padding:1rem;"><div style="font-size:1.8rem;">📦</div><div class="small fw-bold mt-1">Librerías</div><div class="small opacity-75">unittest (stdlib)</div></div></div>
+      <div class="col-md-3"><div class="section-card text-center" style="padding:1rem;"><div style="font-size:1.8rem;">⏱</div><div class="small fw-bold mt-1">Duración</div><div class="small opacity-75">60 minutos</div></div></div>
+    </div>
+
+    <div class="lab-step">
+      <h5>Paso 1 — El sistema a probar: gestión de estudiantes</h5>
+      <div style="position:relative;">
+        <button class="copy-btn btn btn-secondary" onclick="copyCode(this)">📋 Copiar</button>
+        <pre class="code-block"><code class="language-python">class Estudiante:
+    """Representa a un estudiante con notas y cálculo de promedios."""
+
+    def __init__(self, nombre: str, cedula: str):
+        if not nombre or not nombre.strip():
+            raise ValueError("El nombre no puede estar vacío")
+        if not cedula or len(cedula) != 10 or not cedula.isdigit():
+            raise ValueError("La cédula debe tener exactamente 10 dígitos")
+        self.nombre = nombre.strip()
+        self.cedula = cedula
+        self.notas: list[float] = []
+
+    def agregar_nota(self, nota: float) -> None:
+        if not 0 <= nota <= 10:
+            raise ValueError(f"La nota {nota} debe estar entre 0 y 10")
+        self.notas.append(nota)
+
+    def calcular_promedio(self) -> float:
+        if not self.notas:
+            raise ValueError("No hay notas registradas")
+        return sum(self.notas) / len(self.notas)
+
+    def aprobo(self) -> bool:
+        return self.calcular_promedio() >= 7.0
+
+    def estado(self) -> str:
+        prom = self.calcular_promedio()
+        if prom >= 9: return "Excelente"
+        if prom >= 7: return "Aprobado"
+        if prom >= 4: return "A recuperación"
+        return "Reprobado"
+
+print("✅ Clase Estudiante definida correctamente")</code></pre>
+      </div>
+    </div>
+
+    <div class="lab-step">
+      <h5>Paso 2 — Suite de pruebas unitarias completa</h5>
+      <div style="position:relative;">
+        <button class="copy-btn btn btn-secondary" onclick="copyCode(this)">📋 Copiar</button>
+        <pre class="code-block"><code class="language-python">import unittest
+
+class TestEstudiante(unittest.TestCase):
+
+    def setUp(self):
+        """Se ejecuta antes de cada prueba — crea objetos frescos"""
+        self.est = Estudiante("Juan Pérez", "1234567890")
+
+    # ---- Pruebas del constructor ----
+    def test_crear_estudiante_valido(self):
+        self.assertEqual(self.est.nombre, "Juan Pérez")
+        self.assertEqual(self.est.cedula, "1234567890")
+        self.assertEqual(self.est.notas, [])
+
+    def test_nombre_vacio_lanza_error(self):
+        with self.assertRaises(ValueError):
+            Estudiante("", "1234567890")
+
+    def test_nombre_solo_espacios_lanza_error(self):
+        with self.assertRaises(ValueError):
+            Estudiante("   ", "1234567890")
+
+    def test_cedula_invalida_lanza_error(self):
+        with self.assertRaises(ValueError):
+            Estudiante("Ana", "12345")          # muy corta
+        with self.assertRaises(ValueError):
+            Estudiante("Ana", "12345ABCDE")     # no es número
+
+    # ---- Pruebas de agregar_nota ----
+    def test_agregar_nota_valida(self):
+        self.est.agregar_nota(8.5)
+        self.assertIn(8.5, self.est.notas)
+
+    def test_agregar_nota_minima(self):
+        self.est.agregar_nota(0)
+        self.assertEqual(self.est.notas[0], 0)
+
+    def test_agregar_nota_maxima(self):
+        self.est.agregar_nota(10)
+        self.assertEqual(self.est.notas[0], 10)
+
+    def test_nota_fuera_de_rango_lanza_error(self):
+        with self.assertRaises(ValueError):
+            self.est.agregar_nota(10.1)
+        with self.assertRaises(ValueError):
+            self.est.agregar_nota(-0.1)
+
+    # ---- Pruebas del promedio ----
+    def test_promedio_sin_notas_lanza_error(self):
+        with self.assertRaises(ValueError):
+            self.est.calcular_promedio()
+
+    def test_promedio_una_nota(self):
+        self.est.agregar_nota(8.0)
+        self.assertEqual(self.est.calcular_promedio(), 8.0)
+
+    def test_promedio_multiples_notas(self):
+        for nota in [6.0, 8.0, 10.0]:
+            self.est.agregar_nota(nota)
+        self.assertAlmostEqual(self.est.calcular_promedio(), 8.0, places=4)
+
+    # ---- Pruebas de aprobo y estado ----
+    def test_aprobo_con_nota_suficiente(self):
+        self.est.agregar_nota(7.0)
+        self.assertTrue(self.est.aprobo())
+
+    def test_no_aprobo_con_nota_insuficiente(self):
+        self.est.agregar_nota(6.9)
+        self.assertFalse(self.est.aprobo())
+
+    def test_estado_excelente(self):
+        self.est.agregar_nota(9.5)
+        self.assertEqual(self.est.estado(), "Excelente")
+
+    def test_estado_aprobado(self):
+        self.est.agregar_nota(7.5)
+        self.assertEqual(self.est.estado(), "Aprobado")
+
+    def test_estado_recuperacion(self):
+        self.est.agregar_nota(5.0)
+        self.assertEqual(self.est.estado(), "A recuperación")
+
+    def test_estado_reprobado(self):
+        self.est.agregar_nota(2.0)
+        self.assertEqual(self.est.estado(), "Reprobado")
+
+
+# Ejecutar suite
+loader = unittest.TestLoader()
+suite = loader.loadTestsFromTestCase(TestEstudiante)
+runner = unittest.TextTestRunner(verbosity=2)
+resultado = runner.run(suite)
+
+print(f"\n✅ Pruebas pasadas: {resultado.testsRun - len(resultado.failures) - len(resultado.errors)}/{resultado.testsRun}")
+print(f"❌ Fallos: {len(resultado.failures)}")
+print(f"💥 Errores: {len(resultado.errors)}")</code></pre>
+      </div>
+    </div>
+
+    <div class="section-card" style="border-color:rgba(230,126,34,0.4);">
+      <div class="section-title"><i class="bi bi-pencil-fill"></i> Ejercicios</div>
+      <ol class="small">
+        <li class="mb-2"><strong>Clase Curso:</strong> Crea una clase <code>Curso</code> que contenga múltiples <code>Estudiante</code>s y calcule: promedio del curso, % de aprobados, mejor y peor estudiante. Escribe al menos 10 pruebas unitarias para ella.</li>
+        <li class="mb-2"><strong>setUp y tearDown:</strong> Modifica la suite para usar <code>tearDown</code> que imprima el nombre de cada prueba ejecutada.</li>
+        <li class="mb-2"><strong>Pruebas parametrizadas:</strong> Usa <code>subTest</code> para probar 5 estados diferentes de manera compacta en una sola función de prueba.</li>
+        <li class="mb-2"><strong>Cobertura:</strong> Instala <code>pytest-cov</code> y mide la cobertura de tus pruebas. ¿Alcanzas el 80% recomendado por ISO 25010?</li>
+      </ol>
+    </div>
+    <div class="section-card" style="border-color:rgba(39,174,96,0.4);">
+      <div class="section-title" style="color:#27ae60;"><i class="bi bi-check-circle-fill"></i> Entrega</div>
+      <p class="small mb-0">Sube a <strong>Moodle</strong>: notebook con todas las pruebas ejecutadas (100% pasando), la clase Curso con sus pruebas y el reporte de cobertura.</p>
+    </div>
+    <div class="d-flex justify-content-between mt-3">
+      <a href="page.html" class="btn btn-outline-secondary btn-sm"><i class="bi bi-arrow-left me-1"></i> Material Sem. 03</a>
+      <a href="../week04/page.html" class="btn btn-outline-warning btn-sm">Semana 04 <i class="bi bi-arrow-right ms-1"></i></a>
+    </div>
+  </main>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/highlight.min.js"></script>
+<script src="../../assets/js/nav.js"></script>
+<script>hljs.highlightAll(); function copyCode(btn){const code=btn.nextElementSibling.querySelector('code').innerText;navigator.clipboard.writeText(code).then(()=>{btn.textContent='✅ Copiado';setTimeout(()=>btn.textContent='📋 Copiar',2000);});}</script>
+</body>
+</html>
+
+

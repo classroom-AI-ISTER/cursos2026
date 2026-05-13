@@ -1,0 +1,315 @@
+﻿<!DOCTYPE html>
+<html lang="es" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Big Data — Taller Semana 01</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/styles/atom-one-dark.min.css">
+  <link rel="stylesheet" href="../../assets/css/shared.css">
+</head>
+<body>
+<script src="../../assets/js/auth.js"></script>
+<script>checkAuth('bigdata', '../login.html');</script>
+
+<nav class="navbar navbar-dark navbar-ister px-3 sticky-top">
+  <a class="navbar-brand" href="../../index.html">🏛 ISTER</a>
+  <span class="course-title ms-2">📊 Big Data</span>
+  <div class="ms-auto d-flex gap-2">
+    <button id="darkModeToggle" class="btn btn-sm btn-outline-light"><i id="themeIcon" class="bi bi-sun-fill"></i></button>
+    <button class="btn btn-sm btn-outline-danger" onclick="logout('bigdata','../login.html')"><i class="bi bi-box-arrow-right"></i></button>
+  </div>
+</nav>
+
+<div class="d-flex">
+  <nav class="sidebar bg-dark sidebar-nav">
+    <div class="nav-section">Navegación</div>
+    <a class="nav-link" href="../home.html"><i class="bi bi-house-fill"></i> Inicio</a>
+    <div class="nav-section mt-2">Semanas</div>
+    <div>
+      <a class="nav-link week-toggle" data-bs-toggle="collapse" data-bs-target="#sem1" aria-expanded="true"><i class="bi bi-calendar-week"></i> Semana 01</a>
+      <div class="collapse show" id="sem1">
+        <a class="nav-link week-sub" href="page.html"><i class="bi bi-easel2"></i> Material</a>
+        <a class="nav-link week-sub active" href="lab.html"><i class="bi bi-terminal"></i> Taller</a>
+      </div>
+    </div>
+    <div><a class="nav-link week-toggle" data-bs-toggle="collapse" data-bs-target="#sem2"><i class="bi bi-calendar-week"></i> Semana 02</a>
+      <div class="collapse" id="sem2">
+        <a class="nav-link week-sub" href="../week02/page.html"><i class="bi bi-easel2"></i> Material</a>
+        <a class="nav-link week-sub" href="../week02/lab.html"><i class="bi bi-terminal"></i> Taller</a>
+      </div>
+    </div>
+    <div><a class="nav-link week-toggle" data-bs-toggle="collapse" data-bs-target="#sem3"><i class="bi bi-calendar-week"></i> Semana 03</a>
+      <div class="collapse" id="sem3">
+        <a class="nav-link week-sub" href="../week03/page.html"><i class="bi bi-easel2"></i> Material</a>
+        <a class="nav-link week-sub" href="../week03/lab.html"><i class="bi bi-terminal"></i> Taller</a>
+      </div>
+    </div>
+    <div><a class="nav-link week-toggle" data-bs-toggle="collapse" data-bs-target="#sem4"><i class="bi bi-calendar-week"></i> Semana 04</a>
+      <div class="collapse" id="sem4">
+        <a class="nav-link week-sub" href="../week04/page.html"><i class="bi bi-easel2"></i> Material</a>
+        <a class="nav-link week-sub" href="../week04/lab.html"><i class="bi bi-terminal"></i> Taller</a>
+      </div>
+    </div>
+    <div><a class="nav-link week-toggle" data-bs-toggle="collapse" data-bs-target="#sem5"><i class="bi bi-calendar-week"></i> Semana 05</a>
+      <div class="collapse" id="sem5"><a class="nav-link week-sub" href="../week05/page.html"><i class="bi bi-easel2"></i> Material</a><a class="nav-link week-sub" href="../week05/lab.html"><i class="bi bi-terminal"></i> Taller</a></div>
+    </div>
+    <div><a class="nav-link week-toggle" data-bs-toggle="collapse" data-bs-target="#sem6"><i class="bi bi-calendar-week"></i> Semana 06</a>
+      <div class="collapse" id="sem6"><a class="nav-link week-sub" href="../week06/page.html"><i class="bi bi-easel2"></i> Material</a><a class="nav-link week-sub" href="../week06/lab.html"><i class="bi bi-terminal"></i> Taller</a></div>
+    </div>
+    <div><a class="nav-link week-toggle" data-bs-toggle="collapse" data-bs-target="#sem7"><i class="bi bi-calendar-week"></i> Semana 07</a>
+      <div class="collapse" id="sem7"><a class="nav-link week-sub" href="../week07/page.html"><i class="bi bi-easel2"></i> Material</a><a class="nav-link week-sub" href="../week07/lab.html"><i class="bi bi-terminal"></i> Taller</a></div>
+    </div>  
+  </nav>
+
+  <main class="main-content">
+    <nav aria-label="breadcrumb" class="breadcrumb-bar">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="../home.html">📊 Big Data</a></li>
+        <li class="breadcrumb-item"><a href="page.html">🗓 Semana 01</a></li>
+        <li class="breadcrumb-item active">💻 Taller Práctico</li>
+      </ol>
+    </nav>
+
+    <!-- Lab Header -->
+    <div class="week-header">
+      <h1>💻 Taller 01 — Exploración de Datasets con Python</h1>
+      <p class="subtitle">Semana 01 &nbsp;|&nbsp; Big Data &nbsp;|&nbsp; Duración estimada: 60 minutos</p>
+    </div>
+
+    <!-- Info boxes -->
+    <div class="row g-3 mb-4">
+      <div class="col-md-3">
+        <div class="section-card text-center" style="padding:1rem;">
+          <div style="font-size:1.8rem;">🎯</div>
+          <div class="small fw-bold mt-1">Objetivo</div>
+          <div class="small opacity-75">Explorar datasets grandes con pandas</div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="section-card text-center" style="padding:1rem;">
+          <div style="font-size:1.8rem;">🐍</div>
+          <div class="small fw-bold mt-1">Lenguaje</div>
+          <div class="small opacity-75">Python 3.x</div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="section-card text-center" style="padding:1rem;">
+          <div style="font-size:1.8rem;">📦</div>
+          <div class="small fw-bold mt-1">Librerías</div>
+          <div class="small opacity-75">pandas, numpy, matplotlib</div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="section-card text-center" style="padding:1rem;">
+          <div style="font-size:1.8rem;">⏱</div>
+          <div class="small fw-bold mt-1">Duración</div>
+          <div class="small opacity-75">60 minutos</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-card mb-3">
+      <div class="section-title"><i class="bi bi-info-circle-fill"></i> Contexto</div>
+      <p class="small mb-0">En este taller explorarás las características de grandes conjuntos de datos usando Python. Aprenderás a cargar datos, inspeccionar su estructura, calcular estadísticas descriptivas y visualizar distribuciones básicas — habilidades fundamentales en cualquier proyecto de Big Data.</p>
+    </div>
+
+    <!-- Paso 1 -->
+    <div class="lab-step">
+      <h5>Paso 1 — Instalación y carga de librerías</h5>
+      <p class="small mb-2">Asegúrate de tener instaladas las librerías necesarias. Si usas Google Colab, ya están disponibles.</p>
+      <div style="position:relative;">
+        <button class="copy-btn btn btn-secondary" onclick="copyCode(this)">📋 Copiar</button>
+        <pre class="code-block"><code class="language-python"># Instalación (solo si no están instaladas)
+# !pip install pandas numpy matplotlib
+
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import sys
+
+print(f"Python: {sys.version}")
+print(f"pandas: {pd.__version__}")
+print(f"numpy:  {np.__version__}")</code></pre>
+      </div>
+    </div>
+
+    <!-- Paso 2 -->
+    <div class="lab-step">
+      <h5>Paso 2 — Generar un dataset grande sintético</h5>
+      <p class="small mb-2">Crearemos un dataset simulado con 1 millón de registros para experimentar con volúmenes de datos reales.</p>
+      <div style="position:relative;">
+        <button class="copy-btn btn btn-secondary" onclick="copyCode(this)">📋 Copiar</button>
+        <pre class="code-block"><code class="language-python">import time
+
+# Generar dataset de 1 millón de registros
+np.random.seed(42)
+n = 1_000_000
+
+inicio = time.time()
+
+df = pd.DataFrame({
+    'id_transaccion': range(1, n + 1),
+    'fecha': pd.date_range('2024-01-01', periods=n, freq='s'),
+    'monto': np.random.exponential(scale=150, size=n).round(2),
+    'categoria': np.random.choice(['Retail', 'Salud', 'Educacion', 'Tecnologia', 'Alimentos'], n),
+    'region': np.random.choice(['Norte', 'Sur', 'Centro', 'Este', 'Oeste'], n),
+    'es_fraude': np.random.choice([0, 1], n, p=[0.97, 0.03])
+})
+
+tiempo_creacion = time.time() - inicio
+print(f"Dataset creado en {tiempo_creacion:.2f} segundos")
+print(f"Filas: {len(df):,} | Columnas: {len(df.columns)}")
+print(f"Tamaño en memoria: {df.memory_usage(deep=True).sum() / 1024**2:.1f} MB")</code></pre>
+      </div>
+    </div>
+
+    <!-- Paso 3 -->
+    <div class="lab-step">
+      <h5>Paso 3 — Inspección inicial del dataset</h5>
+      <p class="small mb-2">Explora la estructura del dataset: tipos de datos, valores nulos y estadísticas básicas.</p>
+      <div style="position:relative;">
+        <button class="copy-btn btn btn-secondary" onclick="copyCode(this)">📋 Copiar</button>
+        <pre class="code-block"><code class="language-python"># Primeras filas
+print("=== Primeras 5 filas ===")
+print(df.head())
+
+# Información del dataset
+print("\n=== Información general ===")
+df.info()
+
+# Tipos de datos
+print("\n=== Tipos de datos ===")
+print(df.dtypes)
+
+# Valores nulos
+print("\n=== Valores nulos ===")
+print(df.isnull().sum())
+
+# Estadísticas descriptivas
+print("\n=== Estadísticas descriptivas ===")
+print(df.describe())</code></pre>
+      </div>
+    </div>
+
+    <!-- Paso 4 -->
+    <div class="lab-step">
+      <h5>Paso 4 — Análisis de las 4V en el dataset</h5>
+      <p class="small mb-2">Relaciona las características del dataset con las 4V del Big Data.</p>
+      <div style="position:relative;">
+        <button class="copy-btn btn btn-secondary" onclick="copyCode(this)">📋 Copiar</button>
+        <pre class="code-block"><code class="language-python"># VOLUMEN
+print("📦 VOLUMEN:")
+print(f"  Registros: {len(df):,}")
+print(f"  Columnas:  {len(df.columns)}")
+print(f"  Tamaño:    {df.memory_usage(deep=True).sum() / 1024**2:.1f} MB")
+
+# VELOCIDAD - Simular tasa de generación
+print("\n⚡ VELOCIDAD:")
+registros_por_segundo = n / tiempo_creacion
+print(f"  Tasa de generación: {registros_por_segundo:,.0f} registros/segundo")
+
+# VARIEDAD - Tipos de datos
+print("\n🌐 VARIEDAD (tipos de datos):")
+for col, dtype in df.dtypes.items():
+    print(f"  {col}: {dtype}")
+
+# VERACIDAD - Calidad de datos
+print("\n✅ VERACIDAD (calidad de datos):")
+print(f"  % datos completos: {(1 - df.isnull().sum().sum() / df.size) * 100:.2f}%")
+print(f"  % transacciones fraudulentas: {df['es_fraude'].mean() * 100:.1f}%")
+print(f"  Rango de montos: ${df['monto'].min():.2f} — ${df['monto'].max():.2f}")</code></pre>
+      </div>
+    </div>
+
+    <!-- Paso 5 -->
+    <div class="lab-step">
+      <h5>Paso 5 — Visualización básica</h5>
+      <p class="small mb-2">Genera gráficos para entender la distribución de los datos.</p>
+      <div style="position:relative;">
+        <button class="copy-btn btn btn-secondary" onclick="copyCode(this)">📋 Copiar</button>
+        <pre class="code-block"><code class="language-python">fig, axes = plt.subplots(2, 2, figsize=(14, 10))
+fig.suptitle('Análisis Exploratorio — Dataset de Transacciones', fontsize=14, fontweight='bold')
+
+# 1. Distribución de montos
+axes[0, 0].hist(df['monto'], bins=50, color='#e67e22', alpha=0.8, edgecolor='white')
+axes[0, 0].set_title('Distribución de Montos')
+axes[0, 0].set_xlabel('Monto ($)')
+axes[0, 0].set_ylabel('Frecuencia')
+
+# 2. Transacciones por categoría
+cat_counts = df['categoria'].value_counts()
+axes[0, 1].bar(cat_counts.index, cat_counts.values, color='#2980b9', edgecolor='white')
+axes[0, 1].set_title('Transacciones por Categoría')
+axes[0, 1].tick_params(axis='x', rotation=15)
+
+# 3. Distribución por región
+region_counts = df['region'].value_counts()
+axes[1, 0].pie(region_counts, labels=region_counts.index, autopct='%1.1f%%',
+               colors=['#e67e22','#2980b9','#27ae60','#8e44ad','#e74c3c'])
+axes[1, 0].set_title('Distribución por Región')
+
+# 4. Monto promedio por categoría
+avg_monto = df.groupby('categoria')['monto'].mean().sort_values(ascending=True)
+axes[1, 1].barh(avg_monto.index, avg_monto.values, color='#27ae60', edgecolor='white')
+axes[1, 1].set_title('Monto Promedio por Categoría')
+axes[1, 1].set_xlabel('Monto Promedio ($)')
+
+plt.tight_layout()
+plt.savefig('analisis_exploratorio.png', dpi=150, bbox_inches='tight')
+plt.show()
+print("Gráfico guardado como 'analisis_exploratorio.png'")</code></pre>
+      </div>
+    </div>
+
+    <!-- Ejercicios -->
+    <div class="section-card" style="border-color: rgba(230,126,34,0.4);">
+      <div class="section-title"><i class="bi bi-pencil-fill"></i> Ejercicios de Evaluación</div>
+      <ol class="small">
+        <li class="mb-2"><strong>Filtrado:</strong> Filtra todas las transacciones fraudulentas (<code>es_fraude == 1</code>) y calcula: a) cuántas hay, b) el monto total defraudado, c) la categoría más afectada.</li>
+        <li class="mb-2"><strong>Agrupación:</strong> Agrupa por región y calcula el monto total, promedio y número de transacciones por región. Ordena de mayor a menor monto total.</li>
+        <li class="mb-2"><strong>Series de tiempo:</strong> Convierte la columna <code>fecha</code> a datetime, agrupa por día y grafica el número de transacciones diarias.</li>
+        <li class="mb-2"><strong>Reflexión:</strong> Escribe un párrafo explicando cómo este dataset representa las 4V del Big Data.</li>
+      </ol>
+    </div>
+
+    <!-- Entrega -->
+    <div class="section-card" style="border-color: rgba(39,174,96,0.4);">
+      <div class="section-title" style="color:#27ae60;"><i class="bi bi-check-circle-fill"></i> Entrega</div>
+      <p class="small mb-1">Sube a <strong>Moodle</strong> antes de la próxima clase:</p>
+      <ul class="small mb-0">
+        <li>Notebook Jupyter (.ipynb) con el código completo y los ejercicios resueltos</li>
+        <li>Los gráficos generados en formato PNG</li>
+        <li>Párrafo de reflexión sobre las 4V</li>
+      </ul>
+    </div>
+
+    <div class="d-flex justify-content-between mt-3">
+      <a href="page.html" class="btn btn-outline-secondary btn-sm">
+        <i class="bi bi-arrow-left me-1"></i> Material Semana 01
+      </a>
+      <a href="../week02/page.html" class="btn btn-outline-warning btn-sm">
+        Semana 02 <i class="bi bi-arrow-right ms-1"></i>
+      </a>
+    </div>
+  </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/highlight.min.js"></script>
+<script src="../../assets/js/nav.js"></script>
+<script>
+  hljs.highlightAll();
+  function copyCode(btn) {
+    const code = btn.nextElementSibling.querySelector('code').innerText;
+    navigator.clipboard.writeText(code).then(() => {
+      btn.textContent = '✅ Copiado';
+      setTimeout(() => btn.textContent = '📋 Copiar', 2000);
+    });
+  }
+</script>
+</body>
+</html>
+
+

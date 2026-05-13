@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Calidad de Software — Semana 06 — ISO 27000</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/night.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/styles/atom-one-dark.min.css">
+  <style>
+    :root { --ister-orange: #e67e22; }
+    .reveal h1, .reveal h2 { color: var(--ister-orange); }
+    .reveal h3 { color: #7ec8e3; }
+    .orange { color: var(--ister-orange); }
+    .badge-tag { background:var(--ister-orange); color:#fff; padding:3px 12px; border-radius:20px; font-size:0.65em; }
+    .card-slide { background:rgba(255,255,255,0.05); border-left:4px solid var(--ister-orange); border-radius:8px; padding:0.6em 1em; margin:0.4em 0; text-align:left; }
+    .v-card { background:rgba(255,255,255,0.07); border-radius:10px; padding:1em; }
+    .two-col { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+    .three-col { display:grid; grid-template-columns:1fr 1fr 1fr; gap:0.8rem; }
+    .reveal pre { font-size:0.68em; }
+  </style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+<section>
+  <p class="badge-tag">ISTER 2026-1 &nbsp;|&nbsp; Semana 06</p>
+  <h1 style="font-size:1.7em; margin-top:0.5em;">Familia <span style="color:#fff">ISO 27000</span></h1>
+  <h3 style="font-size:0.9em; color:rgba(255,255,255,0.6);">Seguridad de la Información · SGSI · Tríada CIA</h3>
+  <p style="font-size:0.65em; opacity:0.5; margin-top:2em;">Ing. Juan Minango, PhD &nbsp;|&nbsp; Calidad de Software &nbsp;|&nbsp; 2026-1</p>
+</section>
+
+<section>
+  <h2>🎯 Objetivos</h2>
+  <div class="card-slide">📌 Conocer la familia ISO 27000 y su rol en la seguridad de la información</div>
+  <div class="card-slide">📌 Comprender los conceptos del SGSI (ISO 27001) y la tríada CIA</div>
+  <div class="card-slide">📌 Identificar los controles de seguridad del Anexo A de ISO 27001</div>
+  <div class="card-slide">📌 Implementar controles básicos de seguridad con Python</div>
+</section>
+
+<section>
+  <h2>🔒 Familia ISO 27000</h2>
+  <p style="font-size:0.82em;">La familia <strong class="orange">ISO/IEC 27000</strong> es el conjunto de estándares para la gestión de la seguridad de la información en organizaciones de cualquier tamaño y sector.</p>
+  <div class="two-col" style="font-size:0.7em; margin-top:0.6em;">
+    <div>
+      <div class="card-slide"><strong>ISO 27000:2018</strong> — Vocabulario y conceptos del SGSI</div>
+      <div class="card-slide"><strong>ISO 27001:2022</strong> — Requisitos del SGSI (certificable)</div>
+      <div class="card-slide"><strong>ISO 27002:2022</strong> — Controles de seguridad de la información</div>
+      <div class="card-slide"><strong>ISO 27005:2022</strong> — Gestión de riesgos de seguridad</div>
+    </div>
+    <div>
+      <div class="card-slide"><strong>ISO 27017</strong> — Seguridad para servicios cloud</div>
+      <div class="card-slide"><strong>ISO 27018</strong> — Protección de datos personales en cloud</div>
+      <div class="card-slide"><strong>ISO 27032</strong> — Ciberseguridad</div>
+      <div class="card-slide"><strong>ISO 27035</strong> — Gestión de incidentes de seguridad</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>🛡 La Tríada CIA</h2>
+  <p style="font-size:0.8em;">El modelo <strong class="orange">CIA</strong> (Confidentiality, Integrity, Availability) es el pilar fundamental de la seguridad de la información.</p>
+  <div class="three-col" style="font-size:0.7em; margin-top:0.6em;">
+    <div class="v-card" style="text-align:center; border-top:3px solid #8e44ad;">
+      <div style="font-size:1.8em;">🔐</div>
+      <h3 style="font-size:0.9em; color:#8e44ad;">Confidencialidad</h3>
+      <p>La información solo es accesible a quienes tienen autorización</p>
+      <p><em>Controles:</em> cifrado, autenticación, control de acceso</p>
+    </div>
+    <div class="v-card" style="text-align:center; border-top:3px solid var(--ister-orange);">
+      <div style="font-size:1.8em;">✅</div>
+      <h3 style="font-size:0.9em; color:var(--ister-orange);">Integridad</h3>
+      <p>Los datos no han sido alterados de forma no autorizada</p>
+      <p><em>Controles:</em> hashing, firmas digitales, checksums</p>
+    </div>
+    <div class="v-card" style="text-align:center; border-top:3px solid #27ae60;">
+      <div style="font-size:1.8em;">⚡</div>
+      <h3 style="font-size:0.9em; color:#27ae60;">Disponibilidad</h3>
+      <p>El sistema está operativo cuando los usuarios lo necesitan</p>
+      <p><em>Controles:</em> backups, redundancia, BCP/DRP</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>📋 SGSI según ISO 27001</h2>
+  <p style="font-size:0.8em;">Un <strong class="orange">Sistema de Gestión de Seguridad de la Información (SGSI)</strong> aplica el ciclo PDCA a la seguridad:</p>
+  <div class="card-slide" style="font-size:0.72em;"><strong class="orange">Plan:</strong> Definir alcance, política de seguridad, identificar activos, evaluar riesgos, seleccionar controles (Anexo A)</div>
+  <div class="card-slide" style="font-size:0.72em;"><strong class="orange">Do:</strong> Implementar controles, capacitar personal, gestionar operaciones de seguridad</div>
+  <div class="card-slide" style="font-size:0.72em;"><strong class="orange">Check:</strong> Auditorías internas, revisión de incidentes, métricas de seguridad, revisión por la dirección</div>
+  <div class="card-slide" style="font-size:0.72em;"><strong class="orange">Act:</strong> Acciones correctivas y preventivas, mejora continua del SGSI</div>
+  <div class="card-slide" style="font-size:0.72em; margin-top:0.3em;"><strong>Anexo A ISO 27001:2022:</strong> 93 controles agrupados en 4 categorías — Organizacionales, Personas, Físicos, Tecnológicos</div>
+</section>
+
+<section>
+  <h2>🐍 Controles de Seguridad con Python</h2>
+  <pre><code class="language-python">import hashlib
+import secrets
+import base64
+
+# INTEGRIDAD: Hash SHA-256 para verificar datos
+def calcular_hash(datos: str) -> str:
+    return hashlib.sha256(datos.encode()).hexdigest()
+
+def verificar_integridad(datos: str, hash_original: str) -> bool:
+    return calcular_hash(datos) == hash_original
+
+# CONFIDENCIALIDAD: Generar token seguro (para sesiones)
+def generar_token(n_bytes: int = 32) -> str:
+    return secrets.token_urlsafe(n_bytes)
+
+# DISPONIBILIDAD: Verificar disponibilidad de un servicio
+import urllib.request
+def verificar_servicio(url: str, timeout: int = 5) -> dict:
+    try:
+        req = urllib.request.urlopen(url, timeout=timeout)
+        return {'url': url, 'estado': 'disponible', 'codigo': req.getcode()}
+    except Exception as e:
+        return {'url': url, 'estado': 'no_disponible', 'error': str(e)}
+
+# Demostración
+datos = "Informe_Financiero_Q4_2025.pdf"
+h = calcular_hash(datos)
+print(f"Hash SHA-256: {h[:32]}...")
+print(f"Integridad OK: {verificar_integridad(datos, h)}")
+print(f"Token sesión: {generar_token()[:20]}...")</code></pre>
+</section>
+
+<section>
+  <h2>📝 Resumen</h2>
+  <div class="card-slide">✔ ISO 27000 es la familia de estándares para gestión de la seguridad de la información</div>
+  <div class="card-slide">✔ <strong class="orange">ISO 27001</strong>: requisitos del SGSI certificable, con Anexo A de 93 controles</div>
+  <div class="card-slide">✔ <strong class="orange">Tríada CIA</strong>: Confidencialidad + Integridad + Disponibilidad</div>
+  <div class="card-slide">✔ El SGSI aplica el ciclo PDCA: Plan → Do → Check → Act</div>
+  <div class="card-slide">✔ Python permite implementar controles básicos: hashing, tokens, verificación de disponibilidad</div>
+  <p style="font-size:0.7em; opacity:0.6; margin-top:1em;">💻 <strong>Próximo:</strong> Taller — Auditoría de seguridad y controles CIA implementados en Python</p>
+</section>
+
+</div></div>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/highlight/highlight.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes/notes.js"></script>
+<script>Reveal.initialize({ hash:true, slideNumber:'c/t', transition:'slide', plugins:[RevealHighlight,RevealNotes] });</script>
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Machine Learning — Semana 05 — Support Vector Machines</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/night.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/styles/atom-one-dark.min.css">
+  <style>
+    :root { --ister-orange: #e67e22; }
+    .reveal h1, .reveal h2 { color: var(--ister-orange); }
+    .reveal h3 { color: #7ec8e3; }
+    .orange { color: var(--ister-orange); }
+    .badge-tag { background:var(--ister-orange); color:#fff; padding:3px 12px; border-radius:20px; font-size:0.65em; }
+    .card-slide { background:rgba(255,255,255,0.05); border-left:4px solid var(--ister-orange); border-radius:8px; padding:0.6em 1em; margin:0.4em 0; text-align:left; }
+    .v-card { background:rgba(255,255,255,0.07); border-radius:10px; padding:1em; }
+    .two-col { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+    .three-col { display:grid; grid-template-columns:1fr 1fr 1fr; gap:0.8rem; }
+    .reveal pre { font-size:0.68em; }
+  </style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+<section>
+  <p class="badge-tag">ISTER 2026-1 &nbsp;|&nbsp; Semana 05</p>
+  <h1 style="font-size:1.7em; margin-top:0.5em;">Support Vector<br><span style="color:#fff">Machines (SVM)</span></h1>
+  <h3 style="font-size:0.9em; color:rgba(255,255,255,0.6);">Hiperplano · Margen · Kernel Trick</h3>
+  <p style="font-size:0.65em; opacity:0.5; margin-top:2em;">Ing. Juan Minango, PhD &nbsp;|&nbsp; Machine Learning &nbsp;|&nbsp; 2026-1</p>
+</section>
+
+<section>
+  <h2>🎯 Objetivos</h2>
+  <div class="card-slide">📌 Comprender el concepto de hiperplano separador y margen máximo</div>
+  <div class="card-slide">📌 Entender los vectores de soporte y su rol en SVM</div>
+  <div class="card-slide">📌 Aplicar el Kernel Trick para datos no linealmente separables</div>
+  <div class="card-slide">📌 Implementar SVC con diferentes kernels en Python con scikit-learn</div>
+</section>
+
+<section>
+  <h2>¿Qué es SVM?</h2>
+  <p style="font-size:0.82em;"><strong class="orange">Support Vector Machine (SVM)</strong> es un algoritmo de clasificación que encuentra el hiperplano con el <em>margen máximo</em> entre dos clases, maximizando la separación y la generalización.</p>
+  <div class="two-col" style="font-size:0.72em; margin-top:0.6em;">
+    <div class="v-card">
+      <h3 style="font-size:0.85em;">Conceptos clave</h3>
+      <div class="card-slide"><strong>Hiperplano:</strong> línea (2D) o plano (nD) que separa las clases</div>
+      <div class="card-slide"><strong>Margen:</strong> distancia entre el hiperplano y los puntos más cercanos de cada clase</div>
+      <div class="card-slide"><strong>Vectores de soporte:</strong> los puntos más cercanos al hiperplano que definen el margen</div>
+      <div class="card-slide"><strong>Objetivo:</strong> maximizar el margen entre clases</div>
+    </div>
+    <div class="v-card">
+      <h3 style="font-size:0.85em;">Ventajas de SVM</h3>
+      <div class="card-slide">✅ Efectivo en espacios de alta dimensionalidad</div>
+      <div class="card-slide">✅ Funciona bien con pocos datos</div>
+      <div class="card-slide">✅ Versátil gracias al Kernel Trick</div>
+      <div class="card-slide">✅ Robusto al overfitting (margen máximo)</div>
+      <div class="card-slide">❌ Lento en datasets grandes (O(n²) - O(n³))</div>
+      <div class="card-slide">❌ Difícil interpretar el modelo</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>🎯 El Parámetro C — Margen Suave</h2>
+  <p style="font-size:0.8em;">El parámetro <strong class="orange">C (regularización)</strong> controla el balance entre maximizar el margen y minimizar errores de clasificación:</p>
+  <div class="card-slide" style="font-size:0.72em;"><strong class="orange">C pequeño (ej. 0.1):</strong> Margen amplio → acepta más errores en el entrenamiento → mayor generalización, posible underfitting</div>
+  <div class="card-slide" style="font-size:0.72em;"><strong class="orange">C grande (ej. 100):</strong> Margen angosto → clasifica todos los puntos correctamente → menos generalización, posible overfitting</div>
+  <div class="card-slide" style="font-size:0.72em;"><strong class="orange">C = 1 (default):</strong> Balance entre margen y errores. Siempre tunear con cross-validation.</div>
+</section>
+
+<section>
+  <h2>🔮 El Kernel Trick</h2>
+  <p style="font-size:0.8em;">Para datos no linealmente separables, el <strong class="orange">Kernel Trick</strong> transforma los datos a un espacio de mayor dimensión donde sí son separables, sin calcular explícitamente la transformación.</p>
+  <div class="three-col" style="font-size:0.68em; margin-top:0.6em;">
+    <div class="v-card" style="text-align:center;">
+      <strong>Lineal</strong>
+      <p><code>K(x,y) = x·y</code></p>
+      <p>Datos linealmente separables. Rápido. Texto, genómica.</p>
+    </div>
+    <div class="v-card" style="text-align:center;">
+      <strong class="orange">RBF (Gaussiano)</strong>
+      <p><code>K(x,y) = exp(-γ||x-y||²)</code></p>
+      <p>El más versátil. <strong>Default en sklearn.</strong> Imágenes, biometría.</p>
+    </div>
+    <div class="v-card" style="text-align:center;">
+      <strong>Polinomial</strong>
+      <p><code>K(x,y) = (γx·y + r)^d</code></p>
+      <p>Fronteras curvas. Visión por computadora, NLP.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>🐍 SVM en Python con scikit-learn</h2>
+  <pre><code class="language-python">from sklearn.svm import SVC
+from sklearn.datasets import load_iris
+from sklearn.model_selection import train_test_split, GridSearchCV
+from sklearn.preprocessing import StandardScaler
+from sklearn.metrics import classification_report
+import numpy as np
+
+iris = load_iris()
+X, y = iris.data, iris.target
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42, stratify=y)
+
+# SVM requiere normalización obligatoria
+scaler = StandardScaler()
+X_train_sc = scaler.fit_transform(X_train)
+X_test_sc  = scaler.transform(X_test)
+
+# Comparar kernels
+kernels = ['linear', 'rbf', 'poly']
+for kernel in kernels:
+    svm = SVC(kernel=kernel, C=1.0, random_state=42)
+    svm.fit(X_train_sc, y_train)
+    acc = svm.score(X_test_sc, y_test)
+    n_sv = svm.n_support_.sum()
+    print(f"Kernel {kernel:<8}: Accuracy={acc:.4f} | Vectores soporte={n_sv}")
+
+# GridSearch para optimizar C y gamma con RBF
+param_grid = {'C': [0.1, 1, 10, 100], 'gamma': ['scale', 'auto', 0.01, 0.1]}
+gs = GridSearchCV(SVC(kernel='rbf'), param_grid, cv=5, scoring='accuracy')
+gs.fit(X_train_sc, y_train)
+print(f"\nMejores parámetros: {gs.best_params_}")
+print(f"Mejor accuracy CV: {gs.best_score_:.4f}")</code></pre>
+</section>
+
+<section>
+  <h2>📝 Resumen</h2>
+  <div class="card-slide">✔ SVM encuentra el hiperplano de máximo margen entre clases</div>
+  <div class="card-slide">✔ Los <strong class="orange">vectores de soporte</strong> son los puntos que definen y soportan el margen</div>
+  <div class="card-slide">✔ <strong class="orange">C pequeño</strong> = margen amplio (regularización) | <strong class="orange">C grande</strong> = margen estrecho (overfitting)</div>
+  <div class="card-slide">✔ El <strong class="orange">Kernel Trick</strong> transforma datos no lineales sin costo computacional extra</div>
+  <div class="card-slide">✔ RBF es el kernel más versatile y el default de scikit-learn</div>
+  <div class="card-slide">✔ SVM siempre requiere normalización previa (StandardScaler)</div>
+  <p style="font-size:0.7em; opacity:0.6; margin-top:1em;">💻 <strong>Próximo:</strong> Taller — SVC con comparativa de kernels + GridSearch + clasificación de dígitos</p>
+</section>
+
+</div></div>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/highlight/highlight.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes/notes.js"></script>
+<script>Reveal.initialize({ hash:true, slideNumber:'c/t', transition:'slide', plugins:[RevealHighlight,RevealNotes] });</script>
+</body>
+</html>

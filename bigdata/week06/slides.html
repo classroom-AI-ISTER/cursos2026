@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Big Data — Semana 06 — Sistemas OLAP</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/night.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/styles/atom-one-dark.min.css">
+  <style>
+    :root { --ister-orange: #e67e22; }
+    .reveal h1, .reveal h2 { color: var(--ister-orange); }
+    .reveal h3 { color: #7ec8e3; }
+    .orange { color: var(--ister-orange); }
+    .badge-tag { background:var(--ister-orange); color:#fff; padding:3px 12px; border-radius:20px; font-size:0.65em; }
+    .card-slide { background:rgba(255,255,255,0.05); border-left:4px solid var(--ister-orange); border-radius:8px; padding:0.6em 1em; margin:0.4em 0; text-align:left; }
+    .v-card { background:rgba(255,255,255,0.07); border-radius:10px; padding:1em; }
+    .two-col { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+    .three-col { display:grid; grid-template-columns:1fr 1fr 1fr; gap:0.8rem; }
+    .reveal pre { font-size:0.68em; }
+  </style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+<section>
+  <p class="badge-tag">ISTER 2026-1 &nbsp;|&nbsp; Semana 06</p>
+  <h1 style="font-size:1.7em; margin-top:0.5em;">Sistemas <span style="color:#fff">OLAP</span></h1>
+  <h3 style="font-size:0.9em; color:rgba(255,255,255,0.6);">Online Analytical Processing · Cubos de Datos · Esquemas</h3>
+  <p style="font-size:0.65em; opacity:0.5; margin-top:2em;">Ing. Juan Minango, PhD &nbsp;|&nbsp; Big Data &nbsp;|&nbsp; 2026-1</p>
+</section>
+
+<section>
+  <h2>🎯 Objetivos</h2>
+  <div class="card-slide">📌 Definir OLAP y diferenciarlo de OLTP con precisión</div>
+  <div class="card-slide">📌 Comprender el concepto de cubo multidimensional de datos</div>
+  <div class="card-slide">📌 Identificar los esquemas estrella y copo de nieve</div>
+  <div class="card-slide">📌 Construir un cubo OLAP con pandas groupby y pivot tables</div>
+</section>
+
+<section>
+  <h2>¿Qué es OLAP?</h2>
+  <p style="font-size:0.82em;"><strong class="orange">OLAP (Online Analytical Processing)</strong> son sistemas optimizados para el análisis multidimensional de grandes volúmenes de datos históricos, permitiendo a los analistas explorar y resumir información desde múltiples perspectivas.</p>
+  <div class="two-col" style="font-size:0.72em; margin-top:0.6em;">
+    <div class="v-card">
+      <h3 style="font-size:0.85em;">Características OLAP</h3>
+      <div class="card-slide">Pocas consultas complejas, muchos datos</div>
+      <div class="card-slide">Lectura intensiva (pocos writes)</div>
+      <div class="card-slide">Historial completo, no solo datos actuales</div>
+      <div class="card-slide">Esquema desnormalizado</div>
+      <div class="card-slide">Responde preguntas de negocio</div>
+    </div>
+    <div class="v-card">
+      <h3 style="font-size:0.85em;">Operaciones OLAP</h3>
+      <div class="card-slide"><strong>Roll-up:</strong> agregar datos (ciudad → país)</div>
+      <div class="card-slide"><strong>Drill-down:</strong> desglosar (año → mes → día)</div>
+      <div class="card-slide"><strong>Slice:</strong> filtrar por una dimensión</div>
+      <div class="card-slide"><strong>Dice:</strong> filtrar por múltiples dimensiones</div>
+      <div class="card-slide"><strong>Pivot:</strong> rotar ejes del cubo</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>🎲 El Cubo Multidimensional</h2>
+  <p style="font-size:0.8em;">Un <strong class="orange">cubo OLAP</strong> organiza los datos en múltiples dimensiones. Cada dimensión es una perspectiva de análisis, y cada intersección contiene una medida.</p>
+  <div class="three-col" style="font-size:0.72em; margin-top:0.6em;">
+    <div class="v-card" style="text-align:center;">
+      <div style="font-size:1.5em;">📅</div>
+      <strong>Dimensión Tiempo</strong>
+      <p>Año → Trimestre → Mes → Día</p>
+    </div>
+    <div class="v-card" style="text-align:center;">
+      <div style="font-size:1.5em;">🌍</div>
+      <strong>Dimensión Geografía</strong>
+      <p>País → Región → Ciudad → Tienda</p>
+    </div>
+    <div class="v-card" style="text-align:center;">
+      <div style="font-size:1.5em;">📦</div>
+      <strong>Dimensión Producto</strong>
+      <p>Categoría → Subcategoría → SKU</p>
+    </div>
+  </div>
+  <div class="card-slide" style="font-size:0.72em; margin-top:0.6em;"><strong>Medidas (Facts):</strong> Ventas totales, Cantidad vendida, Margen, Devoluciones — las cifras que se analizan en cada intersección del cubo</div>
+</section>
+
+<section>
+  <h2>⭐ Esquema Estrella (Star Schema)</h2>
+  <p style="font-size:0.8em;">El <strong class="orange">Esquema Estrella</strong> es la estructura más común para Data Warehouses OLAP: una tabla de hechos central rodeada de tablas de dimensiones.</p>
+  <div style="font-size:0.72em; text-align:center; margin-top:0.5em;">
+    <div style="display:flex; justify-content:center; align-items:center; gap:1em; flex-wrap:wrap;">
+      <div class="v-card" style="width:100px; font-size:0.85em;">📅<br><strong>dim_tiempo</strong></div>
+      <div class="v-card" style="width:100px; font-size:0.85em;">🌍<br><strong>dim_geo</strong></div>
+      <div class="v-card" style="width:120px; background:rgba(230,126,34,0.2); border:2px solid var(--ister-orange);">📊<br><strong>fact_ventas</strong><br><small>monto, cantidad, descuento</small></div>
+      <div class="v-card" style="width:100px; font-size:0.85em;">📦<br><strong>dim_producto</strong></div>
+      <div class="v-card" style="width:100px; font-size:0.85em;">👤<br><strong>dim_cliente</strong></div>
+    </div>
+  </div>
+  <div class="card-slide" style="font-size:0.7em; margin-top:0.5em;"><strong>Ventaja:</strong> Consultas simples y rápidas (pocos JOINs). <strong>Variante:</strong> Esquema Copo de Nieve = dimensiones normalizadas (más JOINs, menos redundancia)</div>
+</section>
+
+<section>
+  <h2>🐍 Cubo OLAP con pandas</h2>
+  <pre><code class="language-python">import pandas as pd
+import numpy as np
+
+np.random.seed(42)
+n = 10000
+df = pd.DataFrame({
+    'año':      np.random.choice([2022, 2023, 2024, 2025], n),
+    'trimestre': np.random.choice(['Q1','Q2','Q3','Q4'], n),
+    'region':   np.random.choice(['Norte','Sur','Centro','Costa'], n),
+    'categoria': np.random.choice(['Laptop','Monitor','Mouse','Teclado'], n),
+    'monto':    np.random.exponential(500, n).round(2),
+    'unidades': np.random.randint(1, 20, n)
+})
+
+# Cubo: ventas por año y región (Roll-up)
+cubo_anual = df.pivot_table(
+    values='monto',
+    index='año',
+    columns='region',
+    aggfunc='sum'
+).round(0)
+print("=== CUBO: Ventas por Año y Región ===")
+print(cubo_anual)
+
+# Drill-down: desglosar por trimestre
+cubo_trim = df[df['año']==2024].pivot_table(
+    values='monto',
+    index='trimestre',
+    columns='categoria',
+    aggfunc=['sum','mean','count']
+).round(1)
+print(f"\n=== DRILL-DOWN: 2024 por Trimestre y Categoría ===")
+print(cubo_trim['sum'])</code></pre>
+</section>
+
+<section>
+  <h2>📝 Resumen</h2>
+  <div class="card-slide">✔ OLAP = análisis multidimensional de datos históricos para decisiones estratégicas</div>
+  <div class="card-slide">✔ El <strong class="orange">cubo multidimensional</strong> organiza datos por Tiempo, Geografía, Producto y más</div>
+  <div class="card-slide">✔ Operaciones clave: Roll-up, Drill-down, Slice, Dice, Pivot</div>
+  <div class="card-slide">✔ <strong class="orange">Esquema Estrella</strong>: fact table central + dimension tables = consultas rápidas</div>
+  <div class="card-slide">✔ pandas pivot_table permite simular cubos OLAP en Python</div>
+  <p style="font-size:0.7em; opacity:0.6; margin-top:1em;">💻 <strong>Próximo:</strong> Taller — Construir cubo OLAP completo con operaciones roll-up y drill-down</p>
+</section>
+
+</div></div>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/highlight/highlight.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes/notes.js"></script>
+<script>Reveal.initialize({ hash:true, slideNumber:'c/t', transition:'slide', plugins:[RevealHighlight,RevealNotes] });</script>
+</body>
+</html>

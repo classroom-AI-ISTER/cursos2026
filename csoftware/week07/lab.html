@@ -1,0 +1,231 @@
+﻿<!DOCTYPE html>
+<html lang="es" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calidad de Software Taller 07</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/styles/atom-one-dark.min.css">
+  <link rel="stylesheet" href="../../assets/css/shared.css">
+</head>
+<body>
+<script src="../../assets/js/auth.js"></script>
+<script>checkAuth('csoftware', '../login.html');</script>
+<nav class="navbar navbar-dark navbar-ister px-3 sticky-top">
+  <a class="navbar-brand" href="../../index.html">✅ ISTER</a>
+  <span class="course-title ms-2">✅ Calidad de Software</span>
+  <div class="ms-auto d-flex gap-2">
+    <button id="darkModeToggle" class="btn btn-sm btn-outline-light"><i id="themeIcon" class="bi bi-sun-fill"></i></button>
+    <button class="btn btn-sm btn-outline-danger" onclick="logout('csoftware','../login.html')"><i class="bi bi-box-arrow-right"></i></button>
+  </div>
+</nav>
+<div class="d-flex">
+  <nav class="sidebar bg-dark sidebar-nav">
+    <div class="nav-section">Navegacion</div>
+    <a class="nav-link" href="../home.html"><i class="bi bi-house-fill"></i> Inicio</a>
+    <div class="nav-section mt-2">Semanas</div>
+    <div><a class="nav-link week-toggle" data-bs-toggle="collapse" data-bs-target="#s01"><i class="bi bi-calendar-week"></i> Sem 01</a><div class="collapse" id="s01"><a class="nav-link week-sub" href="../week01/page.html"><i class="bi bi-easel2"></i> Material</a><a class="nav-link week-sub" href="../week01/lab.html"><i class="bi bi-terminal"></i> Taller</a></div></div>
+    <div><a class="nav-link week-toggle" data-bs-toggle="collapse" data-bs-target="#s02"><i class="bi bi-calendar-week"></i> Sem 02</a><div class="collapse" id="s02"><a class="nav-link week-sub" href="../week02/page.html"><i class="bi bi-easel2"></i> Material</a><a class="nav-link week-sub" href="../week02/lab.html"><i class="bi bi-terminal"></i> Taller</a></div></div>
+    <div><a class="nav-link week-toggle" data-bs-toggle="collapse" data-bs-target="#s03"><i class="bi bi-calendar-week"></i> Sem 03</a><div class="collapse" id="s03"><a class="nav-link week-sub" href="../week03/page.html"><i class="bi bi-easel2"></i> Material</a><a class="nav-link week-sub" href="../week03/lab.html"><i class="bi bi-terminal"></i> Taller</a></div></div>
+    <div><a class="nav-link week-toggle" data-bs-toggle="collapse" data-bs-target="#s04"><i class="bi bi-calendar-week"></i> Sem 04</a><div class="collapse" id="s04"><a class="nav-link week-sub" href="../week04/page.html"><i class="bi bi-easel2"></i> Material</a><a class="nav-link week-sub" href="../week04/lab.html"><i class="bi bi-terminal"></i> Taller</a></div></div>
+    <div><a class="nav-link week-toggle" data-bs-toggle="collapse" data-bs-target="#s05"><i class="bi bi-calendar-week"></i> Sem 05</a><div class="collapse" id="s05"><a class="nav-link week-sub" href="../week05/page.html"><i class="bi bi-easel2"></i> Material</a><a class="nav-link week-sub" href="../week05/lab.html"><i class="bi bi-terminal"></i> Taller</a></div></div>
+    <div><a class="nav-link week-toggle" data-bs-toggle="collapse" data-bs-target="#s06"><i class="bi bi-calendar-week"></i> Sem 06</a><div class="collapse" id="s06"><a class="nav-link week-sub" href="../week06/page.html"><i class="bi bi-easel2"></i> Material</a><a class="nav-link week-sub" href="../week06/lab.html"><i class="bi bi-terminal"></i> Taller</a></div></div>
+    <div><a class="nav-link week-toggle" data-bs-toggle="collapse" data-bs-target="#s07" aria-expanded="true"><i class="bi bi-calendar-week"></i> Sem 07</a><div class="collapse show" id="s07"><a class="nav-link week-sub" href="page.html"><i class="bi bi-easel2"></i> Material</a><a class="nav-link week-sub active" href="lab.html"><i class="bi bi-terminal"></i> Taller</a></div></div>
+  </nav>
+  <main class="main-content">
+    <nav aria-label="breadcrumb" class="breadcrumb-bar"><ol class="breadcrumb">
+      <li class="breadcrumb-item"><a href="../home.html">✅ Calidad de Software</a></li>
+      <li class="breadcrumb-item"><a href="page.html">Sem 07</a></li>
+      <li class="breadcrumb-item active">Taller</li>
+    </ol></nav>
+    <div class="week-header"><h1>Taller 07 — Generar Plan SQA Automatico con IEEE 730</h1><p class="subtitle">Semana 07 | Calidad de Software | 60 minutos</p></div>    <div class="lab-step"><h5>Paso 1 — Sistema completo de Plan SQA</h5>
+    <div style="position:relative;"><button class="copy-btn btn btn-secondary" onclick="copyCode(this)">Copiar</button>
+    <pre class="code-block"><code class="language-python">from dataclasses import dataclass, field
+from typing import List, Optional
+from datetime import date
+from enum import Enum
+
+class TipoRevision(Enum):
+    REQUISITOS   = "Revisión de Requisitos"
+    DISENO       = "Revisión de Diseño"
+    CODIGO       = "Revisión de Código (Code Review)"
+    PRUEBAS      = "Revisión de Plan de Pruebas"
+    ACEPTACION   = "Prueba de Aceptación"
+
+@dataclass
+class RevisionSQA:
+    tipo:       TipoRevision
+    entregable: str
+    criterios_entrada: List[str]
+    criterios_salida:  List[str]
+    responsable:       str
+
+@dataclass
+class MetricaCalidad:
+    nombre:    str
+    objetivo:  str
+    metodo:    str
+    frecuencia: str
+    umbral:    str
+
+@dataclass
+class PlanSQA:
+    """Plan de Aseguramiento de Calidad según IEEE Std 730"""
+    # Sección 1: Propósito
+    proyecto:     str
+    version:      str
+    autor:        str
+    fecha:        str = field(default_factory=lambda: date.today().isoformat())
+    # Sección 3: Gestión
+    responsable_qa:   str = "Por asignar"
+    # Sección 5: Revisiones
+    revisiones:   List[RevisionSQA]   = field(default_factory=list)
+    # Sección 6: Métricas
+    metricas:     List[MetricaCalidad] = field(default_factory=list)
+    # Sección 7: Gestión de problemas
+    clasificacion_defectos: List[str] = field(default_factory=lambda: [
+        "Crítico: bloquea el sistema (resolver < 4h)",
+        "Alto: afecta funcionalidad principal (< 24h)",
+        "Medio: afecta funcionalidad secundaria (< 72h)",
+        "Bajo: cosmetico o mejora menor (siguiente sprint)"
+    ])
+
+    def agregar_revision(self, revision: RevisionSQA) -> None:
+        self.revisiones.append(revision)
+
+    def agregar_metrica(self, metrica: MetricaCalidad) -> None:
+        self.metricas.append(metrica)
+
+    def generar_documento(self) -> str:
+        sep = "=" * 65
+        linea = "-" * 65
+        doc = f"""
+{sep}
+    PLAN DE ASEGURAMIENTO DE CALIDAD DE SOFTWARE
+    IEEE Std 730 | {self.proyecto} v{self.version}
+{sep}
+
+SECCIÓN 1 — PROPÓSITO Y ALCANCE
+{linea}
+Proyecto:    {self.proyecto}
+Versión:     {self.version}
+Autor:       {self.autor}
+Fecha:       {self.fecha}
+
+SECCIÓN 2 — DOCUMENTOS DE REFERENCIA
+{linea}
+• ISO/IEC 25010:2011 — Calidad del producto software
+• ISO/IEC 12207:2017 — Ciclo de vida del software
+• IEEE Std 829       — Documentación de pruebas
+• IEEE Std 830       — Especificación de requisitos (SRS)
+• PEP 8              — Guía de estilo Python
+
+SECCIÓN 3 — GESTIÓN
+{linea}
+Responsable QA: {self.responsable_qa}
+
+SECCIÓN 5 — REVISIONES ({len(self.revisiones)} programadas)
+{linea}"""
+        for i, rev in enumerate(self.revisiones, 1):
+            doc += f"""
+Rev {i}: {rev.tipo.value}
+  Entregable:  {rev.entregable}
+  Responsable: {rev.responsable}
+  Criterios entrada: {', '.join(rev.criterios_entrada[:2])}
+  Criterios salida:  {', '.join(rev.criterios_salida[:2])}"""
+
+        doc += f"""
+
+SECCIÓN 6 — MÉTRICAS DE CALIDAD ({len(self.metricas)} métricas)
+{linea}"""
+        for m in self.metricas:
+            doc += f"""
+• {m.nombre:<30} Objetivo: {m.objetivo:<15} Umbral: {m.umbral}"""
+
+        doc += f"""
+
+SECCIÓN 7 — CLASIFICACIÓN DE DEFECTOS
+{linea}"""
+        for d in self.clasificacion_defectos:
+            doc += f"\n• {d}"
+
+        doc += f"\n\n{sep}\nGenerado automaticamente con Python — IEEE 730\n{sep}"
+        return doc
+
+print("✅ Clases SQA definidas")</code></pre></div></div>
+
+    <div class="lab-step"><h5>Paso 2 — Instanciar y generar el Plan SQA</h5>
+    <div style="position:relative;"><button class="copy-btn btn btn-secondary" onclick="copyCode(this)">Copiar</button>
+    <pre class="code-block"><code class="language-python"># Crear plan completo
+plan = PlanSQA(
+    proyecto="Sistema de Gestión Estudiantil ISTER",
+    version="2.0",
+    autor="Ing. Juan Minango, PhD",
+    responsable_qa="Equipo de Calidad ISTER"
+)
+
+# Agregar revisiones
+plan.agregar_revision(RevisionSQA(
+    tipo=TipoRevision.REQUISITOS,
+    entregable="Documento SRS v1.0",
+    criterios_entrada=["SRS completado", "Aprobación del cliente"],
+    criterios_salida=["Sin defectos críticos", "Cobertura requisitos 100%"],
+    responsable="Analista de Requisitos"
+))
+plan.agregar_revision(RevisionSQA(
+    tipo=TipoRevision.CODIGO,
+    entregable="Módulo de autenticación",
+    criterios_entrada=["Código en rama feature", "Pruebas unitarias pasando"],
+    criterios_salida=["0 comentarios críticos", "Cobertura ≥ 80%"],
+    responsable="Tech Lead"
+))
+plan.agregar_revision(RevisionSQA(
+    tipo=TipoRevision.PRUEBAS,
+    entregable="Plan de Pruebas v1.0",
+    criterios_entrada=["Requisitos aprobados", "Ambiente de pruebas listo"],
+    criterios_salida=["100% casos de uso cubiertos"],
+    responsable="QA Lead"
+))
+
+# Agregar métricas
+metricas = [
+    MetricaCalidad("Densidad de defectos",   "< 0.5 bugs/KLOC", "Seguimiento en JIRA", "Semanal",    "0.5 bugs/KLOC"),
+    MetricaCalidad("Cobertura de pruebas",   "≥ 80%",            "pytest-cov",          "Por release", "80%"),
+    MetricaCalidad("Score de calidad código","≥ 8.0/10",          "pylint",              "Por commit",  "8.0"),
+    MetricaCalidad("Tiempo resolución bugs", "< 24h críticos",    "JIRA reports",        "Diario",      "24h/4h"),
+]
+for m in metricas:
+    plan.agregar_metrica(m)
+
+# Generar y mostrar documento
+documento = plan.generar_documento()
+print(documento)
+
+# Guardar en archivo
+with open('plan_sqa_ister.txt', 'w', encoding='utf-8') as f:
+    f.write(documento)
+print("\n✅ Plan SQA guardado en plan_sqa_ister.txt")</code></pre></div></div>
+
+    <div class="section-card" style="border-color:rgba(230,126,34,0.4);">
+      <div class="section-title"><i class="bi bi-pencil-fill"></i> Ejercicios</div>
+      <ol class="small">
+        <li class="mb-2"><strong>Casos de prueba IEEE 829:</strong> Implementa una clase <code>CasoPrueba</code> con todos los campos de IEEE 829 (ID, descripción, precondiciones, pasos, resultado esperado, resultado actual). Genera 5 casos de prueba para el sistema de login.</li>
+        <li class="mb-2"><strong>Dashboard de métricas:</strong> Simula 4 semanas de métricas (bugs encontrados, cobertura, score pylint) y grafica su evolución con matplotlib. ¿El proyecto mejora con el tiempo?</li>
+        <li class="mb-2"><strong>Verificación vs Validación:</strong> Implementa dos funciones: <code>verificar(requisito, implementacion)</code> que comprueba si el código cumple el requisito, y <code>validar(caso_uso, resultado)</code> que verifica si satisface al usuario.</li>
+        <li class="mb-2"><strong>Exportar a JSON:</strong> Añade al Plan SQA un método <code>exportar_json()</code> que serialice todo el plan a formato JSON, y un método <code>importar_json(ruta)</code> que lo restaure.</li>
+      </ol>
+    </div>    <div class="section-card" style="border-color:rgba(39,174,96,0.4);">
+      <div class="section-title" style="color:#27ae60;"><i class="bi bi-check-circle-fill"></i> Entrega</div>
+      <p class="small mb-0">Sube a <strong>Moodle</strong>: notebook con todos los pasos y los ejercicios resueltos.</p>
+    </div>
+    <div class="d-flex justify-content-between mt-3">
+      <a href="page.html" class="btn btn-outline-secondary btn-sm"><i class="bi bi-arrow-left me-1"></i> Material</a>
+      <a href="../home.html" class="btn btn-outline-warning btn-sm">Inicio <i class="bi bi-arrow-right ms-1"></i></a>
+    </div>
+  </main>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/highlight.min.js"></script>
+<script src="../../assets/js/nav.js"></script>
+<script>hljs.highlightAll(); function copyCode(btn){const c=btn.nextElementSibling.querySelector('code').innerText;navigator.clipboard.writeText(c).then(()=>{btn.textContent='Copiado';setTimeout(()=>btn.textContent='Copiar',2000);});}</script>
+</body></html>

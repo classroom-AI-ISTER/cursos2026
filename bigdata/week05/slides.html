@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Big Data — Semana 05 — Sistemas OLTP</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/night.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/styles/atom-one-dark.min.css">
+  <style>
+    :root { --ister-orange: #e67e22; }
+    .reveal h1, .reveal h2 { color: var(--ister-orange); }
+    .reveal h3 { color: #7ec8e3; }
+    .orange { color: var(--ister-orange); }
+    .badge-tag { background:var(--ister-orange); color:#fff; padding:3px 12px; border-radius:20px; font-size:0.65em; }
+    .card-slide { background:rgba(255,255,255,0.05); border-left:4px solid var(--ister-orange); border-radius:8px; padding:0.6em 1em; margin:0.4em 0; text-align:left; }
+    .v-card { background:rgba(255,255,255,0.07); border-radius:10px; padding:1em; }
+    .two-col { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+    .reveal pre { font-size:0.7em; }
+  </style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+<section>
+  <p class="badge-tag">ISTER 2026-1 &nbsp;|&nbsp; Semana 05</p>
+  <h1 style="font-size:1.7em; margin-top:0.5em;">Sistemas <span style="color:#fff">OLTP</span></h1>
+  <h3 style="font-size:0.9em; color:rgba(255,255,255,0.6);">Online Transaction Processing · Propiedades ACID</h3>
+  <p style="font-size:0.65em; opacity:0.5; margin-top:2em;">Ing. Juan Minango, PhD &nbsp;|&nbsp; Big Data &nbsp;|&nbsp; 2026-1</p>
+</section>
+
+<section>
+  <h2>🎯 Objetivos</h2>
+  <div class="card-slide">📌 Definir los sistemas OLTP y su función en la empresa</div>
+  <div class="card-slide">📌 Comprender las propiedades ACID que garantizan integridad transaccional</div>
+  <div class="card-slide">📌 Identificar las características de diseño de bases de datos OLTP</div>
+  <div class="card-slide">📌 Simular transacciones OLTP con Python y SQLite</div>
+</section>
+
+<section>
+  <h2>¿Qué es un Sistema OLTP?</h2>
+  <p style="font-size:0.82em;"><strong class="orange">OLTP (Online Transaction Processing)</strong> son sistemas diseñados para gestionar operaciones transaccionales en tiempo real: insertar, actualizar y eliminar registros de forma concurrente y confiable.</p>
+  <div class="two-col" style="font-size:0.72em; margin-top:0.8em;">
+    <div class="v-card">
+      <h3 style="font-size:0.85em;">Características OLTP</h3>
+      <div class="card-slide">Muchas transacciones pequeñas/segundo</div>
+      <div class="card-slide">Alta concurrencia de usuarios</div>
+      <div class="card-slide">Datos actualizados al instante</div>
+      <div class="card-slide">Consultas simples, rápidas</div>
+      <div class="card-slide">Esquema normalizado (3NF)</div>
+    </div>
+    <div class="v-card">
+      <h3 style="font-size:0.85em;">Ejemplos cotidianos</h3>
+      <div class="card-slide">🏦 Cajeros ATM y banca en línea</div>
+      <div class="card-slide">🛒 Punto de venta (POS) y e-commerce</div>
+      <div class="card-slide">✈️ Reservas de vuelos y hoteles</div>
+      <div class="card-slide">🏥 Sistemas de admisión hospitalaria</div>
+      <div class="card-slide">📦 Gestión de inventario en tiempo real</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>🔒 Propiedades ACID</h2>
+  <p style="font-size:0.8em;">Las propiedades <strong class="orange">ACID</strong> garantizan que las transacciones de base de datos sean procesadas de forma confiable incluso ante fallos del sistema.</p>
+  <div class="card-slide" style="font-size:0.72em;"><strong class="orange">A — Atomicidad:</strong> Una transacción es "todo o nada". Si cualquier parte falla, toda la transacción se revierte (ROLLBACK). No hay estados intermedios visibles.</div>
+  <div class="card-slide" style="font-size:0.72em;"><strong class="orange">C — Consistencia:</strong> Una transacción lleva la base de datos de un estado válido a otro. Todas las reglas (restricciones, triggers, cascadas) se cumplen antes y después.</div>
+  <div class="card-slide" style="font-size:0.72em;"><strong class="orange">I — Aislamiento:</strong> Las transacciones concurrentes se ejecutan como si fueran secuenciales. Los cambios de una transacción no son visibles para otras hasta el COMMIT.</div>
+  <div class="card-slide" style="font-size:0.72em;"><strong class="orange">D — Durabilidad:</strong> Una vez confirmada (COMMIT), la transacción persiste incluso ante fallos de sistema, cortes de energía o caídas del servidor.</div>
+</section>
+
+<section>
+  <h2>🏗 Diseño de BD para OLTP</h2>
+  <div class="two-col" style="font-size:0.72em;">
+    <div>
+      <h3 style="font-size:0.85em;">Normalización (3NF)</h3>
+      <div class="card-slide">Eliminar redundancia de datos</div>
+      <div class="card-slide">Cada campo depende solo de la clave primaria</div>
+      <div class="card-slide">Actualización en un solo lugar</div>
+      <div class="card-slide">Permite alto volumen de escrituras concurrentes</div>
+    </div>
+    <div>
+      <h3 style="font-size:0.85em;">Índices y optimización</h3>
+      <div class="card-slide">Índices en claves primarias (B-Tree)</div>
+      <div class="card-slide">Índices en columnas de búsqueda frecuente</div>
+      <div class="card-slide">Connection pooling para alta concurrencia</div>
+      <div class="card-slide">Particionamiento por fecha o región</div>
+    </div>
+  </div>
+  <div class="card-slide" style="font-size:0.72em; margin-top:0.5em;"><strong>Motores OLTP populares:</strong> PostgreSQL, MySQL, Oracle Database, Microsoft SQL Server, SQLite (desarrollo)</div>
+</section>
+
+<section>
+  <h2>📊 OLTP vs OLAP — Primera comparativa</h2>
+  <div style="font-size:0.70em; overflow-x:auto;">
+    <table style="width:100%; border-collapse:collapse; text-align:left;">
+      <tr style="background:rgba(230,126,34,0.3);">
+        <th style="padding:0.5em; border:1px solid rgba(255,255,255,0.2);">Aspecto</th>
+        <th style="padding:0.5em; border:1px solid rgba(255,255,255,0.2);">OLTP</th>
+        <th style="padding:0.5em; border:1px solid rgba(255,255,255,0.2);">OLAP</th>
+      </tr>
+      <tr style="background:rgba(255,255,255,0.03);">
+        <td style="padding:0.5em; border:1px solid rgba(255,255,255,0.1);">Propósito</td>
+        <td style="padding:0.5em; border:1px solid rgba(255,255,255,0.1);">Operaciones del día a día</td>
+        <td style="padding:0.5em; border:1px solid rgba(255,255,255,0.1);">Análisis y reportes históricos</td>
+      </tr>
+      <tr><td style="padding:0.5em; border:1px solid rgba(255,255,255,0.1);">Operaciones</td><td style="padding:0.5em; border:1px solid rgba(255,255,255,0.1);">INSERT, UPDATE, DELETE</td><td style="padding:0.5em; border:1px solid rgba(255,255,255,0.1);">SELECT con agregaciones</td></tr>
+      <tr style="background:rgba(255,255,255,0.03);"><td style="padding:0.5em; border:1px solid rgba(255,255,255,0.1);">Tamaño consulta</td><td style="padding:0.5em; border:1px solid rgba(255,255,255,0.1);">Pocas filas</td><td style="padding:0.5em; border:1px solid rgba(255,255,255,0.1);">Millones de filas</td></tr>
+      <tr><td style="padding:0.5em; border:1px solid rgba(255,255,255,0.1);">Esquema</td><td style="padding:0.5em; border:1px solid rgba(255,255,255,0.1);">Normalizado (3NF)</td><td style="padding:0.5em; border:1px solid rgba(255,255,255,0.1);">Desnormalizado (Estrella/Copo)</td></tr>
+      <tr style="background:rgba(255,255,255,0.03);"><td style="padding:0.5em; border:1px solid rgba(255,255,255,0.1);">Usuarios</td><td style="padding:0.5em; border:1px solid rgba(255,255,255,0.1);">Miles concurrentes</td><td style="padding:0.5em; border:1px solid rgba(255,255,255,0.1);">Pocos analistas</td></tr>
+    </table>
+  </div>
+</section>
+
+<section>
+  <h2>🐍 OLTP con Python y SQLite</h2>
+  <pre><code class="language-python">import sqlite3
+
+# Crear BD en memoria (OLTP simulado)
+conn = sqlite3.connect(':memory:')
+conn.execute("PRAGMA journal_mode=WAL")  # Mejor concurrencia
+
+conn.execute('''CREATE TABLE cuentas (
+    id INTEGER PRIMARY KEY,
+    titular TEXT NOT NULL,
+    saldo REAL NOT NULL CHECK(saldo >= 0)
+)''')
+
+conn.execute('''CREATE TABLE transacciones (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    cuenta_origen INTEGER,
+    cuenta_destino INTEGER,
+    monto REAL,
+    fecha TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY(cuenta_origen) REFERENCES cuentas(id)
+)''')
+
+# Insertar datos
+conn.executemany("INSERT INTO cuentas VALUES (?,?,?)",
+    [(1,'Ana García',1000), (2,'Luis Pérez',500), (3,'María López',750)])
+conn.commit()
+print("✅ BD OLTP creada")</code></pre>
+</section>
+
+<section>
+  <h2>📝 Resumen</h2>
+  <div class="card-slide">✔ OLTP = sistemas para transacciones operacionales en tiempo real</div>
+  <div class="card-slide">✔ <strong class="orange">ACID</strong>: Atomicidad, Consistencia, Aislamiento, Durabilidad</div>
+  <div class="card-slide">✔ Diseño normalizado (3NF) para evitar redundancia y permitir escrituras concurrentes</div>
+  <div class="card-slide">✔ Optimizado para muchas transacciones pequeñas con alta concurrencia</div>
+  <div class="card-slide">✔ Contrasta con OLAP: OLTP para operar, OLAP para analizar</div>
+  <p style="font-size:0.7em; opacity:0.6; margin-top:1em;">💻 <strong>Próximo:</strong> Taller — Simular sistema bancario OLTP con Python y SQLite</p>
+</section>
+
+</div></div>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/highlight/highlight.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes/notes.js"></script>
+<script>Reveal.initialize({ hash:true, slideNumber:'c/t', transition:'slide', plugins:[RevealHighlight,RevealNotes] });</script>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Calidad de Software — Semana 07 — Estándares IEEE</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/night.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/styles/atom-one-dark.min.css">
+  <style>
+    :root { --ister-orange: #e67e22; }
+    .reveal h1, .reveal h2 { color: var(--ister-orange); }
+    .reveal h3 { color: #7ec8e3; }
+    .orange { color: var(--ister-orange); }
+    .badge-tag { background:var(--ister-orange); color:#fff; padding:3px 12px; border-radius:20px; font-size:0.65em; }
+    .card-slide { background:rgba(255,255,255,0.05); border-left:4px solid var(--ister-orange); border-radius:8px; padding:0.6em 1em; margin:0.4em 0; text-align:left; }
+    .v-card { background:rgba(255,255,255,0.07); border-radius:10px; padding:1em; }
+    .two-col { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+    .reveal pre { font-size:0.68em; }
+  </style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+<section>
+  <p class="badge-tag">ISTER 2026-1 &nbsp;|&nbsp; Semana 07</p>
+  <h1 style="font-size:1.7em; margin-top:0.5em;">Estándares <span style="color:#fff">IEEE</span><br>de Calidad de Software</h1>
+  <h3 style="font-size:0.9em; color:rgba(255,255,255,0.6);">IEEE 730 · IEEE 829 · IEEE 1028 · IEEE 1012</h3>
+  <p style="font-size:0.65em; opacity:0.5; margin-top:2em;">Ing. Juan Minango, PhD &nbsp;|&nbsp; Calidad de Software &nbsp;|&nbsp; 2026-1</p>
+</section>
+
+<section>
+  <h2>🎯 Objetivos</h2>
+  <div class="card-slide">📌 Conocer los principales estándares IEEE aplicables a la calidad de software</div>
+  <div class="card-slide">📌 Comprender el rol del Plan SQA (IEEE 730) en proyectos de software</div>
+  <div class="card-slide">📌 Aplicar IEEE 829 para documentación de pruebas</div>
+  <div class="card-slide">📌 Generar automáticamente un Plan SQA con Python</div>
+</section>
+
+<section>
+  <h2>🏛 ¿Por qué estándares IEEE?</h2>
+  <p style="font-size:0.82em;">El <strong class="orange">IEEE (Institute of Electrical and Electronics Engineers)</strong> desarrolla estándares técnicos reconocidos mundialmente para ingeniería de software, complementando los estándares ISO.</p>
+  <div class="two-col" style="font-size:0.72em; margin-top:0.6em;">
+    <div class="v-card">
+      <h3 style="font-size:0.85em;">Estándares clave de calidad</h3>
+      <div class="card-slide"><strong>IEEE 730:</strong> Plan de Aseguramiento de Calidad del Software (SQAP)</div>
+      <div class="card-slide"><strong>IEEE 829:</strong> Documentación de pruebas de software</div>
+      <div class="card-slide"><strong>IEEE 1028:</strong> Revisiones y auditorías del software</div>
+      <div class="card-slide"><strong>IEEE 1012:</strong> Verificación y Validación (V&V)</div>
+    </div>
+    <div class="v-card">
+      <h3 style="font-size:0.85em;">Otros estándares relevantes</h3>
+      <div class="card-slide"><strong>IEEE 1061:</strong> Métricas de calidad del software</div>
+      <div class="card-slide"><strong>IEEE 1471:</strong> Descripción arquitectónica del software</div>
+      <div class="card-slide"><strong>IEEE 1233:</strong> Guía de requisitos del sistema</div>
+      <div class="card-slide"><strong>IEEE 830:</strong> Especificación de requisitos (SRS)</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>📋 IEEE 730 — Plan SQA</h2>
+  <p style="font-size:0.8em;">El <strong class="orange">Software Quality Assurance Plan (SQAP)</strong> es el documento que define cómo se asegurará la calidad a lo largo del ciclo de vida del proyecto.</p>
+  <div class="card-slide" style="font-size:0.72em;"><strong>1. Propósito y alcance:</strong> ¿A qué sistema aplica? ¿Qué actividades cubre?</div>
+  <div class="card-slide" style="font-size:0.72em;"><strong>2. Documentos de referencia:</strong> Estándares y normas aplicables (ISO, IEEE)</div>
+  <div class="card-slide" style="font-size:0.72em;"><strong>3. Gestión:</strong> Organización, responsabilidades del equipo de QA</div>
+  <div class="card-slide" style="font-size:0.72em;"><strong>4. Documentación:</strong> Qué documentos se producirán (SRS, diseño, pruebas, manuales)</div>
+  <div class="card-slide" style="font-size:0.72em;"><strong>5. Estándares, prácticas y convenciones:</strong> PEP8, naming conventions, Git flow</div>
+  <div class="card-slide" style="font-size:0.72em;"><strong>6. Revisiones y auditorías:</strong> Tipo, frecuencia, criterios de entrada/salida</div>
+  <div class="card-slide" style="font-size:0.72em;"><strong>7. Gestión de problemas:</strong> Cómo se registran, escalan y cierran los defectos</div>
+</section>
+
+<section>
+  <h2>🧪 IEEE 829 — Documentación de Pruebas</h2>
+  <p style="font-size:0.8em;">El estándar <strong class="orange">IEEE 829</strong> define los documentos que deben producirse en cada fase de pruebas:</p>
+  <div class="two-col" style="font-size:0.7em; margin-top:0.5em;">
+    <div>
+      <div class="card-slide"><strong>Plan de Pruebas:</strong> alcance, estrategia, recursos, calendario, criterios de éxito</div>
+      <div class="card-slide"><strong>Especificación de Diseño:</strong> qué técnicas y enfoque de prueba se usará</div>
+      <div class="card-slide"><strong>Especificación de Casos:</strong> entradas, condiciones, resultados esperados</div>
+      <div class="card-slide"><strong>Especificación de Procedimientos:</strong> pasos detallados para ejecutar cada prueba</div>
+    </div>
+    <div>
+      <div class="card-slide"><strong>Registro de Pruebas:</strong> qué se ejecutó, cuándo, con qué resultado</div>
+      <div class="card-slide"><strong>Informe de Incidentes:</strong> descripción y prioridad de cada defecto encontrado</div>
+      <div class="card-slide"><strong>Resumen de Pruebas:</strong> evaluación global de la calidad del sistema</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>🐍 Generar Plan SQA con Python</h2>
+  <pre><code class="language-python">from datetime import date
+
+def generar_sqap(proyecto: dict) -> str:
+    """Genera un Plan SQA básico según IEEE 730."""
+    hoy = date.today().isoformat()
+    return f"""
+PLAN DE ASEGURAMIENTO DE CALIDAD DE SOFTWARE (SQAP)
+IEEE Std 730 — Versión {proyecto['version']}
+=======================================================
+
+1. PROPÓSITO Y ALCANCE
+   Proyecto: {proyecto['nombre']}
+   Sistema:  {proyecto['descripcion']}
+   Período:  {proyecto['inicio']} — {proyecto['fin']}
+
+2. ESTÁNDARES APLICABLES
+   - ISO/IEC 25010:2011 (Modelo de calidad del producto)
+   - ISO/IEC 12207:2017 (Ciclo de vida del software)
+   - IEEE Std 830 (Especificación de requisitos)
+   - IEEE Std 829 (Documentación de pruebas)
+   - PEP 8 (Estilo de código Python)
+
+3. ACTIVIDADES DE ASEGURAMIENTO DE CALIDAD
+   ✅ Revisión de requisitos (SRS Review)
+   ✅ Revisión de diseño (Design Review)
+   ✅ Inspección de código (Code Review — mín. 2 revisores)
+   ✅ Pruebas unitarias (cobertura mín. 80%)
+   ✅ Pruebas de integración
+   ✅ Pruebas de aceptación con el cliente
+
+4. MÉTRICAS DE CALIDAD
+   - Densidad de defectos: < 0.5 bugs/KLOC
+   - Cobertura de pruebas: ≥ 80%
+   - Score pylint: ≥ 8.0/10
+   - Tiempo de resolución de bugs críticos: < 24h
+
+Generado automáticamente el {hoy}
+"""
+
+plan = generar_sqap({
+    'nombre': 'Sistema de Gestión Estudiantil',
+    'descripcion': 'Portal web para gestión académica ISTER',
+    'version': '1.0', 'inicio': '2026-03-01', 'fin': '2026-06-30'
+})
+print(plan)</code></pre>
+</section>
+
+<section>
+  <h2>📝 Resumen</h2>
+  <div class="card-slide">✔ Los estándares IEEE complementan ISO con guías técnicas detalladas para QA</div>
+  <div class="card-slide">✔ <strong class="orange">IEEE 730 (SQAP):</strong> plan integral de aseguramiento de calidad con 7 secciones mínimas</div>
+  <div class="card-slide">✔ <strong class="orange">IEEE 829:</strong> estandariza toda la documentación del proceso de pruebas</div>
+  <div class="card-slide">✔ <strong class="orange">IEEE 1028:</strong> define los tipos y procedimientos de revisiones y auditorías</div>
+  <div class="card-slide">✔ <strong class="orange">IEEE 1012:</strong> guía los procesos de Verificación (¿lo construimos bien?) y Validación (¿construimos lo correcto?)</div>
+  <div class="card-slide">✔ Python permite generar documentación SQA automáticamente y de forma reproducible</div>
+</section>
+
+</div></div>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/highlight/highlight.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes/notes.js"></script>
+<script>Reveal.initialize({ hash:true, slideNumber:'c/t', transition:'slide', plugins:[RevealHighlight,RevealNotes] });</script>
+</body>
+</html>

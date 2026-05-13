@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Calidad de Software — Semana 05 — ISO 25000</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/night.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/styles/atom-one-dark.min.css">
+  <style>
+    :root { --ister-orange: #e67e22; }
+    .reveal h1, .reveal h2 { color: var(--ister-orange); }
+    .reveal h3 { color: #7ec8e3; }
+    .orange { color: var(--ister-orange); }
+    .badge-tag { background:var(--ister-orange); color:#fff; padding:3px 12px; border-radius:20px; font-size:0.65em; }
+    .card-slide { background:rgba(255,255,255,0.05); border-left:4px solid var(--ister-orange); border-radius:8px; padding:0.6em 1em; margin:0.4em 0; text-align:left; }
+    .v-card { background:rgba(255,255,255,0.07); border-radius:10px; padding:1em; }
+    .two-col { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+    .four-col { display:grid; grid-template-columns:1fr 1fr 1fr 1fr; gap:0.6rem; }
+    .reveal pre { font-size:0.7em; }
+  </style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+<section>
+  <p class="badge-tag">ISTER 2026-1 &nbsp;|&nbsp; Semana 05</p>
+  <h1 style="font-size:1.7em; margin-top:0.5em;">Familia <span style="color:#fff">ISO 25000</span></h1>
+  <h3 style="font-size:0.9em; color:rgba(255,255,255,0.6);">SQuaRE · Calidad del Producto Software · Evaluación</h3>
+  <p style="font-size:0.65em; opacity:0.5; margin-top:2em;">Ing. Juan Minango, PhD &nbsp;|&nbsp; Calidad de Software &nbsp;|&nbsp; 2026-1</p>
+</section>
+
+<section>
+  <h2>🎯 Objetivos</h2>
+  <div class="card-slide">📌 Conocer la estructura de la familia ISO 25000 (SQuaRE)</div>
+  <div class="card-slide">📌 Aplicar el modelo de calidad ISO 25010 para evaluar productos software</div>
+  <div class="card-slide">📌 Comprender ISO 25012 para la calidad de los datos</div>
+  <div class="card-slide">📌 Implementar una herramienta de evaluación de calidad basada en ISO 25010</div>
+</section>
+
+<section>
+  <h2>📋 ¿Qué es SQuaRE?</h2>
+  <p style="font-size:0.82em;"><strong class="orange">SQuaRE (Software Quality Requirements and Evaluation)</strong> es la familia ISO/IEC 25000 que consolida todos los estándares previos de calidad del producto software en un único marco coherente.</p>
+  <div class="four-col" style="font-size:0.65em; margin-top:0.6em;">
+    <div class="v-card" style="text-align:center; border-top:2px solid var(--ister-orange);">
+      <strong>ISO 25010</strong><br>Modelo de Calidad<br><em>¿Qué medir?</em>
+    </div>
+    <div class="v-card" style="text-align:center; border-top:2px solid #2980b9;">
+      <strong>ISO 25012</strong><br>Calidad de Datos<br><em>Datos del sistema</em>
+    </div>
+    <div class="v-card" style="text-align:center; border-top:2px solid #27ae60;">
+      <strong>ISO 25020</strong><br>Modelo de Medición<br><em>¿Cómo medir?</em>
+    </div>
+    <div class="v-card" style="text-align:center; border-top:2px solid #8e44ad;">
+      <strong>ISO 25040</strong><br>Evaluación<br><em>¿Cómo evaluar?</em>
+    </div>
+  </div>
+  <div class="card-slide" style="font-size:0.7em; margin-top:0.5em;">Reemplaza y consolida las series ISO 9126, ISO 14598 e ISO 12119</div>
+</section>
+
+<section>
+  <h2>⚙️ ISO 25010 — Modelo de Calidad del Producto</h2>
+  <p style="font-size:0.8em;">Define <strong class="orange">8 características</strong> de calidad del producto software, cada una con subcaracterísticas medibles:</p>
+  <div class="two-col" style="font-size:0.68em; margin-top:0.5em;">
+    <div>
+      <div class="card-slide"><strong class="orange">Adecuación Funcional:</strong> completitud, corrección, idoneidad funcional</div>
+      <div class="card-slide"><strong class="orange">Eficiencia de Rendimiento:</strong> comportamiento temporal, utilización de recursos, capacidad</div>
+      <div class="card-slide"><strong class="orange">Compatibilidad:</strong> coexistencia, interoperabilidad</div>
+      <div class="card-slide"><strong class="orange">Usabilidad:</strong> reconocimiento, aprendizaje, operabilidad, protección, estética, accesibilidad</div>
+    </div>
+    <div>
+      <div class="card-slide"><strong class="orange">Fiabilidad:</strong> madurez, disponibilidad, tolerancia a fallos, recuperabilidad</div>
+      <div class="card-slide"><strong class="orange">Seguridad:</strong> confidencialidad, integridad, no repudio, autenticidad, responsabilidad</div>
+      <div class="card-slide"><strong class="orange">Mantenibilidad:</strong> modularidad, reusabilidad, analizabilidad, modificabilidad, testeabilidad</div>
+      <div class="card-slide"><strong class="orange">Portabilidad:</strong> adaptabilidad, instalabilidad, reemplazabilidad</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>🗄 ISO 25012 — Calidad de los Datos</h2>
+  <p style="font-size:0.8em;">La norma <strong class="orange">ISO 25012</strong> define 15 características de calidad de los datos, organizadas en dos perspectivas:</p>
+  <div class="two-col" style="font-size:0.7em; margin-top:0.5em;">
+    <div class="v-card">
+      <h3 style="font-size:0.85em;">Inherentes (datos en sí)</h3>
+      <div class="card-slide">Exactitud — los datos son correctos</div>
+      <div class="card-slide">Completitud — sin valores faltantes</div>
+      <div class="card-slide">Consistencia — sin contradicciones</div>
+      <div class="card-slide">Credibilidad — fuente confiable</div>
+      <div class="card-slide">Actualidad — datos al día</div>
+    </div>
+    <div class="v-card">
+      <h3 style="font-size:0.85em;">Del sistema (BD + contexto)</h3>
+      <div class="card-slide">Accesibilidad — disponibles cuando se necesitan</div>
+      <div class="card-slide">Conformidad — siguen estándares</div>
+      <div class="card-slide">Confidencialidad — protegidos</div>
+      <div class="card-slide">Eficiencia — recuperación rápida</div>
+      <div class="card-slide">Precisión — grado de exactitud numérica</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>🐍 Evaluación ISO 25010 en Python</h2>
+  <pre><code class="language-python">from dataclasses import dataclass
+from typing import Dict
+
+@dataclass
+class Evaluacion25010:
+    sistema: str
+    pesos: Dict[str, float] = None  # Importancia relativa por característica
+
+    CARACTERISTICAS = [
+        'adecuacion_funcional', 'eficiencia_rendimiento', 'compatibilidad',
+        'usabilidad', 'fiabilidad', 'seguridad', 'mantenibilidad', 'portabilidad'
+    ]
+
+    def evaluar(self, puntuaciones: Dict[str, float]) -> dict:
+        """Puntuaciones de 0 a 10 por característica"""
+        pesos = self.pesos or {c: 1.0 for c in self.CARACTERISTICAS}
+        peso_total = sum(pesos.get(c, 1.0) for c in self.CARACTERISTICAS)
+
+        score_global = sum(
+            puntuaciones.get(c, 0) * pesos.get(c, 1.0)
+            for c in self.CARACTERISTICAS
+        ) / peso_total
+
+        return {
+            'sistema': self.sistema,
+            'score_global': round(score_global, 2),
+            'nivel': 'Excelente' if score_global >= 8 else
+                     'Bueno' if score_global >= 6 else
+                     'Aceptable' if score_global >= 4 else 'Crítico',
+            'por_caracteristica': {c: puntuaciones.get(c, 0) for c in self.CARACTERISTICAS}
+        }</code></pre>
+</section>
+
+<section>
+  <h2>📝 Resumen</h2>
+  <div class="card-slide">✔ SQuaRE (ISO 25000) consolida los estándares de calidad del producto en un único marco</div>
+  <div class="card-slide">✔ <strong class="orange">ISO 25010</strong>: 8 características de calidad con subcaracterísticas medibles</div>
+  <div class="card-slide">✔ <strong class="orange">ISO 25012</strong>: 15 características de calidad de los datos (inherentes + del sistema)</div>
+  <div class="card-slide">✔ ISO 25020 define cómo medir; ISO 25040 define el proceso de evaluación</div>
+  <div class="card-slide">✔ Python permite automatizar la evaluación y generar reportes de cumplimiento</div>
+  <p style="font-size:0.7em; opacity:0.6; margin-top:1em;">💻 <strong>Próximo:</strong> Taller — Implementar herramienta completa de evaluación ISO 25010 con reportes gráficos</p>
+</section>
+
+</div></div>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/highlight/highlight.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes/notes.js"></script>
+<script>Reveal.initialize({ hash:true, slideNumber:'c/t', transition:'slide', plugins:[RevealHighlight,RevealNotes] });</script>
+</body>
+</html>

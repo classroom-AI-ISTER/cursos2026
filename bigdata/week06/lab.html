@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Big Data — Taller Semana 06</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/styles/atom-one-dark.min.css">
+  <link rel="stylesheet" href="../../assets/css/shared.css">
+</head>
+<body>
+<script src="../../assets/js/auth.js"></script>
+<script>checkAuth('bigdata', '../login.html');</script>
+<nav class="navbar navbar-dark navbar-ister px-3 sticky-top">
+  <a class="navbar-brand" href="../../index.html">🏛 ISTER</a>
+  <span class="course-title ms-2">📊 Big Data</span>
+  <div class="ms-auto d-flex gap-2">
+    <button id="darkModeToggle" class="btn btn-sm btn-outline-light"><i id="themeIcon" class="bi bi-sun-fill"></i></button>
+    <button class="btn btn-sm btn-outline-danger" onclick="logout('bigdata','../login.html')"><i class="bi bi-box-arrow-right"></i></button>
+  </div>
+</nav>
+<div class="d-flex">
+  <nav class="sidebar bg-dark sidebar-nav">
+    <div class="nav-section">Navegación</div>
+    <a class="nav-link" href="../home.html"><i class="bi bi-house-fill"></i> Inicio</a>
+    <div class="nav-section mt-2">Semanas</div>
+    <div><a class="nav-link week-toggle" data-bs-toggle="collapse" data-bs-target="#s1"><i class="bi bi-calendar-week"></i> Sem 01</a><div class="collapse" id="s1"><a class="nav-link week-sub" href="../week01/page.html"><i class="bi bi-easel2"></i> Material</a><a class="nav-link week-sub" href="../week01/lab.html"><i class="bi bi-terminal"></i> Taller</a></div></div>
+    <div><a class="nav-link week-toggle" data-bs-toggle="collapse" data-bs-target="#s2"><i class="bi bi-calendar-week"></i> Sem 02</a><div class="collapse" id="s2"><a class="nav-link week-sub" href="../week02/page.html"><i class="bi bi-easel2"></i> Material</a><a class="nav-link week-sub" href="../week02/lab.html"><i class="bi bi-terminal"></i> Taller</a></div></div>
+    <div><a class="nav-link week-toggle" data-bs-toggle="collapse" data-bs-target="#s3"><i class="bi bi-calendar-week"></i> Sem 03</a><div class="collapse" id="s3"><a class="nav-link week-sub" href="../week03/page.html"><i class="bi bi-easel2"></i> Material</a><a class="nav-link week-sub" href="../week03/lab.html"><i class="bi bi-terminal"></i> Taller</a></div></div>
+    <div><a class="nav-link week-toggle" data-bs-toggle="collapse" data-bs-target="#s4"><i class="bi bi-calendar-week"></i> Sem 04</a><div class="collapse" id="s4"><a class="nav-link week-sub" href="../week04/page.html"><i class="bi bi-easel2"></i> Material</a><a class="nav-link week-sub" href="../week04/lab.html"><i class="bi bi-terminal"></i> Taller</a></div></div>
+    <div><a class="nav-link week-toggle" data-bs-toggle="collapse" data-bs-target="#s5"><i class="bi bi-calendar-week"></i> Sem 05</a><div class="collapse" id="s5"><a class="nav-link week-sub" href="../week05/page.html"><i class="bi bi-easel2"></i> Material</a><a class="nav-link week-sub" href="../week05/lab.html"><i class="bi bi-terminal"></i> Taller</a></div></div>
+    <div><a class="nav-link week-toggle" data-bs-toggle="collapse" data-bs-target="#s6" aria-expanded="true"><i class="bi bi-calendar-week"></i> Sem 06</a><div class="collapse show" id="s6"><a class="nav-link week-sub" href="page.html"><i class="bi bi-easel2"></i> Material</a><a class="nav-link week-sub active" href="lab.html"><i class="bi bi-terminal"></i> Taller</a></div></div>
+    <div><a class="nav-link week-toggle" data-bs-toggle="collapse" data-bs-target="#s7"><i class="bi bi-calendar-week"></i> Sem 07</a><div class="collapse" id="s7"><a class="nav-link week-sub" href="../week07/page.html"><i class="bi bi-easel2"></i> Material</a><a class="nav-link week-sub" href="../week07/lab.html"><i class="bi bi-terminal"></i> Taller</a></div></div>
+  </nav>
+  <main class="main-content">
+    <nav aria-label="breadcrumb" class="breadcrumb-bar">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="../home.html">📊 Big Data</a></li>
+        <li class="breadcrumb-item"><a href="page.html">🗓 Semana 06</a></li>
+        <li class="breadcrumb-item active">💻 Taller Práctico</li>
+      </ol>
+    </nav>
+    <div class="week-header">
+      <h1>💻 Taller 06 — Cubo OLAP de Ventas con pandas</h1>
+      <p class="subtitle">Semana 06 &nbsp;|&nbsp; Big Data &nbsp;|&nbsp; Duración estimada: 60 minutos</p>
+    </div>
+    <div class="row g-3 mb-4">
+      <div class="col-md-3"><div class="section-card text-center" style="padding:1rem;"><div style="font-size:1.8rem;">🎯</div><div class="small fw-bold mt-1">Objetivo</div><div class="small opacity-75">Construir cubo OLAP con roll-up, drill-down, slice</div></div></div>
+      <div class="col-md-3"><div class="section-card text-center" style="padding:1rem;"><div style="font-size:1.8rem;">🐍</div><div class="small fw-bold mt-1">Lenguaje</div><div class="small opacity-75">Python 3.x</div></div></div>
+      <div class="col-md-3"><div class="section-card text-center" style="padding:1rem;"><div style="font-size:1.8rem;">📦</div><div class="small fw-bold mt-1">Librerías</div><div class="small opacity-75">pandas, matplotlib, numpy</div></div></div>
+      <div class="col-md-3"><div class="section-card text-center" style="padding:1rem;"><div style="font-size:1.8rem;">⏱</div><div class="small fw-bold mt-1">Duración</div><div class="small opacity-75">60 minutos</div></div></div>
+    </div>
+
+    <div class="lab-step">
+      <h5>Paso 1 — Generar Data Warehouse de ventas</h5>
+      <div style="position:relative;">
+        <button class="copy-btn btn btn-secondary" onclick="copyCode(this)">📋 Copiar</button>
+        <pre class="code-block"><code class="language-python">import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+
+np.random.seed(2026)
+N = 50000
+
+# Tabla de hechos (FACT TABLE) simulada
+df = pd.DataFrame({
+    # Dimensión Tiempo
+    'año':       np.random.choice([2022, 2023, 2024, 2025], N, p=[0.15,0.25,0.35,0.25]),
+    'trimestre': np.random.choice(['Q1','Q2','Q3','Q4'], N),
+    'mes':       np.random.randint(1, 13, N),
+    # Dimensión Geografía
+    'pais':      np.random.choice(['Ecuador','Colombia','Peru','Chile'], N, p=[0.4,0.25,0.2,0.15]),
+    'region':    np.random.choice(['Norte','Sur','Centro','Costa','Oriente'], N),
+    # Dimensión Producto
+    'categoria': np.random.choice(['Electrónica','Ropa','Hogar','Alimentos','Deportes'], N, p=[0.3,0.2,0.2,0.2,0.1]),
+    'subcateg':  np.random.choice(['Premium','Estándar','Económico'], N, p=[0.2,0.5,0.3]),
+    # Dimensión Vendedor
+    'canal':     np.random.choice(['Online','Tienda Física','Mayorista'], N, p=[0.45,0.4,0.15]),
+    # Medidas (FACTS)
+    'ventas':    np.random.exponential(350, N).round(2),
+    'unidades':  np.random.randint(1, 25, N),
+    'descuento': np.random.choice([0,5,10,15,20], N, p=[0.4,0.2,0.2,0.1,0.1]),
+})
+df['margen'] = (df['ventas'] * (1 - df['descuento']/100)).round(2)
+
+print(f"Data Warehouse: {N:,} registros | {df.shape[1]} dimensiones")
+print(f"Período: {df['año'].min()} — {df['año'].max()}")
+print(f"Ventas totales: ${df['ventas'].sum():,.0f}")</code></pre>
+      </div>
+    </div>
+
+    <div class="lab-step">
+      <h5>Paso 2 — Operaciones OLAP con pivot_table</h5>
+      <div style="position:relative;">
+        <button class="copy-btn btn btn-secondary" onclick="copyCode(this)">📋 Copiar</button>
+        <pre class="code-block"><code class="language-python"># ---- ROLL-UP: Agregar de región a país ----
+print("=== ROLL-UP: Ventas por País y Año ===")
+cubo_pais_año = df.pivot_table(
+    values='ventas', index='pais', columns='año', aggfunc='sum', margins=True
+).round(0)
+print(cubo_pais_año.to_string())
+
+# ---- DRILL-DOWN: Desglosar Ecuador por región ----
+print("\n=== DRILL-DOWN: Ecuador por Región y Trimestre ===")
+ecuador = df[df['pais'] == 'Ecuador']
+cubo_drill = ecuador.pivot_table(
+    values='ventas', index='region', columns='trimestre', aggfunc='sum', margins=True
+).round(0)
+print(cubo_drill.to_string())
+
+# ---- SLICE: Filtrar solo canal Online ----
+print("\n=== SLICE: Solo Canal Online — Top categorías ===")
+online = df[df['canal'] == 'Online']
+top_online = online.groupby('categoria')['ventas'].agg(['sum','mean','count'])
+top_online.columns = ['Total', 'Promedio', 'Transacciones']
+print(top_online.sort_values('Total', ascending=False).round(0))
+
+# ---- DICE: Múltiples filtros simultáneos ----
+print("\n=== DICE: Ecuador + Online + 2024-2025 ===")
+dice = df[(df['pais']=='Ecuador') & (df['canal']=='Online') & (df['año']>=2024)]
+print(f"Registros filtrados: {len(dice):,}")
+print(dice.groupby('categoria')['ventas'].sum().sort_values(ascending=False).round(0))</code></pre>
+      </div>
+    </div>
+
+    <div class="lab-step">
+      <h5>Paso 3 — Dashboard OLAP visual</h5>
+      <div style="position:relative;">
+        <button class="copy-btn btn btn-secondary" onclick="copyCode(this)">📋 Copiar</button>
+        <pre class="code-block"><code class="language-python">fig, axes = plt.subplots(2, 2, figsize=(15, 10))
+fig.suptitle('Dashboard OLAP — Análisis de Ventas 2022-2025', fontsize=14, fontweight='bold')
+
+# 1. Evolución temporal (Roll-up)
+ventas_año = df.groupby('año')['ventas'].sum()
+axes[0,0].bar(ventas_año.index, ventas_año.values, color=['#2980b9','#e67e22','#27ae60','#8e44ad'])
+axes[0,0].set_title('Ventas Totales por Año (Roll-up)')
+axes[0,0].set_ylabel('Ventas ($)')
+
+# 2. Mapa de calor — País x Categoría (Slice)
+heatmap_data = df.pivot_table(values='ventas', index='pais', columns='categoria', aggfunc='sum')
+im = axes[0,1].imshow(heatmap_data.values, cmap='YlOrRd', aspect='auto')
+axes[0,1].set_xticks(range(len(heatmap_data.columns)))
+axes[0,1].set_xticklabels(heatmap_data.columns, rotation=25, ha='right', fontsize=8)
+axes[0,1].set_yticks(range(len(heatmap_data.index)))
+axes[0,1].set_yticklabels(heatmap_data.index)
+axes[0,1].set_title('Mapa de Calor: País x Categoría')
+plt.colorbar(im, ax=axes[0,1])
+
+# 3. Canal de venta por trimestre (Drill-down)
+canal_trim = df.pivot_table(values='ventas', index='canal', columns='trimestre', aggfunc='sum')
+canal_trim.T.plot(kind='bar', ax=axes[1,0], colormap='Set2')
+axes[1,0].set_title('Canal de Venta por Trimestre (Drill-down)')
+axes[1,0].set_xlabel('')
+axes[1,0].legend(fontsize=8)
+
+# 4. Tendencia de margen por subcategoría
+margen_sub = df.groupby(['año','subcateg'])['margen'].mean().unstack()
+margen_sub.plot(ax=axes[1,1], marker='o')
+axes[1,1].set_title('Margen Promedio por Subcategoría (Pivot)')
+axes[1,1].set_ylabel('Margen ($)')
+
+plt.tight_layout()
+plt.savefig('dashboard_olap.png', dpi=150, bbox_inches='tight')
+plt.show()
+print("✅ Dashboard OLAP guardado")</code></pre>
+      </div>
+    </div>
+
+    <div class="section-card" style="border-color:rgba(230,126,34,0.4);">
+      <div class="section-title"><i class="bi bi-pencil-fill"></i> Ejercicios</div>
+      <ol class="small">
+        <li class="mb-2"><strong>Esquema estrella:</strong> Divide el DataFrame en tablas separadas (dim_tiempo, dim_geo, dim_producto, fact_ventas) y simula un JOIN SQL con pandas merge.</li>
+        <li class="mb-2"><strong>Top N:</strong> Para cada país, encuentra las 3 categorías con mayor crecimiento entre 2023 y 2025. Presenta en una tabla comparativa.</li>
+        <li class="mb-2"><strong>Análisis de descuentos:</strong> ¿Qué canal aplica más descuentos? ¿El descuento aumenta el volumen de unidades vendidas? Usa correlación de pandas.</li>
+        <li class="mb-2"><strong>KPIs ejecutivos:</strong> Calcula los 5 KPIs más importantes del Data Warehouse: crecimiento YoY, ticket promedio, margen neto, canal más rentable y categoría estrella.</li>
+      </ol>
+    </div>
+    <div class="section-card" style="border-color:rgba(39,174,96,0.4);">
+      <div class="section-title" style="color:#27ae60;"><i class="bi bi-check-circle-fill"></i> Entrega</div>
+      <p class="small mb-0">Sube a <strong>Moodle</strong>: notebook con cubo OLAP, dashboard PNG y análisis de los 5 KPIs ejecutivos.</p>
+    </div>
+    <div class="d-flex justify-content-between mt-3">
+      <a href="page.html" class="btn btn-outline-secondary btn-sm"><i class="bi bi-arrow-left me-1"></i> Material Sem. 06</a>
+      <a href="../week07/page.html" class="btn btn-outline-warning btn-sm">Semana 07 <i class="bi bi-arrow-right ms-1"></i></a>
+    </div>
+  </main>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/highlight.min.js"></script>
+<script src="../../assets/js/nav.js"></script>
+<script>hljs.highlightAll(); function copyCode(btn){const code=btn.nextElementSibling.querySelector('code').innerText;navigator.clipboard.writeText(code).then(()=>{btn.textContent='✅ Copiado';setTimeout(()=>btn.textContent='📋 Copiar',2000);});}</script>
+</body>
+</html>

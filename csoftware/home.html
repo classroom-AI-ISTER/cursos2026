@@ -1,0 +1,117 @@
+﻿<!DOCTYPE html>
+<html lang="es" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calidad de Software — Inicio</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="../assets/css/shared.css">
+</head>
+<body>
+<script src="../assets/js/auth.js"></script>
+<script>checkAuth('csoftware', 'login.html');</script>
+<nav class="navbar navbar-dark navbar-ister px-3 sticky-top">
+  <a class="navbar-brand" href="../index.html">🏛 ISTER</a>
+  <span class="course-title ms-2">✅ Calidad de Software</span>
+  <div class="ms-auto d-flex gap-2">
+    <button id="darkModeToggle" class="btn btn-sm btn-outline-light"><i id="themeIcon" class="bi bi-sun-fill"></i></button>
+    <button class="btn btn-sm btn-outline-danger" onclick="logout('csoftware','login.html')"><i class="bi bi-box-arrow-right"></i></button>
+  </div>
+</nav>
+<div class="d-flex">
+  <nav class="sidebar bg-dark sidebar-nav">
+    <div class="nav-section">Navegación</div>
+    <a class="nav-link active" href="home.html"><i class="bi bi-house-fill"></i> Inicio</a>
+    <div class="nav-section mt-2">Semanas</div>
+    <div><a class="nav-link week-toggle" data-bs-toggle="collapse" data-bs-target="#sem1"><i class="bi bi-calendar-week"></i> Semana 01</a>
+      <div class="collapse" id="sem1"><a class="nav-link week-sub" href="week01/page.html"><i class="bi bi-easel2"></i> Material</a><a class="nav-link week-sub" href="week01/lab.html"><i class="bi bi-terminal"></i> Taller</a></div>
+    </div>
+    <div><a class="nav-link week-toggle" data-bs-toggle="collapse" data-bs-target="#sem2"><i class="bi bi-calendar-week"></i> Semana 02</a>
+      <div class="collapse" id="sem2"><a class="nav-link week-sub" href="week02/page.html"><i class="bi bi-easel2"></i> Material</a><a class="nav-link week-sub" href="week02/lab.html"><i class="bi bi-terminal"></i> Taller</a></div>
+    </div>
+    <div><a class="nav-link week-toggle" data-bs-toggle="collapse" data-bs-target="#sem3"><i class="bi bi-calendar-week"></i> Semana 03</a>
+      <div class="collapse" id="sem3"><a class="nav-link week-sub" href="week03/page.html"><i class="bi bi-easel2"></i> Material</a><a class="nav-link week-sub" href="week03/lab.html"><i class="bi bi-terminal"></i> Taller</a></div>
+    </div>
+    <div><a class="nav-link week-toggle" data-bs-toggle="collapse" data-bs-target="#sem4"><i class="bi bi-calendar-week"></i> Semana 04</a>
+      <div class="collapse" id="sem4"><a class="nav-link week-sub" href="week04/page.html"><i class="bi bi-easel2"></i> Material</a><a class="nav-link week-sub" href="week04/lab.html"><i class="bi bi-terminal"></i> Taller</a></div>
+    </div>
+    <div><a class="nav-link week-toggle" data-bs-toggle="collapse" data-bs-target="#sem5"><i class="bi bi-calendar-week"></i> Semana 05</a>
+      <div class="collapse" id="sem5"><a class="nav-link week-sub" href="week05/page.html"><i class="bi bi-easel2"></i> Material</a><a class="nav-link week-sub" href="week05/lab.html"><i class="bi bi-terminal"></i> Taller</a></div>
+    </div>
+    <div><a class="nav-link week-toggle" data-bs-toggle="collapse" data-bs-target="#sem6"><i class="bi bi-calendar-week"></i> Semana 06</a>
+      <div class="collapse" id="sem6"><a class="nav-link week-sub" href="week06/page.html"><i class="bi bi-easel2"></i> Material</a><a class="nav-link week-sub" href="week06/lab.html"><i class="bi bi-terminal"></i> Taller</a></div>
+    </div>
+    <div><a class="nav-link week-toggle" data-bs-toggle="collapse" data-bs-target="#sem7"><i class="bi bi-calendar-week"></i> Semana 07</a>
+      <div class="collapse" id="sem7"><a class="nav-link week-sub" href="week07/page.html"><i class="bi bi-easel2"></i> Material</a><a class="nav-link week-sub" href="week07/lab.html"><i class="bi bi-terminal"></i> Taller</a></div>
+    </div>  
+  </nav>
+  <main class="main-content">
+    <div class="home-header">
+      <div class="d-flex align-items-center gap-3 mb-3">
+        <span style="font-size:3rem;">✅</span>
+        <div>
+          <h2 class="fw-bold mb-1">Calidad de Software</h2>
+          <p class="mb-0 opacity-75">Sistemas y Gestión de Data &nbsp;|&nbsp; Tercer Nivel &nbsp;|&nbsp; 2026-1</p>
+        </div>
+      </div>
+      <p class="mb-2">El curso forma a los estudiantes para aplicar metodologías, estándares y principios de mejora continua en el desarrollo de software, garantizando calidad, seguridad y eficiencia a lo largo del ciclo de vida del software.</p>
+      <div class="d-flex flex-wrap gap-2">
+        <span class="badge bg-dark">48h Docencia</span>
+        <span class="badge bg-dark">32h Autónomo</span>
+        <span class="badge bg-dark">Python / unittest / Selenium</span>
+      </div>
+    </div>
+    <h5 class="fw-bold mb-3 text-orange">📅 Semanas disponibles</h5>
+    <div class="week-card">
+      <div class="week-num">01</div>
+      <div class="flex-grow-1"><div class="fw-semibold">Conceptos Fundamentales de Calidad</div><div class="small opacity-60">Definición, dimensiones, modelos McCall y Boehm</div></div>
+      <div class="d-flex gap-2"><a href="week01/page.html" class="btn btn-sm btn-outline-warning">📓 Material</a><a href="week01/lab.html" class="btn btn-sm btn-outline-info">💻 Taller</a></div>
+    </div>
+    <div class="week-card">
+      <div class="week-num">02</div>
+      <div class="flex-grow-1"><div class="fw-semibold">Modelos y Estándares de Calidad</div><div class="small opacity-60">Panorama ISO, IEEE, CMMI — herramientas de análisis</div></div>
+      <div class="d-flex gap-2"><a href="week02/page.html" class="btn btn-sm btn-outline-warning">📓 Material</a><a href="week02/lab.html" class="btn btn-sm btn-outline-info">💻 Taller</a></div>
+    </div>
+    <div class="week-card">
+      <div class="week-num">03</div>
+      <div class="flex-grow-1"><div class="fw-semibold">Calidad de Sistemas TI</div><div class="small opacity-60">Atributos: funcionalidad, fiabilidad, usabilidad, eficiencia</div></div>
+      <div class="d-flex gap-2"><a href="week03/page.html" class="btn btn-sm btn-outline-warning">📓 Material</a><a href="week03/lab.html" class="btn btn-sm btn-outline-info">💻 Taller</a></div>
+    </div>
+    <div class="week-card">
+      <div class="week-num">04</div>
+      <div class="flex-grow-1"><div class="fw-semibold">Familia ISO 9000 e ISO 12207</div><div class="small opacity-60">Estructura, procesos del ciclo de vida del software</div></div>
+      <div class="d-flex gap-2"><a href="week04/page.html" class="btn btn-sm btn-outline-warning">📓 Material</a><a href="week04/lab.html" class="btn btn-sm btn-outline-info">💻 Taller</a></div>
+    </div>
+        <div class="week-card">
+      <div class="week-num">05</div>
+      <div class="flex-grow-1"><div class="fw-semibold">Familia ISO 25000 — SQuaRE</div><div class="small opacity-60">Modelo de calidad ISO 25010, calidad de datos ISO 25012</div></div>
+      <div class="d-flex gap-2"><a href="week05/page.html" class="btn btn-sm btn-outline-warning">&#128218; Material</a><a href="week05/lab.html" class="btn btn-sm btn-outline-info">&#128187; Taller</a></div>
+    </div>
+    <div class="week-card">
+      <div class="week-num">06</div>
+      <div class="flex-grow-1"><div class="fw-semibold">Familia ISO 27000 — Seguridad</div><div class="small opacity-60">SGSI, triada CIA, controles ISO 27001, Fernet, HMAC</div></div>
+      <div class="d-flex gap-2"><a href="week06/page.html" class="btn btn-sm btn-outline-warning">&#128218; Material</a><a href="week06/lab.html" class="btn btn-sm btn-outline-info">&#128187; Taller</a></div>
+    </div>
+    <div class="week-card">
+      <div class="week-num">07</div>
+      <div class="flex-grow-1"><div class="fw-semibold">Estándares IEEE de Calidad</div><div class="small opacity-60">IEEE 730 (SQA Plan), IEEE 829 (pruebas), IEEE 1028</div></div>
+      <div class="d-flex gap-2"><a href="week07/page.html" class="btn btn-sm btn-outline-warning">&#128218; Material</a><a href="week07/lab.html" class="btn btn-sm btn-outline-info">&#128187; Taller</a></div>
+    </div>
+<div class="section-card mt-4" style="border-color:rgba(230,126,34,0.3);">
+      <div class="section-title"><i class="bi bi-book"></i> Bibliografía Principal</div>
+      <ul class="small mb-0">
+        <li>Mejía Trejo, J. (2024). <em>Principios de aseguramiento de calidad para el diseño de software.</em> AMIDI.</li>
+        <li>Sarmiento Rojas, J.A. et al. (2020). <em>Gestión de proyectos aplicada al PMBOK 6ED.</em> eLibro ISTER.</li>
+        <li>Pressman, R. (2010). <em>Ingeniería del software: Un enfoque práctico.</em> McGraw-Hill.</li>
+      </ul>
+    </div>
+  </main>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../assets/js/nav.js"></script>
+</body>
+</html>
+
+
+

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Calidad de Software — Semana 02 — Modelos y Estándares</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/night.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/styles/atom-one-dark.min.css">
+  <style>
+    :root { --ister-orange: #e67e22; }
+    .reveal h1, .reveal h2 { color: var(--ister-orange); }
+    .reveal h3 { color: #7ec8e3; }
+    .orange { color: var(--ister-orange); }
+    .badge-tag { background:var(--ister-orange); color:#fff; padding:3px 12px; border-radius:20px; font-size:0.65em; }
+    .card-slide { background:rgba(255,255,255,0.05); border-left:4px solid var(--ister-orange); border-radius:8px; padding:0.6em 1em; margin:0.4em 0; text-align:left; }
+    .v-card { background:rgba(255,255,255,0.07); border-radius:10px; padding:1em; }
+    .two-col { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+    .reveal pre { font-size:0.7em; }
+  </style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+<section>
+  <p class="badge-tag">ISTER 2026-1 &nbsp;|&nbsp; Semana 02</p>
+  <h1 style="font-size:1.7em; margin-top:0.5em;">Modelos y Estándares<br><span style="color:#fff">de Calidad</span></h1>
+  <h3 style="font-size:0.9em; color:rgba(255,255,255,0.6);">ISO · IEEE · CMMI</h3>
+  <p style="font-size:0.65em; opacity:0.5; margin-top:2em;">Ing. Juan Minango, PhD &nbsp;|&nbsp; Calidad de Software &nbsp;|&nbsp; 2026-1</p>
+</section>
+
+<section>
+  <h2>🎯 Objetivos</h2>
+  <div class="card-slide">📌 Conocer el panorama de estándares de calidad de software (ISO, IEEE, CMMI)</div>
+  <div class="card-slide">📌 Comprender la estructura y propósito de los principales estándares</div>
+  <div class="card-slide">📌 Analizar código Python con herramientas de calidad (pylint, radon)</div>
+  <div class="card-slide">📌 Interpretar reportes de calidad automatizados</div>
+</section>
+
+<section>
+  <h2>🌐 Panorama de Estándares</h2>
+  <p style="font-size:0.82em;">Los <strong class="orange">estándares de calidad</strong> son documentos que establecen requisitos, guías y criterios para asegurar la calidad en el desarrollo de software.</p>
+  <div class="two-col" style="font-size:0.72em; margin-top:0.8em;">
+    <div class="v-card">
+      <h3 style="font-size:0.85em;">Organismos emisores</h3>
+      <div class="card-slide"><strong>ISO:</strong> Int'l Organization for Standardization</div>
+      <div class="card-slide"><strong>IEC:</strong> Int'l Electrotechnical Commission</div>
+      <div class="card-slide"><strong>IEEE:</strong> Institute of Electrical and Electronics Engineers</div>
+      <div class="card-slide"><strong>SEI:</strong> Software Engineering Institute (CMMI)</div>
+    </div>
+    <div class="v-card">
+      <h3 style="font-size:0.85em;">Principales familias</h3>
+      <div class="card-slide">ISO 9000 — Gestión de calidad general</div>
+      <div class="card-slide">ISO 12207 — Ciclo de vida del software</div>
+      <div class="card-slide">ISO 25000 — Calidad del producto software</div>
+      <div class="card-slide">ISO 27000 — Seguridad de la información</div>
+      <div class="card-slide">CMMI — Madurez del proceso</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>📋 ISO 9001 aplicada a Software</h2>
+  <p style="font-size:0.8em;">La <strong class="orange">ISO 9001:2015</strong> especifica los requisitos de un Sistema de Gestión de Calidad (SGC). Aunque es genérica, se aplica ampliamente en organizaciones de software.</p>
+  <div class="card-slide" style="font-size:0.72em;"><strong>Principios:</strong> Enfoque al cliente, Liderazgo, Compromiso de las personas, Enfoque a procesos, Mejora continua, Toma de decisiones basada en evidencia, Gestión de las relaciones</div>
+  <div class="card-slide" style="font-size:0.72em;"><strong>Ciclo PDCA:</strong> Plan (Planificar) → Do (Hacer) → Check (Verificar) → Act (Actuar)</div>
+  <div class="card-slide" style="font-size:0.72em;"><strong>En software:</strong> Control de versiones, revisiones de código, gestión de no conformidades, auditorías internas, documentación de procesos</div>
+</section>
+
+<section>
+  <h2>🏆 CMMI — Capability Maturity Model Integration</h2>
+  <p style="font-size:0.8em;">El <strong class="orange">CMMI</strong> es un modelo de madurez de procesos que guía a las organizaciones en la mejora de sus prácticas de desarrollo.</p>
+  <div style="font-size:0.72em;">
+    <div class="card-slide" style="border-color:#e74c3c;"><strong style="color:#e74c3c;">Nivel 1 — Inicial:</strong> Procesos caóticos, sin documentar. Éxito depende de héroes individuales.</div>
+    <div class="card-slide" style="border-color:#e67e22;"><strong style="color:#e67e22;">Nivel 2 — Gestionado:</strong> Procesos básicos planificados y rastreados por proyecto.</div>
+    <div class="card-slide" style="border-color:#f1c40f;"><strong style="color:#f1c40f;">Nivel 3 — Definido:</strong> Procesos estándar organizacionales documentados y adaptados.</div>
+    <div class="card-slide" style="border-color:#2980b9;"><strong style="color:#2980b9;">Nivel 4 — Gestionado Cuantitativamente:</strong> Control estadístico de procesos.</div>
+    <div class="card-slide" style="border-color:#27ae60;"><strong style="color:#27ae60;">Nivel 5 — Optimización:</strong> Mejora continua e innovación en procesos.</div>
+  </div>
+</section>
+
+<section>
+  <h2>🛠 Herramientas de Análisis de Calidad</h2>
+  <div class="two-col" style="font-size:0.72em;">
+    <div>
+      <h3 style="font-size:0.85em;">Análisis estático (Python)</h3>
+      <div class="card-slide"><strong>pylint:</strong> Verificación de estilo, errores, convenciones PEP8</div>
+      <div class="card-slide"><strong>flake8:</strong> Combinación de pyflakes + pep8 + mccabe</div>
+      <div class="card-slide"><strong>radon:</strong> Métricas de complejidad ciclomática y mantenibilidad</div>
+      <div class="card-slide"><strong>mypy:</strong> Verificación de tipos estáticos</div>
+    </div>
+    <div>
+      <h3 style="font-size:0.85em;">Cobertura de pruebas</h3>
+      <div class="card-slide"><strong>pytest-cov:</strong> Cobertura de pruebas con pytest</div>
+      <div class="card-slide"><strong>coverage.py:</strong> Reporte detallado de cobertura</div>
+      <h3 style="font-size:0.85em; margin-top:0.5em;">Análisis de código</h3>
+      <div class="card-slide"><strong>SonarQube:</strong> Plataforma completa de calidad de código</div>
+      <div class="card-slide"><strong>CodeClimate:</strong> Análisis automatizado en CI/CD</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>🐍 Análisis con Python</h2>
+  <pre><code class="language-bash"># Instalar herramientas
+pip install pylint radon
+
+# Verificar estilo y errores con pylint
+pylint mi_modulo.py
+
+# Complejidad ciclomática con radon
+radon cc mi_modulo.py -s  # -s: mostrar score
+
+# Índice de mantenibilidad
+radon mi mi_modulo.py</code></pre>
+  <pre><code class="language-python"># También se puede usar radon como librería Python
+from radon.complexity import cc_visit
+from radon.metrics import mi_visit
+
+codigo = open('mi_modulo.py').read()
+complejidades = cc_visit(codigo)
+for bloque in complejidades:
+    print(f"{bloque.name}: CC={bloque.complexity} ({bloque.rank})")
+
+mi = mi_visit(codigo, multi=True)
+print(f"Índice de mantenibilidad: {mi:.1f}")</code></pre>
+</section>
+
+<section>
+  <h2>📝 Resumen</h2>
+  <div class="card-slide">✔ Los estándares ISO, IEEE y CMMI proveen marcos para la calidad del software</div>
+  <div class="card-slide">✔ <strong class="orange">ISO 9001:</strong> Sistema de Gestión de Calidad basado en el ciclo PDCA</div>
+  <div class="card-slide">✔ <strong class="orange">CMMI:</strong> Madurez de procesos en 5 niveles (Inicial → Optimización)</div>
+  <div class="card-slide">✔ Las herramientas de análisis estático automatizan la verificación de calidad</div>
+  <div class="card-slide">✔ pylint, radon y flake8 son herramientas Python para medir calidad de código</div>
+  <p style="font-size:0.7em; opacity:0.6; margin-top:1em;">💻 <strong>Próximo:</strong> Taller — Analizar un proyecto Python con pylint y radon</p>
+</section>
+
+</div></div>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/highlight/highlight.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes/notes.js"></script>
+<script>Reveal.initialize({ hash:true, slideNumber:'c/t', transition:'slide', plugins:[RevealHighlight,RevealNotes] });</script>
+</body>
+</html>

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Big Data — Semana 01 — Diapositivas</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/night.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/styles/atom-one-dark.min.css">
+  <style>
+    :root { --ister-orange: #e67e22; --ister-blue: #1a365d; }
+    .reveal { font-size: 1.6rem; }
+    .reveal h1, .reveal h2 { color: var(--ister-orange); }
+    .reveal h3 { color: #7ec8e3; }
+    .orange { color: var(--ister-orange); }
+    .badge-tag { background: var(--ister-orange); color: #fff; padding: 3px 12px; border-radius: 20px; font-size:0.65em; }
+    .card-slide { background: rgba(255,255,255,0.05); border-left: 4px solid var(--ister-orange); border-radius: 8px; padding: 0.6em 1em; margin: 0.4em 0; text-align: left; }
+    .v-card { background: rgba(255,255,255,0.07); border-radius: 10px; padding: 1em; }
+    footer-label { font-size: 0.5em; opacity: 0.5; }
+    .reveal pre { font-size: 0.75em; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .four-col { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 0.8rem; }
+  </style>
+</head>
+<body>
+<div class="reveal">
+<div class="slides">
+
+<!-- SLIDE 1: Título -->
+<section>
+  <p class="badge-tag">ISTER 2026-1 &nbsp;|&nbsp; Semana 01</p>
+  <h1 style="font-size:1.8em; margin-top:0.5em;">Introducción al<br><span style="color:#fff">Big Data</span></h1>
+  <h3 style="font-size:0.9em; color:rgba(255,255,255,0.6);">Ing. Juan Minango, PhD</h3>
+  <p style="font-size:0.65em; opacity:0.5; margin-top:2em;">Desarrollo de Software &nbsp;|&nbsp; Cuarto Nivel &nbsp;|&nbsp; 2026-1</p>
+</section>
+
+<!-- SLIDE 2: Objetivos -->
+<section>
+  <h2>🎯 Objetivos de la Semana</h2>
+  <div class="card-slide">📌 Comprender el concepto y origen del Big Data</div>
+  <div class="card-slide">📌 Identificar las características fundamentales: las <span class="orange">4V</span></div>
+  <div class="card-slide">📌 Reconocer el impacto del Big Data en la industria y la sociedad</div>
+  <div class="card-slide">📌 Explorar casos de uso reales con Python y pandas</div>
+</section>
+
+<!-- SLIDE 3: ¿Qué es Big Data? -->
+<section>
+  <h2>¿Qué es el Big Data?</h2>
+  <p style="font-size:0.85em;">El término <strong class="orange">Big Data</strong> hace referencia a conjuntos de datos tan <strong>grandes, complejos y de generación rápida</strong> que los sistemas tradicionales de bases de datos no pueden capturarlos, almacenarlos ni analizarlos de manera efectiva.</p>
+  <blockquote style="font-size:0.75em; border-left: 3px solid var(--ister-orange); padding-left:1em; margin-top:1em;">
+    "Cada día se generan aproximadamente <strong>2.5 quintillones de bytes</strong> de datos a nivel mundial."
+  </blockquote>
+  <div class="two-col" style="margin-top:1em; font-size:0.75em;">
+    <div class="v-card">
+      <strong>Antes (años 90)</strong><br>Datos en hojas de cálculo, bases de datos relacionales, reportes mensuales
+    </div>
+    <div class="v-card">
+      <strong>Hoy (2026)</strong><br>Redes sociales, IoT, sensores, transacciones en tiempo real, imágenes/video
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 4: Historia -->
+<section>
+  <h2>📅 Breve Historia del Big Data</h2>
+  <div class="card-slide"><strong class="orange">1960s–1980s:</strong> Bases de datos relacionales (IBM, Oracle). Datos estructurados y limitados.</div>
+  <div class="card-slide"><strong class="orange">1990s:</strong> Internet y Data Warehouses. Nacen el concepto de BI y los primeros análisis masivos.</div>
+  <div class="card-slide"><strong class="orange">2004:</strong> Google publica el paper de <em>MapReduce</em>. Nace el procesamiento distribuido.</div>
+  <div class="card-slide"><strong class="orange">2006:</strong> Yahoo lanza <em>Hadoop</em> como proyecto open source basado en MapReduce.</div>
+  <div class="card-slide"><strong class="orange">2010s:</strong> Spark, NoSQL, Cloud Computing. Big Data se vuelve accesible para todas las empresas.</div>
+  <div class="card-slide"><strong class="orange">2020s:</strong> Big Data + IA + ML = Analítica avanzada en tiempo real.</div>
+</section>
+
+<!-- SLIDE 5: Las 4V -->
+<section>
+  <h2>Las <span class="orange">4V</span> del Big Data</h2>
+  <div class="four-col">
+    <div class="v-card" style="text-align:center;">
+      <div style="font-size:1.8em;">📦</div>
+      <h3 style="font-size:0.8em; margin:0.3em 0;">Volumen</h3>
+      <p style="font-size:0.6em;">Cantidad masiva de datos generados (TB, PB, EB)</p>
+    </div>
+    <div class="v-card" style="text-align:center;">
+      <div style="font-size:1.8em;">⚡</div>
+      <h3 style="font-size:0.8em; margin:0.3em 0;">Velocidad</h3>
+      <p style="font-size:0.6em;">Rapidez con la que se generan y procesan los datos</p>
+    </div>
+    <div class="v-card" style="text-align:center;">
+      <div style="font-size:1.8em;">🌐</div>
+      <h3 style="font-size:0.8em; margin:0.3em 0;">Variedad</h3>
+      <p style="font-size:0.6em;">Distintos formatos: texto, imagen, video, JSON, XML</p>
+    </div>
+    <div class="v-card" style="text-align:center;">
+      <div style="font-size:1.8em;">✅</div>
+      <h3 style="font-size:0.8em; margin:0.3em 0;">Veracidad</h3>
+      <p style="font-size:0.6em;">Calidad y confiabilidad de los datos</p>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 6: Volumen -->
+<section>
+  <h2>📦 Volumen</h2>
+  <p style="font-size:0.85em;">El <strong class="orange">volumen</strong> se refiere a la cantidad de datos generados. Los sistemas de Big Data deben ser capaces de almacenar y procesar desde terabytes hasta exabytes.</p>
+  <div class="two-col" style="font-size:0.7em; margin-top:0.8em;">
+    <div>
+      <strong>Unidades de medida:</strong>
+      <ul>
+        <li>Gigabyte (GB) = 10⁹ bytes</li>
+        <li>Terabyte (TB) = 10¹² bytes</li>
+        <li>Petabyte (PB) = 10¹⁵ bytes</li>
+        <li>Exabyte (EB) = 10¹⁸ bytes</li>
+      </ul>
+    </div>
+    <div>
+      <strong>Ejemplos reales:</strong>
+      <ul>
+        <li>Facebook: 4 PB de datos nuevos/día</li>
+        <li>Google: procesa más de 20 PB/día</li>
+        <li>NYSE: genera ~1 TB de datos/día</li>
+        <li>Twitter: 500M tweets/día</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 7: Velocidad y Variedad -->
+<section>
+  <h2>⚡ Velocidad &amp; 🌐 Variedad</h2>
+  <div class="two-col">
+    <div>
+      <h3 style="font-size:0.8em;">Velocidad</h3>
+      <div class="card-slide" style="font-size:0.7em;">Batch Processing: datos procesados en lotes (cada hora, diario)</div>
+      <div class="card-slide" style="font-size:0.7em;">Stream Processing: datos procesados en tiempo real (Apache Kafka, Spark Streaming)</div>
+      <div class="card-slide" style="font-size:0.7em;">Ejemplo: detección de fraude bancario en milisegundos</div>
+    </div>
+    <div>
+      <h3 style="font-size:0.8em;">Variedad</h3>
+      <div class="card-slide" style="font-size:0.7em;"><strong>Estructurados:</strong> tablas SQL, CSV, Excel</div>
+      <div class="card-slide" style="font-size:0.7em;"><strong>Semi-estructurados:</strong> JSON, XML, YAML</div>
+      <div class="card-slide" style="font-size:0.7em;"><strong>No estructurados:</strong> texto libre, imágenes, audio, video</div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 8: Casos de Uso -->
+<section>
+  <h2>🌍 Casos de Uso del Big Data</h2>
+  <div class="two-col" style="font-size:0.75em;">
+    <div class="card-slide">🏥 <strong>Salud:</strong> Análisis genómico, predicción de enfermedades, optimización de diagnósticos</div>
+    <div class="card-slide">🏦 <strong>Finanzas:</strong> Detección de fraude, trading algorítmico, scoring crediticio</div>
+    <div class="card-slide">🛒 <strong>Retail:</strong> Recomendación de productos (Amazon, Netflix), análisis de comportamiento</div>
+    <div class="card-slide">🚗 <strong>Transporte:</strong> Rutas óptimas (Uber, Waze), mantenimiento predictivo</div>
+    <div class="card-slide">📱 <strong>Redes sociales:</strong> Análisis de sentimiento, publicidad personalizada</div>
+    <div class="card-slide">🌾 <strong>Agricultura:</strong> Precision farming, predicción de cosechas, análisis climático</div>
+  </div>
+</section>
+
+<!-- SLIDE 9: Ecosistema Big Data -->
+<section>
+  <h2>🛠 Ecosistema Big Data</h2>
+  <div class="two-col" style="font-size:0.72em;">
+    <div>
+      <h3 style="font-size:0.85em; color:#7ec8e3;">Almacenamiento</h3>
+      <div class="card-slide">HDFS — Hadoop Distributed File System</div>
+      <div class="card-slide">NoSQL: MongoDB, Cassandra, HBase</div>
+      <div class="card-slide">Cloud: S3, Google Cloud Storage</div>
+      <h3 style="font-size:0.85em; color:#7ec8e3; margin-top:0.5em;">Procesamiento</h3>
+      <div class="card-slide">Apache Hadoop + MapReduce</div>
+      <div class="card-slide">Apache Spark (más rápido, en memoria)</div>
+    </div>
+    <div>
+      <h3 style="font-size:0.85em; color:#7ec8e3;">Análisis</h3>
+      <div class="card-slide">Python (pandas, NumPy, scikit-learn)</div>
+      <div class="card-slide">SQL / Hive / Presto</div>
+      <div class="card-slide">R, Jupyter Notebooks</div>
+      <h3 style="font-size:0.85em; color:#7ec8e3; margin-top:0.5em;">Visualización</h3>
+      <div class="card-slide">Tableau, Power BI, Grafana</div>
+      <div class="card-slide">matplotlib, seaborn (Python)</div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 10: Resumen -->
+<section>
+  <h2>📝 Resumen</h2>
+  <div class="card-slide">✔ Big Data = grandes volúmenes de datos que requieren tecnologías especiales</div>
+  <div class="card-slide">✔ Las <strong class="orange">4V</strong>: Volumen, Velocidad, Variedad, Veracidad</div>
+  <div class="card-slide">✔ Hadoop y Spark son las plataformas principales de procesamiento</div>
+  <div class="card-slide">✔ Python con pandas es la herramienta principal para el análisis</div>
+  <div class="card-slide">✔ Aplicaciones en salud, finanzas, retail, transporte y más</div>
+  <p style="font-size:0.7em; margin-top:1em; opacity:0.6;">💻 <strong>Próximo paso:</strong> Taller práctico — Exploración de datasets con Python y pandas</p>
+</section>
+
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/highlight/highlight.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes/notes.js"></script>
+<script>
+  Reveal.initialize({
+    hash: true,
+    slideNumber: 'c/t',
+    transition: 'slide',
+    plugins: [RevealHighlight, RevealNotes]
+  });
+</script>
+</body>
+</html>

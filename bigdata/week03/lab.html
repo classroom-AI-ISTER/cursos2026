@@ -1,0 +1,229 @@
+﻿<!DOCTYPE html>
+<html lang="es" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Big Data — Taller Semana 03</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/styles/atom-one-dark.min.css">
+  <link rel="stylesheet" href="../../assets/css/shared.css">
+</head>
+<body>
+<script src="../../assets/js/auth.js"></script>
+<script>checkAuth('bigdata', '../login.html');</script>
+<nav class="navbar navbar-dark navbar-ister px-3 sticky-top">
+  <a class="navbar-brand" href="../../index.html">🏛 ISTER</a>
+  <span class="course-title ms-2">📊 Big Data</span>
+  <div class="ms-auto d-flex gap-2">
+    <button id="darkModeToggle" class="btn btn-sm btn-outline-light"><i id="themeIcon" class="bi bi-sun-fill"></i></button>
+    <button class="btn btn-sm btn-outline-danger" onclick="logout('bigdata','../login.html')"><i class="bi bi-box-arrow-right"></i></button>
+  </div>
+</nav>
+<div class="d-flex">
+  <nav class="sidebar bg-dark sidebar-nav">
+    <div class="nav-section">Navegación</div>
+    <a class="nav-link" href="../home.html"><i class="bi bi-house-fill"></i> Inicio</a>
+    <div class="nav-section mt-2">Semanas</div>
+    <div><a class="nav-link week-toggle" data-bs-toggle="collapse" data-bs-target="#sem1"><i class="bi bi-calendar-week"></i> Semana 01</a>
+      <div class="collapse" id="sem1"><a class="nav-link week-sub" href="../week01/page.html"><i class="bi bi-easel2"></i> Material</a><a class="nav-link week-sub" href="../week01/lab.html"><i class="bi bi-terminal"></i> Taller</a></div>
+    </div>
+    <div><a class="nav-link week-toggle" data-bs-toggle="collapse" data-bs-target="#sem2"><i class="bi bi-calendar-week"></i> Semana 02</a>
+      <div class="collapse" id="sem2"><a class="nav-link week-sub" href="../week02/page.html"><i class="bi bi-easel2"></i> Material</a><a class="nav-link week-sub" href="../week02/lab.html"><i class="bi bi-terminal"></i> Taller</a></div>
+    </div>
+    <div><a class="nav-link week-toggle" data-bs-toggle="collapse" data-bs-target="#sem3" aria-expanded="true"><i class="bi bi-calendar-week"></i> Semana 03</a>
+      <div class="collapse show" id="sem3"><a class="nav-link week-sub" href="page.html"><i class="bi bi-easel2"></i> Material</a><a class="nav-link week-sub active" href="lab.html"><i class="bi bi-terminal"></i> Taller</a></div>
+    </div>
+    <div><a class="nav-link week-toggle" data-bs-toggle="collapse" data-bs-target="#sem4"><i class="bi bi-calendar-week"></i> Semana 04</a>
+      <div class="collapse" id="sem4"><a class="nav-link week-sub" href="../week04/page.html"><i class="bi bi-easel2"></i> Material</a><a class="nav-link week-sub" href="../week04/lab.html"><i class="bi bi-terminal"></i> Taller</a></div>
+    </div>
+    <div><a class="nav-link week-toggle" data-bs-toggle="collapse" data-bs-target="#sem5"><i class="bi bi-calendar-week"></i> Semana 05</a>
+      <div class="collapse" id="sem5"><a class="nav-link week-sub" href="../week05/page.html"><i class="bi bi-easel2"></i> Material</a><a class="nav-link week-sub" href="../week05/lab.html"><i class="bi bi-terminal"></i> Taller</a></div>
+    </div>
+    <div><a class="nav-link week-toggle" data-bs-toggle="collapse" data-bs-target="#sem6"><i class="bi bi-calendar-week"></i> Semana 06</a>
+      <div class="collapse" id="sem6"><a class="nav-link week-sub" href="../week06/page.html"><i class="bi bi-easel2"></i> Material</a><a class="nav-link week-sub" href="../week06/lab.html"><i class="bi bi-terminal"></i> Taller</a></div>
+    </div>
+    <div><a class="nav-link week-toggle" data-bs-toggle="collapse" data-bs-target="#sem7"><i class="bi bi-calendar-week"></i> Semana 07</a>
+      <div class="collapse" id="sem7"><a class="nav-link week-sub" href="../week07/page.html"><i class="bi bi-easel2"></i> Material</a><a class="nav-link week-sub" href="../week07/lab.html"><i class="bi bi-terminal"></i> Taller</a></div>
+    </div>  
+  </nav>
+  <main class="main-content">
+    <nav aria-label="breadcrumb" class="breadcrumb-bar">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="../home.html">📊 Big Data</a></li>
+        <li class="breadcrumb-item"><a href="page.html">🗓 Semana 03</a></li>
+        <li class="breadcrumb-item active">💻 Taller Práctico</li>
+      </ol>
+    </nav>
+    <div class="week-header">
+      <h1>💻 Taller 03 — Procesando Datos Estructurados, JSON y Texto</h1>
+      <p class="subtitle">Semana 03 &nbsp;|&nbsp; Big Data &nbsp;|&nbsp; Duración estimada: 60 minutos</p>
+    </div>
+    <div class="row g-3 mb-4">
+      <div class="col-md-3"><div class="section-card text-center" style="padding:1rem;"><div style="font-size:1.8rem;">🎯</div><div class="small fw-bold mt-1">Objetivo</div><div class="small opacity-75">Leer y procesar los 3 tipos de datos</div></div></div>
+      <div class="col-md-3"><div class="section-card text-center" style="padding:1rem;"><div style="font-size:1.8rem;">🐍</div><div class="small fw-bold mt-1">Lenguaje</div><div class="small opacity-75">Python 3.x</div></div></div>
+      <div class="col-md-3"><div class="section-card text-center" style="padding:1rem;"><div style="font-size:1.8rem;">📦</div><div class="small fw-bold mt-1">Librerías</div><div class="small opacity-75">pandas, json, xml.etree, re</div></div></div>
+      <div class="col-md-3"><div class="section-card text-center" style="padding:1rem;"><div style="font-size:1.8rem;">⏱</div><div class="small fw-bold mt-1">Duración</div><div class="small opacity-75">60 minutos</div></div></div>
+    </div>
+
+    <div class="lab-step">
+      <h5>Paso 1 — Datos Estructurados: CSV con pandas</h5>
+      <div style="position:relative;">
+        <button class="copy-btn btn btn-secondary" onclick="copyCode(this)">📋 Copiar</button>
+        <pre class="code-block"><code class="language-python">import pandas as pd
+import io
+
+# Simular un CSV de ventas (datos estructurados)
+csv_data = """fecha,producto,cantidad,precio,vendedor
+2024-01-15,Laptop,2,1200.00,Ana
+2024-01-15,Mouse,5,25.50,Luis
+2024-01-16,Monitor,1,350.00,Ana
+2024-01-16,Teclado,3,45.00,María
+2024-01-17,Laptop,1,1200.00,Carlos
+2024-01-17,Auriculares,4,80.00,Luis
+2024-01-18,Webcam,2,60.00,Sandra
+2024-01-18,Monitor,2,350.00,María"""
+
+df = pd.read_csv(io.StringIO(csv_data), parse_dates=['fecha'])
+
+print("=== DATOS ESTRUCTURADOS (CSV) ===")
+print(f"Tipo: {type(df)}")
+print(f"Dimensiones: {df.shape}")
+print(f"Tipos de datos:\n{df.dtypes}")
+print(f"\nPrimeras filas:\n{df}")
+print(f"\nTotal ventas: ${(df['cantidad'] * df['precio']).sum():,.2f}")</code></pre>
+      </div>
+    </div>
+
+    <div class="lab-step">
+      <h5>Paso 2 — Datos Semi-estructurados: JSON</h5>
+      <div style="position:relative;">
+        <button class="copy-btn btn btn-secondary" onclick="copyCode(this)">📋 Copiar</button>
+        <pre class="code-block"><code class="language-python">import json
+
+# Datos semi-estructurados (respuesta de API simulada)
+json_str = '''
+{
+  "empresa": "TechStore EC",
+  "clientes": [
+    {
+      "id": 1,
+      "nombre": "Juan Pérez",
+      "email": "juan@example.com",
+      "compras": [
+        {"producto": "Laptop", "precio": 1200, "fecha": "2024-01-10"},
+        {"producto": "Mouse",  "precio": 25,   "fecha": "2024-01-10"}
+      ],
+      "activo": true
+    },
+    {
+      "id": 2,
+      "nombre": "María López",
+      "email": "maria@example.com",
+      "compras": [
+        {"producto": "Monitor", "precio": 350, "fecha": "2024-01-12"}
+      ],
+      "activo": true
+    }
+  ]
+}
+'''
+
+datos = json.loads(json_str)
+
+print(f"=== DATOS SEMI-ESTRUCTURADOS (JSON) ===")
+print(f"Empresa: {datos['empresa']}")
+print(f"Clientes: {len(datos['clientes'])}")
+
+# Convertir a DataFrame (flatten de estructura anidada)
+filas = []
+for cliente in datos['clientes']:
+    for compra in cliente['compras']:
+        filas.append({
+            'cliente_id':   cliente['id'],
+            'nombre':       cliente['nombre'],
+            'producto':     compra['producto'],
+            'precio':       compra['precio'],
+            'fecha_compra': compra['fecha']
+        })
+
+df_json = pd.DataFrame(filas)
+print(f"\nDataFrame resultante:\n{df_json}")
+print(f"\nTotal facturado: ${df_json['precio'].sum():,}")</code></pre>
+      </div>
+    </div>
+
+    <div class="lab-step">
+      <h5>Paso 3 — Datos No Estructurados: Texto con Regex</h5>
+      <div style="position:relative;">
+        <button class="copy-btn btn btn-secondary" onclick="copyCode(this)">📋 Copiar</button>
+        <pre class="code-block"><code class="language-python">import re
+from collections import Counter
+
+# Texto no estructurado (reseñas de clientes)
+resenas = [
+    "El laptop es EXCELENTE, muy buena calidad y rápido. Lo recomiendo 100%.",
+    "El mouse llegó dañado, muy mala experiencia. El servicio al cliente fue terrible.",
+    "Buena compra, el precio es justo y la entrega fue rápida. Satisfecho.",
+    "El monitor tiene colores increíbles! La resolución es perfecta para diseño.",
+    "Servicio lento, esperé 2 semanas. El producto es bueno pero la entrega es pésima.",
+    "Muy buen producto, funciona perfecto. Lo compraría de nuevo sin duda.",
+    "Terrible experiencia, el teclado dejó de funcionar a los 3 días.",
+    "Excelente calidad, superó mis expectativas. El empaque es muy bueno."
+]
+
+# Análisis básico de sentimiento con palabras clave
+positivas = ['excelente', 'buena', 'bueno', 'increíble', 'perfecto', 'rápido', 'satisfecho']
+negativas  = ['mala', 'terrible', 'dañado', 'pésima', 'lento', 'mal']
+
+resultados = []
+for i, resena in enumerate(resenas, 1):
+    texto = resena.lower()
+    pos = sum(1 for p in positivas if p in texto)
+    neg = sum(1 for n in negativas if n in texto)
+    sentimiento = 'Positivo' if pos > neg else ('Negativo' if neg > pos else 'Neutro')
+    resultados.append({'id': i, 'sentimiento': sentimiento, 'palabras_pos': pos, 'palabras_neg': neg})
+
+df_texto = pd.DataFrame(resultados)
+print("=== ANÁLISIS DE DATOS NO ESTRUCTURADOS (TEXTO) ===")
+print(df_texto)
+print(f"\nDistribución de sentimientos:")
+print(df_texto['sentimiento'].value_counts())
+
+# Frecuencia de palabras
+todas_palabras = ' '.join(resenas).lower()
+palabras = re.findall(r'\b[a-záéíóúñ]{4,}\b', todas_palabras)
+top_palabras = Counter(palabras).most_common(10)
+print(f"\nTop 10 palabras más frecuentes:")
+for palabra, freq in top_palabras:
+    print(f"  {palabra}: {freq}")</code></pre>
+      </div>
+    </div>
+
+    <div class="section-card" style="border-color:rgba(230,126,34,0.4);">
+      <div class="section-title"><i class="bi bi-pencil-fill"></i> Ejercicios</div>
+      <ol class="small">
+        <li class="mb-2"><strong>XML:</strong> Usa el módulo <code>xml.etree.ElementTree</code> para parsear un XML de productos y convertirlo a DataFrame.</li>
+        <li class="mb-2"><strong>JSON anidado:</strong> Crea tu propio JSON con al menos 3 niveles de anidamiento y aplánalo a un DataFrame con pandas.</li>
+        <li class="mb-2"><strong>Análisis de texto mejorado:</strong> Mejora el analizador de sentimientos. Considera negaciones como "no es bueno" y calcula un score numérico en lugar de solo positivo/negativo.</li>
+        <li class="mb-2"><strong>Comparativa:</strong> Mide el tiempo de carga de cada tipo de dato (CSV vs JSON vs texto) con 10.000 registros. ¿Cuál es más eficiente?</li>
+      </ol>
+    </div>
+    <div class="section-card" style="border-color:rgba(39,174,96,0.4);">
+      <div class="section-title" style="color:#27ae60;"><i class="bi bi-check-circle-fill"></i> Entrega</div>
+      <p class="small mb-0">Sube a <strong>Moodle</strong>: notebook con los 3 tipos de datos procesados y los 4 ejercicios resueltos.</p>
+    </div>
+    <div class="d-flex justify-content-between mt-3">
+      <a href="page.html" class="btn btn-outline-secondary btn-sm"><i class="bi bi-arrow-left me-1"></i> Material Sem. 03</a>
+      <a href="../week04/page.html" class="btn btn-outline-warning btn-sm">Semana 04 <i class="bi bi-arrow-right ms-1"></i></a>
+    </div>
+  </main>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/highlight.min.js"></script>
+<script src="../../assets/js/nav.js"></script>
+<script>hljs.highlightAll(); function copyCode(btn){const code=btn.nextElementSibling.querySelector('code').innerText;navigator.clipboard.writeText(code).then(()=>{btn.textContent='✅ Copiado';setTimeout(()=>btn.textContent='📋 Copiar',2000);});}</script>
+</body>
+</html>
+
+

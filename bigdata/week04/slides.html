@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Big Data — Semana 04 — Velocidad de Procesamiento</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/night.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/styles/atom-one-dark.min.css">
+  <style>
+    :root { --ister-orange: #e67e22; }
+    .reveal h1, .reveal h2 { color: var(--ister-orange); }
+    .reveal h3 { color: #7ec8e3; }
+    .orange { color: var(--ister-orange); }
+    .badge-tag { background:var(--ister-orange); color:#fff; padding:3px 12px; border-radius:20px; font-size:0.65em; }
+    .card-slide { background:rgba(255,255,255,0.05); border-left:4px solid var(--ister-orange); border-radius:8px; padding:0.6em 1em; margin:0.4em 0; text-align:left; }
+    .v-card { background:rgba(255,255,255,0.07); border-radius:10px; padding:1em; }
+    .two-col { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+    .reveal pre { font-size:0.7em; }
+  </style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+<section>
+  <p class="badge-tag">ISTER 2026-1 &nbsp;|&nbsp; Semana 04</p>
+  <h1 style="font-size:1.7em; margin-top:0.5em;">Velocidad de <span style="color:#fff">Procesamiento</span></h1>
+  <h3 style="font-size:0.9em; color:rgba(255,255,255,0.6);">Batch · Streaming · Hadoop · MapReduce</h3>
+  <p style="font-size:0.65em; opacity:0.5; margin-top:2em;">Ing. Juan Minango, PhD &nbsp;|&nbsp; Big Data &nbsp;|&nbsp; 2026-1</p>
+</section>
+
+<section>
+  <h2>🎯 Objetivos</h2>
+  <div class="card-slide">📌 Entender la V de Velocidad en el contexto del Big Data</div>
+  <div class="card-slide">📌 Diferenciar procesamiento por lotes (Batch) vs en tiempo real (Streaming)</div>
+  <div class="card-slide">📌 Comprender el paradigma MapReduce de Hadoop</div>
+  <div class="card-slide">📌 Simular procesamiento batch vs iterativo en Python y medir tiempos</div>
+</section>
+
+<section>
+  <h2>⚡ La V de Velocidad</h2>
+  <p style="font-size:0.82em;">La <strong class="orange">Velocidad</strong> hace referencia a la rapidez con la que se generan, se mueven y necesitan ser procesados los datos para generar valor a tiempo.</p>
+  <div class="two-col" style="margin-top:0.8em; font-size:0.75em;">
+    <div class="v-card">
+      <h3 style="font-size:0.85em;">Datos de alta velocidad</h3>
+      <ul>
+        <li>Transacciones bancarias: miles/seg</li>
+        <li>Twitter: 6.000 tweets/seg</li>
+        <li>Sensores IoT: millones/seg</li>
+        <li>Clics web y logs de servidor</li>
+        <li>Datos de bolsa de valores</li>
+      </ul>
+    </div>
+    <div class="v-card">
+      <h3 style="font-size:0.85em;">Desafíos</h3>
+      <ul>
+        <li>Latencia vs Throughput</li>
+        <li>Datos en movimiento (in-motion)</li>
+        <li>Decisiones en tiempo real</li>
+        <li>Capacidad de cómputo distribuido</li>
+        <li>Tolerancia a fallos</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>📦 Procesamiento Batch (Por Lotes)</h2>
+  <p style="font-size:0.82em;">En el <strong class="orange">procesamiento batch</strong>, los datos se acumulan durante un período y se procesan todos juntos en un momento determinado.</p>
+  <div class="card-slide" style="font-size:0.72em;"><strong>Cuándo usar:</strong> Reportes diarios, facturas mensuales, análisis de datos históricos, entrenamiento de modelos ML</div>
+  <div class="card-slide" style="font-size:0.72em;"><strong>Ventajas:</strong> Alta eficiencia, menor complejidad, bien establecido, costo reducido</div>
+  <div class="card-slide" style="font-size:0.72em;"><strong>Desventajas:</strong> Alta latencia, datos desactualizados, no sirve para decisiones urgentes</div>
+  <div class="card-slide" style="font-size:0.72em;"><strong>Herramientas:</strong> Apache Hadoop, Apache Spark (modo batch), AWS Glue, Azure Data Factory</div>
+  <p style="font-size:0.72em; margin-top:0.5em; opacity:0.8;">📊 <em>Ejemplo:</em> Un banco procesa todas las transacciones del día a las 23:59 para generar el estado de cuenta</p>
+</section>
+
+<section>
+  <h2>🔴 Procesamiento Streaming (Tiempo Real)</h2>
+  <p style="font-size:0.82em;">En el <strong class="orange">procesamiento en tiempo real</strong>, los datos se procesan inmediatamente al ser generados, con latencias de milisegundos a segundos.</p>
+  <div class="card-slide" style="font-size:0.72em;"><strong>Cuándo usar:</strong> Detección de fraude, alertas, recomendaciones en vivo, monitoreo de sistemas</div>
+  <div class="card-slide" style="font-size:0.72em;"><strong>Ventajas:</strong> Baja latencia, decisiones inmediatas, datos siempre actualizados</div>
+  <div class="card-slide" style="font-size:0.72em;"><strong>Desventajas:</strong> Mayor complejidad, costo elevado, difícil de depurar</div>
+  <div class="card-slide" style="font-size:0.72em;"><strong>Herramientas:</strong> Apache Kafka, Apache Flink, Spark Streaming, AWS Kinesis</div>
+  <p style="font-size:0.72em; margin-top:0.5em; opacity:0.8;">📊 <em>Ejemplo:</em> Visa detecta una tarjeta clonada en 100ms antes de aprobar la transacción</p>
+</section>
+
+<section>
+  <h2>🐘 Hadoop y MapReduce</h2>
+  <p style="font-size:0.8em;"><strong class="orange">Apache Hadoop</strong> es un framework open source para almacenamiento y procesamiento distribuido de grandes datasets en clusters de computadoras commodity.</p>
+  <div class="two-col" style="font-size:0.7em; margin-top:0.6em;">
+    <div>
+      <h3 style="font-size:0.85em;">Componentes principales</h3>
+      <div class="card-slide"><strong>HDFS:</strong> Sistema de archivos distribuido</div>
+      <div class="card-slide"><strong>YARN:</strong> Gestor de recursos del cluster</div>
+      <div class="card-slide"><strong>MapReduce:</strong> Motor de procesamiento</div>
+    </div>
+    <div>
+      <h3 style="font-size:0.85em;">Principio MapReduce</h3>
+      <div class="card-slide"><strong>MAP:</strong> Divide el problema en pares clave-valor</div>
+      <div class="card-slide"><strong>SHUFFLE:</strong> Agrupa valores por clave</div>
+      <div class="card-slide"><strong>REDUCE:</strong> Combina resultados de cada grupo</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>🐍 MapReduce en Python</h2>
+  <p style="font-size:0.75em; margin-bottom:0.3em;">Simulación del paradigma MapReduce para contar palabras:</p>
+  <pre><code class="language-python">from collections import defaultdict
+import time
+
+textos = [
+    "big data hadoop spark python",
+    "python pandas numpy matplotlib",
+    "hadoop mapreduce hdfs yarn big data",
+    "spark streaming kafka big data python"
+] * 10000  # Simular gran volumen
+
+# MAP: emitir (palabra, 1) por cada palabra
+def mapper(documento):
+    return [(palabra, 1) for palabra in documento.split()]
+
+# REDUCE: sumar conteos por clave
+def reducer(pares):
+    conteo = defaultdict(int)
+    for clave, valor in pares:
+        conteo[clave] += valor
+    return dict(conteo)
+
+inicio = time.time()
+pares = [par for doc in textos for par in mapper(doc)]
+resultado = reducer(pares)
+print(f"Tiempo: {time.time()-inicio:.3f}s")
+print(sorted(resultado.items(), key=lambda x:-x[1])[:5])</code></pre>
+</section>
+
+<section>
+  <h2>⚖ Batch vs Streaming — Comparativa</h2>
+  <div style="font-size:0.72em; overflow-x:auto;">
+    <table style="width:100%; border-collapse:collapse;">
+      <tr style="background:rgba(230,126,34,0.3);">
+        <th style="padding:0.5em; text-align:left;">Aspecto</th>
+        <th style="padding:0.5em; text-align:center;">Batch</th>
+        <th style="padding:0.5em; text-align:center;">Streaming</th>
+      </tr>
+      <tr style="background:rgba(255,255,255,0.05);">
+        <td style="padding:0.5em;">Latencia</td>
+        <td style="padding:0.5em; text-align:center;">Minutos — Horas</td>
+        <td style="padding:0.5em; text-align:center;">Milisegundos — Segundos</td>
+      </tr>
+      <tr>
+        <td style="padding:0.5em;">Complejidad</td>
+        <td style="padding:0.5em; text-align:center;">Baja</td>
+        <td style="padding:0.5em; text-align:center;">Alta</td>
+      </tr>
+      <tr style="background:rgba(255,255,255,0.05);">
+        <td style="padding:0.5em;">Costo</td>
+        <td style="padding:0.5em; text-align:center;">Menor</td>
+        <td style="padding:0.5em; text-align:center;">Mayor</td>
+      </tr>
+      <tr>
+        <td style="padding:0.5em;">Caso de uso</td>
+        <td style="padding:0.5em; text-align:center;">Reportes, ML training</td>
+        <td style="padding:0.5em; text-align:center;">Fraude, alertas, IoT</td>
+      </tr>
+      <tr style="background:rgba(255,255,255,0.05);">
+        <td style="padding:0.5em;">Herramientas</td>
+        <td style="padding:0.5em; text-align:center;">Hadoop, Spark batch</td>
+        <td style="padding:0.5em; text-align:center;">Kafka, Flink, Spark Streaming</td>
+      </tr>
+    </table>
+  </div>
+</section>
+
+<section>
+  <h2>📝 Resumen</h2>
+  <div class="card-slide">✔ La <strong class="orange">Velocidad</strong> exige procesar datos a la misma rapidez que se generan</div>
+  <div class="card-slide">✔ <strong class="orange">Batch:</strong> eficiente para grandes volúmenes históricos, alta latencia</div>
+  <div class="card-slide">✔ <strong class="orange">Streaming:</strong> decisiones en tiempo real, baja latencia, mayor complejidad</div>
+  <div class="card-slide">✔ <strong class="orange">MapReduce:</strong> paradigma de divide-y-vencerás para procesamiento distribuido</div>
+  <div class="card-slide">✔ <strong class="orange">Hadoop:</strong> ecosistema open source que democratizó el Big Data</div>
+  <p style="font-size:0.7em; opacity:0.6; margin-top:1em;">💻 <strong>Próximo:</strong> Taller — Simulación batch vs iterativo con pandas + benchmark de tiempos</p>
+</section>
+
+</div></div>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/highlight/highlight.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes/notes.js"></script>
+<script>Reveal.initialize({ hash:true, slideNumber:'c/t', transition:'slide', plugins:[RevealHighlight,RevealNotes] });</script>
+</body>
+</html>

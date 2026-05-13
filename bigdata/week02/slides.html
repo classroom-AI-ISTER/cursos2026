@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Big Data — Semana 02 — Sistemas de Información Empresarial</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/night.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/styles/atom-one-dark.min.css">
+  <style>
+    :root { --ister-orange: #e67e22; }
+    .reveal h1, .reveal h2 { color: var(--ister-orange); }
+    .reveal h3 { color: #7ec8e3; }
+    .orange { color: var(--ister-orange); }
+    .badge-tag { background: var(--ister-orange); color:#fff; padding:3px 12px; border-radius:20px; font-size:0.65em; }
+    .card-slide { background:rgba(255,255,255,0.05); border-left:4px solid var(--ister-orange); border-radius:8px; padding:0.6em 1em; margin:0.4em 0; text-align:left; }
+    .v-card { background:rgba(255,255,255,0.07); border-radius:10px; padding:1em; }
+    .two-col { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+    .three-col { display:grid; grid-template-columns:1fr 1fr 1fr; gap:0.8rem; }
+    .reveal pre { font-size:0.75em; }
+  </style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+<section>
+  <p class="badge-tag">ISTER 2026-1 &nbsp;|&nbsp; Semana 02</p>
+  <h1 style="font-size:1.6em; margin-top:0.5em;">Sistemas de Información<br><span style="color:#fff">Empresarial</span></h1>
+  <h3 style="font-size:0.9em; color:rgba(255,255,255,0.6);">ERP · CRM · BI</h3>
+  <p style="font-size:0.65em; opacity:0.5; margin-top:2em;">Ing. Juan Minango, PhD &nbsp;|&nbsp; Big Data &nbsp;|&nbsp; 2026-1</p>
+</section>
+
+<section>
+  <h2>🎯 Objetivos</h2>
+  <div class="card-slide">📌 Comprender qué son los Sistemas de Información Empresarial</div>
+  <div class="card-slide">📌 Diferenciar ERP, CRM y BI y su rol en la generación de Big Data</div>
+  <div class="card-slide">📌 Identificar cómo estos sistemas producen grandes volúmenes de datos</div>
+  <div class="card-slide">📌 Simular flujos de datos empresariales con Python y pandas</div>
+</section>
+
+<section>
+  <h2>¿Qué son los Sistemas de Información?</h2>
+  <p style="font-size:0.82em;">Un <strong class="orange">Sistema de Información Empresarial (SIE)</strong> es un conjunto integrado de componentes para recopilar, almacenar, procesar y comunicar datos que apoyan la toma de decisiones y el control en una organización.</p>
+  <div class="two-col" style="margin-top:0.8em; font-size:0.75em;">
+    <div class="v-card">
+      <h3 style="font-size:0.85em;">Características clave</h3>
+      <ul>
+        <li>Integración entre departamentos</li>
+        <li>Base de datos centralizada</li>
+        <li>Acceso en tiempo real</li>
+        <li>Automatización de procesos</li>
+        <li>Reportes y dashboards</li>
+      </ul>
+    </div>
+    <div class="v-card">
+      <h3 style="font-size:0.85em;">¿Por qué generan Big Data?</h3>
+      <ul>
+        <li>Miles de transacciones diarias</li>
+        <li>Historial de clientes y ventas</li>
+        <li>Logs de sistema y auditoría</li>
+        <li>Datos de sensores IoT</li>
+        <li>Interacciones de usuarios</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>🏭 ERP — Enterprise Resource Planning</h2>
+  <p style="font-size:0.8em;">Un <strong class="orange">ERP</strong> integra todos los procesos de negocio en un único sistema: finanzas, RRHH, producción, logística y más.</p>
+  <div class="three-col" style="font-size:0.7em; margin-top:0.8em;">
+    <div class="v-card" style="text-align:center;">
+      <div style="font-size:1.5em;">💰</div>
+      <strong>Finanzas</strong><br>
+      <span>Contabilidad, presupuestos, tesorería</span>
+    </div>
+    <div class="v-card" style="text-align:center;">
+      <div style="font-size:1.5em;">👥</div>
+      <strong>RRHH</strong><br>
+      <span>Nómina, reclutamiento, capacitación</span>
+    </div>
+    <div class="v-card" style="text-align:center;">
+      <div style="font-size:1.5em;">🏗</div>
+      <strong>Producción</strong><br>
+      <span>Inventario, órdenes, calidad</span>
+    </div>
+  </div>
+  <div class="card-slide" style="margin-top:0.8em; font-size:0.72em;">
+    <strong>Ejemplos:</strong> SAP ERP, Oracle NetSuite, Microsoft Dynamics 365, Odoo (open source)
+  </div>
+  <div class="card-slide" style="font-size:0.72em;">
+    <strong>Datos generados:</strong> Millones de registros de transacciones, logs, movimientos de inventario, órdenes de compra/venta
+  </div>
+</section>
+
+<section>
+  <h2>👥 CRM — Customer Relationship Management</h2>
+  <p style="font-size:0.82em;">Un <strong class="orange">CRM</strong> gestiona las interacciones con clientes actuales y potenciales, centralizando toda la información sobre el ciclo de vida del cliente.</p>
+  <div class="two-col" style="font-size:0.72em; margin-top:0.8em;">
+    <div>
+      <h3 style="font-size:0.85em;">Funcionalidades</h3>
+      <div class="card-slide">📞 Gestión de contactos y cuentas</div>
+      <div class="card-slide">📧 Automatización de marketing</div>
+      <div class="card-slide">🎯 Pipeline de ventas</div>
+      <div class="card-slide">📊 Análisis de comportamiento del cliente</div>
+      <div class="card-slide">🤝 Soporte y servicio al cliente</div>
+    </div>
+    <div>
+      <h3 style="font-size:0.85em;">Big Data desde CRM</h3>
+      <div class="card-slide">Historial completo de interacciones</div>
+      <div class="card-slide">Datos de redes sociales</div>
+      <div class="card-slide">Preferencias y comportamiento de compra</div>
+      <div class="card-slide">Métricas de campañas: CTR, conversión, LTV</div>
+      <p style="margin-top:0.5em;"><strong>Ejemplos:</strong> Salesforce, HubSpot, Zoho CRM</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>📊 BI — Business Intelligence</h2>
+  <p style="font-size:0.82em;">El <strong class="orange">Business Intelligence</strong> convierte los datos generados por ERP, CRM y otras fuentes en información accionable para la toma de decisiones estratégicas.</p>
+  <div class="card-slide" style="font-size:0.72em;"><strong>ETL:</strong> Extract, Transform, Load — proceso de mover datos desde fuentes al Data Warehouse</div>
+  <div class="card-slide" style="font-size:0.72em;"><strong>Data Warehouse:</strong> Repositorio central optimizado para consultas analíticas (OLAP)</div>
+  <div class="card-slide" style="font-size:0.72em;"><strong>Dashboards:</strong> Visualizaciones interactivas en tiempo real (Tableau, Power BI, Grafana)</div>
+  <div class="card-slide" style="font-size:0.72em;"><strong>KPIs:</strong> Métricas clave de rendimiento: ventas, rotación, satisfacción del cliente</div>
+  <p style="font-size:0.7em; margin-top:0.8em; opacity:0.7;">→ El BI consume y transforma los datos masivos de ERP y CRM para generar valor de negocio</p>
+</section>
+
+<section>
+  <h2>🔗 Integración ERP + CRM + BI</h2>
+  <div style="font-size:0.75em; text-align:center;">
+    <div style="display:flex; justify-content:center; align-items:center; gap:0.5em; flex-wrap:wrap; margin-bottom:1em;">
+      <div class="v-card" style="width:150px;">📦<br><strong>ERP</strong><br>Operaciones</div>
+      <div style="font-size:1.5em; color:var(--ister-orange);">→</div>
+      <div class="v-card" style="width:150px;">🔄<br><strong>ETL</strong><br>Integración</div>
+      <div style="font-size:1.5em; color:var(--ister-orange);">→</div>
+      <div class="v-card" style="width:150px;">🏛<br><strong>Data Warehouse</strong><br>Almacenamiento</div>
+      <div style="font-size:1.5em; color:var(--ister-orange);">→</div>
+      <div class="v-card" style="width:150px;">📊<br><strong>BI / Analytics</strong><br>Decisiones</div>
+    </div>
+    <div style="display:flex; justify-content:center; gap:0.5em; flex-wrap:wrap;">
+      <div class="v-card" style="width:150px;">👥<br><strong>CRM</strong><br>Clientes</div>
+    </div>
+  </div>
+  <p style="font-size:0.68em; opacity:0.7; margin-top:0.5em;">La integración de estos sistemas genera el ecosistema de datos empresarial que alimenta el Big Data Analytics</p>
+</section>
+
+<section>
+  <h2>🐍 Simulación en Python</h2>
+  <p style="font-size:0.75em; margin-bottom:0.5em;">En el taller simularemos el flujo de datos de un sistema ERP + CRM con pandas:</p>
+  <pre><code class="language-python">import pandas as pd
+import numpy as np
+
+# Simular datos ERP (ventas)
+np.random.seed(42)
+n = 10000
+df_erp = pd.DataFrame({
+    'orden_id':   range(1, n+1),
+    'fecha':      pd.date_range('2024-01-01', periods=n, freq='H'),
+    'producto':   np.random.choice(['Laptop','Monitor','Mouse','Teclado'], n),
+    'cantidad':   np.random.randint(1, 20, n),
+    'precio':     np.random.uniform(50, 2000, n).round(2)
+})
+df_erp['total'] = df_erp['cantidad'] * df_erp['precio']
+print(df_erp.head())</code></pre>
+</section>
+
+<section>
+  <h2>📝 Resumen</h2>
+  <div class="card-slide">✔ Los SIE integran los procesos empresariales en sistemas únicos y centralizados</div>
+  <div class="card-slide">✔ <strong class="orange">ERP</strong>: gestiona operaciones internas (finanzas, producción, RRHH)</div>
+  <div class="card-slide">✔ <strong class="orange">CRM</strong>: gestiona la relación con clientes (ventas, marketing, soporte)</div>
+  <div class="card-slide">✔ <strong class="orange">BI</strong>: convierte datos en inteligencia de negocio accionable</div>
+  <div class="card-slide">✔ La integración ERP+CRM+BI genera el ecosistema de Big Data empresarial</div>
+  <p style="font-size:0.7em; opacity:0.6; margin-top:1em;">💻 <strong>Próximo:</strong> Taller — Simular flujo ERP con Python y visualizar con matplotlib</p>
+</section>
+
+</div></div>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/highlight/highlight.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes/notes.js"></script>
+<script>Reveal.initialize({ hash:true, slideNumber:'c/t', transition:'slide', plugins:[RevealHighlight,RevealNotes] });</script>
+</body>
+</html>

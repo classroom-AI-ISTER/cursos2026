@@ -1,0 +1,180 @@
+﻿<!DOCTYPE html>
+<html lang="es" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Machine Learning Taller 07</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/styles/atom-one-dark.min.css">
+  <link rel="stylesheet" href="../../assets/css/shared.css">
+</head><body>
+<script src="../../assets/js/auth.js"></script>
+<script>checkAuth('ml', '../login.html');</script>
+<nav class="navbar navbar-dark navbar-ister px-3 sticky-top">
+  <a class="navbar-brand" href="../../index.html">🏛 ISTER</a>
+  <span class="course-title ms-2">🤖 Machine Learning</span>
+  <div class="ms-auto d-flex gap-2">
+    <button id="darkModeToggle" class="btn btn-sm btn-outline-light"><i id="themeIcon" class="bi bi-sun-fill"></i></button>
+    <button class="btn btn-sm btn-outline-danger" onclick="logout('ml','../login.html')"><i class="bi bi-box-arrow-right"></i></button>
+  </div>
+</nav>
+<div class="d-flex">
+  <nav class="sidebar bg-dark sidebar-nav">
+    <div class="nav-section">Navegacion</div>
+    <a class="nav-link" href="../home.html"><i class="bi bi-house-fill"></i> Inicio</a>
+    <div class="nav-section mt-2">Semanas</div>
+    <div><a class="nav-link week-toggle" data-bs-toggle="collapse" data-bs-target="#s01"><i class="bi bi-calendar-week"></i> Sem 01</a><div class="collapse" id="s01"><a class="nav-link week-sub" href="../week01/page.html"><i class="bi bi-easel2"></i> Material</a><a class="nav-link week-sub" href="../week01/lab.html"><i class="bi bi-terminal"></i> Taller</a></div></div>
+    <div><a class="nav-link week-toggle" data-bs-toggle="collapse" data-bs-target="#s02"><i class="bi bi-calendar-week"></i> Sem 02</a><div class="collapse" id="s02"><a class="nav-link week-sub" href="../week02/page.html"><i class="bi bi-easel2"></i> Material</a><a class="nav-link week-sub" href="../week02/lab.html"><i class="bi bi-terminal"></i> Taller</a></div></div>
+    <div><a class="nav-link week-toggle" data-bs-toggle="collapse" data-bs-target="#s03"><i class="bi bi-calendar-week"></i> Sem 03</a><div class="collapse" id="s03"><a class="nav-link week-sub" href="../week03/page.html"><i class="bi bi-easel2"></i> Material</a><a class="nav-link week-sub" href="../week03/lab.html"><i class="bi bi-terminal"></i> Taller</a></div></div>
+    <div><a class="nav-link week-toggle" data-bs-toggle="collapse" data-bs-target="#s04"><i class="bi bi-calendar-week"></i> Sem 04</a><div class="collapse" id="s04"><a class="nav-link week-sub" href="../week04/page.html"><i class="bi bi-easel2"></i> Material</a><a class="nav-link week-sub" href="../week04/lab.html"><i class="bi bi-terminal"></i> Taller</a></div></div>
+    <div><a class="nav-link week-toggle" data-bs-toggle="collapse" data-bs-target="#s05"><i class="bi bi-calendar-week"></i> Sem 05</a><div class="collapse" id="s05"><a class="nav-link week-sub" href="../week05/page.html"><i class="bi bi-easel2"></i> Material</a><a class="nav-link week-sub" href="../week05/lab.html"><i class="bi bi-terminal"></i> Taller</a></div></div>
+    <div><a class="nav-link week-toggle" data-bs-toggle="collapse" data-bs-target="#s06"><i class="bi bi-calendar-week"></i> Sem 06</a><div class="collapse" id="s06"><a class="nav-link week-sub" href="../week06/page.html"><i class="bi bi-easel2"></i> Material</a><a class="nav-link week-sub" href="../week06/lab.html"><i class="bi bi-terminal"></i> Taller</a></div></div>
+    <div><a class="nav-link week-toggle" data-bs-toggle="collapse" data-bs-target="#s07" aria-expanded="true"><i class="bi bi-calendar-week"></i> Sem 07</a><div class="collapse show" id="s07"><a class="nav-link week-sub" href="page.html"><i class="bi bi-easel2"></i> Material</a><a class="nav-link week-sub active" href="lab.html"><i class="bi bi-terminal"></i> Taller</a></div></div>
+  </nav>
+  <main class="main-content">
+    <nav aria-label="breadcrumb" class="breadcrumb-bar"><ol class="breadcrumb">
+      <li class="breadcrumb-item"><a href="../home.html">🤖 Machine Learning</a></li>
+      <li class="breadcrumb-item"><a href="page.html">Sem 07</a></li>
+      <li class="breadcrumb-item active">Taller</li>
+    </ol></nav>
+    <div class="week-header"><h1>Taller 07 — K-Means y DBSCAN: Segmentacion de Clientes</h1><p class="subtitle">Semana 07 | Machine Learning | 60 min</p></div>    <div class="lab-step"><h5>Paso 1 — K-Means con método del codo</h5>
+    <div style="position:relative;"><button class="copy-btn btn btn-secondary" onclick="copyCode(this)">Copiar</button>
+    <pre class="code-block"><code class="language-python">from sklearn.cluster import KMeans, DBSCAN
+from sklearn.preprocessing import StandardScaler
+from sklearn.metrics import silhouette_score
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+
+np.random.seed(42)
+n = 500
+
+# Dataset de clientes simulado
+clientes = pd.DataFrame({
+    'edad':               np.random.randint(18, 70, n),
+    'ingreso_anual_k':    np.random.exponential(35, n) + 15,
+    'gasto_mensual':      np.random.exponential(300, n) + 50,
+    'compras_anuales':    np.random.randint(1, 60, n),
+    'score_satisfaccion': np.random.randint(1, 11, n)
+})
+
+scaler = StandardScaler()
+X = scaler.fit_transform(clientes)
+
+# Método del Codo + Silhouette
+inercias, silhouettes = [], []
+ks = range(2, 11)
+for k in ks:
+    km = KMeans(n_clusters=k, init='k-means++', n_init=10, random_state=42)
+    labels = km.fit_predict(X)
+    inercias.append(km.inertia_)
+    silhouettes.append(silhouette_score(X, labels))
+
+fig, axes = plt.subplots(1, 2, figsize=(12, 4))
+axes[0].plot(ks, inercias, 'o-', color='#e67e22', linewidth=2)
+axes[0].set_xlabel('K'); axes[0].set_ylabel('WCSS (Inercia)')
+axes[0].set_title('Método del Codo')
+
+axes[1].plot(ks, silhouettes, 's-', color='#2980b9', linewidth=2)
+axes[1].set_xlabel('K'); axes[1].set_ylabel('Silhouette Score')
+axes[1].set_title('Silhouette (mayor = mejor)')
+
+plt.tight_layout(); plt.savefig('elbow_silhouette.png', dpi=150); plt.show()
+
+mejor_k = ks[np.argmax(silhouettes)]
+print(f"K óptimo (silhouette): {mejor_k} | Score: {max(silhouettes):.4f}")</code></pre></div></div>
+
+    <div class="lab-step"><h5>Paso 2 — K-Means: Perfiles de segmentos</h5>
+    <div style="position:relative;"><button class="copy-btn btn btn-secondary" onclick="copyCode(this)">Copiar</button>
+    <pre class="code-block"><code class="language-python"># Aplicar K-Means con K óptimo
+km_final = KMeans(n_clusters=mejor_k, init='k-means++', n_init=10, random_state=42)
+clientes['segmento'] = km_final.fit_predict(X)
+
+print("=== PERFILES DE SEGMENTOS ===")
+perfil = clientes.groupby('segmento').agg({
+    'edad':               'mean',
+    'ingreso_anual_k':    'mean',
+    'gasto_mensual':      'mean',
+    'compras_anuales':    'mean',
+    'score_satisfaccion': 'mean',
+    'segmento':           'count'
+}).rename(columns={'segmento': 'n_clientes'}).round(1)
+print(perfil)
+
+# Asignar nombres descriptivos a los segmentos
+nombres_segmentos = {}
+for seg in range(mejor_k):
+    ingreso = perfil.loc[seg, 'ingreso_anual_k']
+    gasto   = perfil.loc[seg, 'gasto_mensual']
+    if ingreso > 50 and gasto > 400:
+        nombres_segmentos[seg] = "VIP — Alto valor"
+    elif ingreso > 35:
+        nombres_segmentos[seg] = "Potencial — Ingreso medio"
+    elif gasto > 300:
+        nombres_segmentos[seg] = "Activo — Gasto elevado"
+    else:
+        nombres_segmentos[seg] = "Basico — Bajo gasto"
+
+clientes['nombre_segmento'] = clientes['segmento'].map(nombres_segmentos)
+print(f"\nDistribucion:\n{clientes['nombre_segmento'].value_counts()}")</code></pre></div></div>
+
+    <div class="lab-step"><h5>Paso 3 — DBSCAN para detección de outliers</h5>
+    <div style="position:relative;"><button class="copy-btn btn btn-secondary" onclick="copyCode(this)">Copiar</button>
+    <pre class="code-block"><code class="language-python"># DBSCAN para detectar clientes atípicos
+db = DBSCAN(eps=0.8, min_samples=5)
+clientes['cluster_db'] = db.fit_predict(X)
+
+n_clusters_db = len(set(clientes['cluster_db'])) - (1 if -1 in clientes['cluster_db'].values else 0)
+n_outliers    = (clientes['cluster_db'] == -1).sum()
+
+print(f"DBSCAN: {n_clusters_db} clusters | {n_outliers} outliers ({n_outliers/len(clientes)*100:.1f}%)")
+print(f"\nPerfil de outliers:")
+print(clientes[clientes['cluster_db'] == -1][['edad','ingreso_anual_k','gasto_mensual']].describe().round(1))
+
+# Visualización 2D (ingreso vs gasto)
+fig, axes = plt.subplots(1, 2, figsize=(14, 6))
+
+# K-Means
+colors_km = plt.cm.Set2(np.linspace(0, 1, mejor_k))
+for seg in range(mejor_k):
+    mask = clientes['segmento'] == seg
+    axes[0].scatter(clientes[mask]['ingreso_anual_k'], clientes[mask]['gasto_mensual'],
+                   c=[colors_km[seg]], label=nombres_segmentos[seg], alpha=0.6, s=30)
+axes[0].set_xlabel('Ingreso Anual (k$)')
+axes[0].set_ylabel('Gasto Mensual ($)')
+axes[0].set_title(f'K-Means ({mejor_k} segmentos)')
+axes[0].legend(fontsize=8)
+
+# DBSCAN
+colores_db = ['#e74c3c' if c==-1 else '#2980b9' for c in clientes['cluster_db']]
+axes[1].scatter(clientes['ingreso_anual_k'], clientes['gasto_mensual'],
+                c=colores_db, alpha=0.5, s=30)
+axes[1].set_xlabel('Ingreso Anual (k$)')
+axes[1].set_ylabel('Gasto Mensual ($)')
+axes[1].set_title(f'DBSCAN (rojo=outliers: {n_outliers})')
+
+plt.tight_layout(); plt.savefig('clustering_clientes.png', dpi=150); plt.show()</code></pre></div></div>
+
+    <div class="section-card" style="border-color:rgba(230,126,34,0.4);">
+      <div class="section-title"><i class="bi bi-pencil-fill"></i> Ejercicios</div>
+      <ol class="small">
+        <li class="mb-2"><strong>Estrategia de marketing:</strong> Para cada segmento de clientes, diseña una estrategia de marketing personalizada. Documenta las acciones recomendadas y los KPIs a monitorear.</li>
+        <li class="mb-2"><strong>Hierarchical Clustering:</strong> Usa <code>AgglomerativeClustering</code> y visualiza el dendrograma con <code>scipy.cluster.hierarchy.dendrogram</code>. ¿Coincide con K-Means?</li>
+        <li class="mb-2"><strong>Optimizar DBSCAN:</strong> Prueba diferentes valores de eps (0.3, 0.5, 0.8, 1.2) y min_samples (3, 5, 10). ¿Cómo cambia el número de clusters y outliers?</li>
+        <li class="mb-2"><strong>Clustering de textos:</strong> Vectoriza 30 tweets (invéntalos) con <code>TfidfVectorizer</code> y aplica K-Means para agruparlos por tema. ¿Qué palabras caracterizan cada cluster?</li>
+      </ol>
+    </div>    <div class="section-card" style="border-color:rgba(39,174,96,0.4);">
+      <div class="section-title" style="color:#27ae60;"><i class="bi bi-check-circle-fill"></i> Entrega</div>
+      <p class="small mb-0">Sube a <strong>Moodle</strong>: notebook con pasos y ejercicios completos.</p>
+    </div>
+    <div class="d-flex justify-content-between mt-3">
+      <a href="page.html" class="btn btn-outline-secondary btn-sm"><i class="bi bi-arrow-left me-1"></i> Material</a>
+      <a href="../home.html" class="btn btn-outline-warning btn-sm">Inicio <i class="bi bi-arrow-right ms-1"></i></a>
+    </div>
+  </main>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/highlight.min.js"></script>
+<script src="../../assets/js/nav.js"></script>
+<script>hljs.highlightAll(); function copyCode(btn){const c=btn.nextElementSibling.querySelector('code').innerText;navigator.clipboard.writeText(c).then(()=>{btn.textContent='Copiado';setTimeout(()=>btn.textContent='Copiar',2000);});}</script>
+</body></html>

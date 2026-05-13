@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Calidad de Software — Semana 04 — ISO 9000 e ISO 12207</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/night.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/styles/atom-one-dark.min.css">
+  <style>
+    :root { --ister-orange: #e67e22; }
+    .reveal h1, .reveal h2 { color: var(--ister-orange); }
+    .reveal h3 { color: #7ec8e3; }
+    .orange { color: var(--ister-orange); }
+    .badge-tag { background:var(--ister-orange); color:#fff; padding:3px 12px; border-radius:20px; font-size:0.65em; }
+    .card-slide { background:rgba(255,255,255,0.05); border-left:4px solid var(--ister-orange); border-radius:8px; padding:0.6em 1em; margin:0.4em 0; text-align:left; }
+    .v-card { background:rgba(255,255,255,0.07); border-radius:10px; padding:1em; }
+    .two-col { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+    .reveal pre { font-size:0.7em; }
+  </style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+<section>
+  <p class="badge-tag">ISTER 2026-1 &nbsp;|&nbsp; Semana 04</p>
+  <h1 style="font-size:1.7em; margin-top:0.5em;">Familia ISO 9000<br><span style="color:#fff">e ISO 12207</span></h1>
+  <h3 style="font-size:0.9em; color:rgba(255,255,255,0.6);">Gestión de Calidad · Ciclo de Vida del Software</h3>
+  <p style="font-size:0.65em; opacity:0.5; margin-top:2em;">Ing. Juan Minango, PhD &nbsp;|&nbsp; Calidad de Software &nbsp;|&nbsp; 2026-1</p>
+</section>
+
+<section>
+  <h2>🎯 Objetivos</h2>
+  <div class="card-slide">📌 Conocer la estructura de la familia de normas ISO 9000</div>
+  <div class="card-slide">📌 Comprender los procesos del ciclo de vida definidos en ISO 12207</div>
+  <div class="card-slide">📌 Relacionar los estándares con la práctica del desarrollo de software</div>
+  <div class="card-slide">📌 Implementar un checklist de ISO 12207 automatizado en Python</div>
+</section>
+
+<section>
+  <h2>📋 Familia ISO 9000</h2>
+  <p style="font-size:0.8em;">La familia <strong class="orange">ISO 9000</strong> es el conjunto de normas más reconocido a nivel mundial para Sistemas de Gestión de Calidad (SGC).</p>
+  <div class="two-col" style="font-size:0.72em; margin-top:0.8em;">
+    <div>
+      <div class="card-slide"><strong>ISO 9000:2015</strong><br>Vocabulario y conceptos fundamentales del SGC</div>
+      <div class="card-slide"><strong>ISO 9001:2015</strong><br>Requisitos del SGC — certificable. La más importante.</div>
+      <div class="card-slide"><strong>ISO 9004:2018</strong><br>Directrices para el éxito sostenido de la organización</div>
+    </div>
+    <div>
+      <h3 style="font-size:0.85em;">Principios ISO 9001:2015</h3>
+      <div class="card-slide">1. Enfoque al cliente</div>
+      <div class="card-slide">2. Liderazgo comprometido</div>
+      <div class="card-slide">3. Participación del personal</div>
+      <div class="card-slide">4. Enfoque basado en procesos</div>
+      <div class="card-slide">5. Mejora continua (Kaizen)</div>
+      <div class="card-slide">6. Toma de decisiones basada en evidencia</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>🔄 ISO 12207 — Ciclo de Vida del Software</h2>
+  <p style="font-size:0.8em;">La norma <strong class="orange">ISO/IEC 12207:2017</strong> establece un marco común de procesos para el ciclo de vida del software: adquisición, suministro, desarrollo, operación, mantenimiento y retirada.</p>
+  <div class="two-col" style="font-size:0.72em; margin-top:0.6em;">
+    <div>
+      <h3 style="font-size:0.85em;">Procesos de Acuerdo</h3>
+      <div class="card-slide">Adquisición (acquisition)</div>
+      <div class="card-slide">Suministro (supply)</div>
+      <h3 style="font-size:0.85em; margin-top:0.5em;">Procesos Técnicos</h3>
+      <div class="card-slide">Definición de requisitos de las partes interesadas</div>
+      <div class="card-slide">Análisis de requisitos del sistema</div>
+      <div class="card-slide">Diseño de la arquitectura del sistema</div>
+      <div class="card-slide">Implementación y pruebas</div>
+    </div>
+    <div>
+      <h3 style="font-size:0.85em;">Procesos de Soporte</h3>
+      <div class="card-slide">Documentación</div>
+      <div class="card-slide">Gestión de configuración</div>
+      <div class="card-slide">Aseguramiento de calidad</div>
+      <div class="card-slide">Verificación y validación</div>
+      <div class="card-slide">Revisión conjunta</div>
+      <div class="card-slide">Auditoría</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>🗺 Ciclo de Vida según ISO 12207</h2>
+  <div style="font-size:0.72em; text-align:center;">
+    <div style="display:flex; justify-content:center; flex-wrap:wrap; gap:0.5em; margin-bottom:0.8em;">
+      <div class="v-card" style="width:110px;">📝<br><strong>1. Conceptos</strong><br>Necesidades y viabilidad</div>
+      <div style="font-size:1.5em; display:flex; align-items:center; color:var(--ister-orange);">→</div>
+      <div class="v-card" style="width:110px;">📋<br><strong>2. Requisitos</strong><br>Análisis y especificación</div>
+      <div style="font-size:1.5em; display:flex; align-items:center; color:var(--ister-orange);">→</div>
+      <div class="v-card" style="width:110px;">🏗<br><strong>3. Diseño</strong><br>Arquitectura y diseño detallado</div>
+      <div style="font-size:1.5em; display:flex; align-items:center; color:var(--ister-orange);">→</div>
+      <div class="v-card" style="width:110px;">💻<br><strong>4. Implementación</strong><br>Codificación y pruebas unitarias</div>
+    </div>
+    <div style="display:flex; justify-content:center; flex-wrap:wrap; gap:0.5em;">
+      <div class="v-card" style="width:110px;">🧪<br><strong>5. Integración</strong><br>Pruebas de integración y sistema</div>
+      <div style="font-size:1.5em; display:flex; align-items:center; color:var(--ister-orange);">→</div>
+      <div class="v-card" style="width:110px;">🚀<br><strong>6. Producción</strong><br>Despliegue y operación</div>
+      <div style="font-size:1.5em; display:flex; align-items:center; color:var(--ister-orange);">→</div>
+      <div class="v-card" style="width:110px;">🔧<br><strong>7. Mantenimiento</strong><br>Correctivo, adaptativo, evolutivo</div>
+      <div style="font-size:1.5em; display:flex; align-items:center; color:var(--ister-orange);">→</div>
+      <div class="v-card" style="width:110px;">🗑<br><strong>8. Retirada</strong><br>Descomisionado seguro</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>🐍 Checklist ISO 12207 en Python</h2>
+  <pre><code class="language-python">from dataclasses import dataclass
+from typing import List
+
+@dataclass
+class ItemChecklist:
+    proceso: str
+    criterio: str
+    cumple: bool = False
+    evidencia: str = ""
+
+checklist_desarrollo = [
+    ItemChecklist("Requisitos", "Requisitos documentados y aprobados"),
+    ItemChecklist("Diseño", "Arquitectura revisada por pares"),
+    ItemChecklist("Implementación", "Código revisado (code review)"),
+    ItemChecklist("Pruebas", "Cobertura de pruebas >= 80%"),
+    ItemChecklist("Documentación", "Manual de usuario actualizado"),
+    ItemChecklist("Configuración", "Versiones controladas en Git"),
+]
+
+def generar_reporte(items: List[ItemChecklist]) -> None:
+    total = len(items)
+    cumplidos = sum(1 for i in items if i.cumple)
+    print(f"ISO 12207 — Reporte de Conformidad")
+    print(f"Cumplimiento: {cumplidos}/{total} ({cumplidos/total*100:.0f}%)")
+    for item in items:
+        estado = "✅" if item.cumple else "❌"
+        print(f"  {estado} [{item.proceso}] {item.criterio}")
+
+generar_reporte(checklist_desarrollo)</code></pre>
+</section>
+
+<section>
+  <h2>📝 Resumen</h2>
+  <div class="card-slide">✔ <strong class="orange">ISO 9000</strong>: familia de estándares para Sistemas de Gestión de Calidad — ISO 9001 es la certificable</div>
+  <div class="card-slide">✔ Los 7 principios ISO 9001 guían la gestión orientada a la calidad y el cliente</div>
+  <div class="card-slide">✔ <strong class="orange">ISO 12207</strong>: define los procesos del ciclo de vida completo del software</div>
+  <div class="card-slide">✔ Los procesos se dividen en: Acuerdo, Técnicos y de Soporte</div>
+  <div class="card-slide">✔ Python permite automatizar checklists de conformidad con estándares</div>
+  <p style="font-size:0.7em; opacity:0.6; margin-top:1em;">💻 <strong>Próximo:</strong> Taller — Implementar sistema completo de checklist ISO 12207 con reportes</p>
+</section>
+
+</div></div>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/highlight/highlight.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes/notes.js"></script>
+<script>Reveal.initialize({ hash:true, slideNumber:'c/t', transition:'slide', plugins:[RevealHighlight,RevealNotes] });</script>
+</body>
+</html>

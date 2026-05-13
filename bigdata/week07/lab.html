@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Big Data — Taller Semana 07</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/styles/atom-one-dark.min.css">
+  <link rel="stylesheet" href="../../assets/css/shared.css">
+</head>
+<body>
+<script src="../../assets/js/auth.js"></script>
+<script>checkAuth('bigdata', '../login.html');</script>
+<nav class="navbar navbar-dark navbar-ister px-3 sticky-top">
+  <a class="navbar-brand" href="../../index.html">🏛 ISTER</a>
+  <span class="course-title ms-2">📊 Big Data</span>
+  <div class="ms-auto d-flex gap-2">
+    <button id="darkModeToggle" class="btn btn-sm btn-outline-light"><i id="themeIcon" class="bi bi-sun-fill"></i></button>
+    <button class="btn btn-sm btn-outline-danger" onclick="logout('bigdata','../login.html')"><i class="bi bi-box-arrow-right"></i></button>
+  </div>
+</nav>
+<div class="d-flex">
+  <nav class="sidebar bg-dark sidebar-nav">
+    <div class="nav-section">Navegación</div>
+    <a class="nav-link" href="../home.html"><i class="bi bi-house-fill"></i> Inicio</a>
+    <div class="nav-section mt-2">Semanas</div>
+    <div><a class="nav-link week-toggle" data-bs-toggle="collapse" data-bs-target="#s1"><i class="bi bi-calendar-week"></i> Sem 01</a><div class="collapse" id="s1"><a class="nav-link week-sub" href="../week01/page.html"><i class="bi bi-easel2"></i> Material</a><a class="nav-link week-sub" href="../week01/lab.html"><i class="bi bi-terminal"></i> Taller</a></div></div>
+    <div><a class="nav-link week-toggle" data-bs-toggle="collapse" data-bs-target="#s2"><i class="bi bi-calendar-week"></i> Sem 02</a><div class="collapse" id="s2"><a class="nav-link week-sub" href="../week02/page.html"><i class="bi bi-easel2"></i> Material</a><a class="nav-link week-sub" href="../week02/lab.html"><i class="bi bi-terminal"></i> Taller</a></div></div>
+    <div><a class="nav-link week-toggle" data-bs-toggle="collapse" data-bs-target="#s3"><i class="bi bi-calendar-week"></i> Sem 03</a><div class="collapse" id="s3"><a class="nav-link week-sub" href="../week03/page.html"><i class="bi bi-easel2"></i> Material</a><a class="nav-link week-sub" href="../week03/lab.html"><i class="bi bi-terminal"></i> Taller</a></div></div>
+    <div><a class="nav-link week-toggle" data-bs-toggle="collapse" data-bs-target="#s4"><i class="bi bi-calendar-week"></i> Sem 04</a><div class="collapse" id="s4"><a class="nav-link week-sub" href="../week04/page.html"><i class="bi bi-easel2"></i> Material</a><a class="nav-link week-sub" href="../week04/lab.html"><i class="bi bi-terminal"></i> Taller</a></div></div>
+    <div><a class="nav-link week-toggle" data-bs-toggle="collapse" data-bs-target="#s5"><i class="bi bi-calendar-week"></i> Sem 05</a><div class="collapse" id="s5"><a class="nav-link week-sub" href="../week05/page.html"><i class="bi bi-easel2"></i> Material</a><a class="nav-link week-sub" href="../week05/lab.html"><i class="bi bi-terminal"></i> Taller</a></div></div>
+    <div><a class="nav-link week-toggle" data-bs-toggle="collapse" data-bs-target="#s6"><i class="bi bi-calendar-week"></i> Sem 06</a><div class="collapse" id="s6"><a class="nav-link week-sub" href="../week06/page.html"><i class="bi bi-easel2"></i> Material</a><a class="nav-link week-sub" href="../week06/lab.html"><i class="bi bi-terminal"></i> Taller</a></div></div>
+    <div><a class="nav-link week-toggle" data-bs-toggle="collapse" data-bs-target="#s7" aria-expanded="true"><i class="bi bi-calendar-week"></i> Sem 07</a><div class="collapse show" id="s7"><a class="nav-link week-sub" href="page.html"><i class="bi bi-easel2"></i> Material</a><a class="nav-link week-sub active" href="lab.html"><i class="bi bi-terminal"></i> Taller</a></div></div>
+  </nav>
+  <main class="main-content">
+    <nav aria-label="breadcrumb" class="breadcrumb-bar">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="../home.html">📊 Big Data</a></li>
+        <li class="breadcrumb-item"><a href="page.html">🗓 Semana 07</a></li>
+        <li class="breadcrumb-item active">💻 Taller Práctico</li>
+      </ol>
+    </nav>
+    <div class="week-header">
+      <h1>💻 Taller 07 — Procesamiento Distribuido con multiprocessing</h1>
+      <p class="subtitle">Semana 07 &nbsp;|&nbsp; Big Data &nbsp;|&nbsp; Duración estimada: 60 minutos</p>
+    </div>
+    <div class="row g-3 mb-4">
+      <div class="col-md-3"><div class="section-card text-center" style="padding:1rem;"><div style="font-size:1.8rem;">🎯</div><div class="small fw-bold mt-1">Objetivo</div><div class="small opacity-75">Simular Hadoop con Python multiprocessing</div></div></div>
+      <div class="col-md-3"><div class="section-card text-center" style="padding:1rem;"><div style="font-size:1.8rem;">🐍</div><div class="small fw-bold mt-1">Lenguaje</div><div class="small opacity-75">Python 3.x</div></div></div>
+      <div class="col-md-3"><div class="section-card text-center" style="padding:1rem;"><div style="font-size:1.8rem;">📦</div><div class="small fw-bold mt-1">Librerías</div><div class="small opacity-75">multiprocessing, time, matplotlib</div></div></div>
+      <div class="col-md-3"><div class="section-card text-center" style="padding:1rem;"><div style="font-size:1.8rem;">⏱</div><div class="small fw-bold mt-1">Duración</div><div class="small opacity-75">60 minutos</div></div></div>
+    </div>
+
+    <div class="lab-step">
+      <h5>Paso 1 — Procesamiento secuencial vs paralelo</h5>
+      <div style="position:relative;">
+        <button class="copy-btn btn btn-secondary" onclick="copyCode(this)">📋 Copiar</button>
+        <pre class="code-block"><code class="language-python">from multiprocessing import Pool, cpu_count
+import time
+import numpy as np
+
+print(f"CPUs disponibles: {cpu_count()}")
+
+# Dataset grande: 5 millones de registros
+np.random.seed(42)
+N = 5_000_000
+datos = np.random.exponential(100, N).tolist()
+
+def analizar_particion(args):
+    """Analiza una partición de datos (simula un nodo Hadoop)"""
+    pid, particion = args
+    return {
+        'particion': pid,
+        'n':    len(particion),
+        'suma': sum(particion),
+        'max':  max(particion),
+        'min':  min(particion),
+        'prom': sum(particion) / len(particion)
+    }
+
+# ---- SECUENCIAL ----
+inicio = time.time()
+res_sec = analizar_particion((0, datos))
+t_sec = time.time() - inicio
+print(f"\nSecuencial: {t_sec:.3f}s | Suma: ${res_sec['suma']:,.0f}")
+
+# ---- PARALELO: 4 particiones ----
+N_PARTICIONES = 4
+tam = N // N_PARTICIONES
+particiones = [(i, datos[i*tam:(i+1)*tam]) for i in range(N_PARTICIONES)]
+
+inicio = time.time()
+with Pool(processes=N_PARTICIONES) as pool:
+    resultados = pool.map(analizar_particion, particiones)
+t_par = time.time() - inicio
+
+# REDUCE: combinar
+suma_total = sum(r['suma'] for r in resultados)
+max_total  = max(r['max']  for r in resultados)
+n_total    = sum(r['n']    for r in resultados)
+
+print(f"Paralelo ({N_PARTICIONES} nodos): {t_par:.3f}s | Suma: ${suma_total:,.0f}")
+print(f"Speedup: {t_sec/t_par:.2f}x más rápido")</code></pre>
+      </div>
+    </div>
+
+    <div class="lab-step">
+      <h5>Paso 2 — MapReduce completo: análisis de logs</h5>
+      <div style="position:relative;">
+        <button class="copy-btn btn btn-secondary" onclick="copyCode(this)">📋 Copiar</button>
+        <pre class="code-block"><code class="language-python">from collections import Counter
+import re
+
+# Generar logs simulados (como los de un servidor web)
+np.random.seed(42)
+metodos = ['GET', 'POST', 'PUT', 'DELETE']
+endpoints = ['/api/usuarios', '/api/productos', '/api/pedidos', '/api/auth', '/health']
+codigos = [200, 200, 200, 201, 400, 404, 500]
+ips_pool = [f"192.168.{np.random.randint(1,5)}.{np.random.randint(1,255)}" for _ in range(20)]
+
+logs = []
+for _ in range(100_000):
+    ip = ips_pool[np.random.randint(len(ips_pool))]
+    metodo = np.random.choice(metodos, p=[0.6,0.25,0.1,0.05])
+    endpoint = np.random.choice(endpoints)
+    codigo = np.random.choice(codigos, p=[0.55,0.15,0.1,0.05,0.05,0.05,0.05])
+    ms = np.random.randint(10, 2000)
+    logs.append(f'{ip} - {metodo} {endpoint} {codigo} {ms}ms')
+
+# MAP: extraer información de cada línea
+def mapper_log(linea):
+    partes = linea.split()
+    ip, metodo, endpoint, codigo, tiempo = partes[0], partes[2], partes[3], int(partes[4]), int(partes[5][:-2])
+    return {
+        'ip': ip, 'metodo': metodo, 'endpoint': endpoint,
+        'codigo': codigo, 'tiempo_ms': tiempo,
+        'es_error': codigo >= 400
+    }
+
+# REDUCE: agregar resultados
+inicio = time.time()
+with Pool() as pool:
+    registros = pool.map(mapper_log, logs)
+t_map = time.time() - inicio
+
+import pandas as pd
+df_logs = pd.DataFrame(registros)
+print(f"Procesados {len(df_logs):,} logs en {t_map:.3f}s ({len(df_logs)/t_map:,.0f} logs/seg)")
+print(f"\nTasa de error: {df_logs['es_error'].mean()*100:.1f}%")
+print(f"Tiempo promedio: {df_logs['tiempo_ms'].mean():.0f}ms")
+print(f"\nTop endpoints:\n{df_logs['endpoint'].value_counts().head()}")
+print(f"\nDistribución de códigos:\n{df_logs['codigo'].value_counts()}")</code></pre>
+      </div>
+    </div>
+
+    <div class="lab-step">
+      <h5>Paso 3 — Benchmark de escalabilidad (speedup vs nodos)</h5>
+      <div style="position:relative;">
+        <button class="copy-btn btn btn-secondary" onclick="copyCode(this)">📋 Copiar</button>
+        <pre class="code-block"><code class="language-python">import matplotlib.pyplot as plt
+
+# Medir speedup con 1, 2, 4 procesos
+def calcular_estadisticas(args):
+    _, part = args
+    return sum(part), len(part), max(part)
+
+datos_bench = np.random.exponential(100, 2_000_000).tolist()
+n_procs_list = [1, 2, 4]
+tiempos = {}
+
+for n_proc in n_procs_list:
+    tam = len(datos_bench) // n_proc
+    parts = [(i, datos_bench[i*tam:(i+1)*tam]) for i in range(n_proc)]
+    t0 = time.time()
+    with Pool(processes=n_proc) as pool:
+        pool.map(calcular_estadisticas, parts)
+    tiempos[n_proc] = time.time() - t0
+
+fig, axes = plt.subplots(1, 2, figsize=(12, 5))
+fig.suptitle('Benchmark de Escalabilidad — Procesamiento Distribuido', fontsize=13)
+
+# Tiempo de ejecución
+axes[0].bar([str(n) for n in n_procs_list], list(tiempos.values()), color='#2980b9')
+axes[0].set_xlabel('Número de procesos (nodos)')
+axes[0].set_ylabel('Tiempo (segundos)')
+axes[0].set_title('Tiempo de Ejecución')
+for i, (n, t) in enumerate(tiempos.items()):
+    axes[0].text(i, t + 0.005, f'{t:.3f}s', ha='center', fontsize=10)
+
+# Speedup relativo
+t_base = tiempos[1]
+speedups = {n: t_base/t for n,t in tiempos.items()}
+axes[1].plot([str(n) for n in n_procs_list], list(speedups.values()), 'o-', color='#e67e22', linewidth=2)
+axes[1].plot([str(n) for n in n_procs_list], n_procs_list, '--', color='gray', alpha=0.5, label='Speedup ideal')
+axes[1].set_xlabel('Número de procesos')
+axes[1].set_ylabel('Speedup')
+axes[1].set_title('Speedup (Ley de Amdahl)')
+axes[1].legend()
+
+plt.tight_layout()
+plt.savefig('benchmark_distribuido.png', dpi=150)
+plt.show()
+print("Speedups:", {n: f'{s:.2f}x' for n,s in speedups.items()})</code></pre>
+      </div>
+    </div>
+
+    <div class="section-card" style="border-color:rgba(230,126,34,0.4);">
+      <div class="section-title"><i class="bi bi-pencil-fill"></i> Ejercicios</div>
+      <ol class="small">
+        <li class="mb-2"><strong>Ley de Amdahl:</strong> La ley de Amdahl dice que el speedup máximo teórico es 1/(s + (1-s)/n) donde s es la fracción serial. Calcula qué speedup máximo puedes esperar si el 20% del código es serial.</li>
+        <li class="mb-2"><strong>Word Count distribuido:</strong> Implementa el clásico Word Count de Hadoop usando multiprocessing: dado un texto grande, cuenta cuántas veces aparece cada palabra en paralelo.</li>
+        <li class="mb-2"><strong>Teorema CAP:</strong> Implementa una simulación simple de 3 réplicas de una BD. Simula una partición de red y muestra cómo elegir entre Consistencia y Disponibilidad.</li>
+        <li class="mb-2"><strong>PySpark conceptual:</strong> Instala PySpark (<code>pip install pyspark</code>) y replica el análisis de logs del Paso 2 usando RDDs. Compara el tiempo con multiprocessing.</li>
+      </ol>
+    </div>
+    <div class="section-card" style="border-color:rgba(39,174,96,0.4);">
+      <div class="section-title" style="color:#27ae60;"><i class="bi bi-check-circle-fill"></i> Entrega</div>
+      <p class="small mb-0">Sube a <strong>Moodle</strong>: notebook con el benchmark de escalabilidad, el gráfico de speedup y los 4 ejercicios. Incluye un párrafo explicando el Teorema CAP en tus propias palabras.</p>
+    </div>
+    <div class="d-flex justify-content-between mt-3">
+      <a href="page.html" class="btn btn-outline-secondary btn-sm"><i class="bi bi-arrow-left me-1"></i> Material Sem. 07</a>
+      <a href="../home.html" class="btn btn-outline-warning btn-sm">Inicio del Curso <i class="bi bi-house ms-1"></i></a>
+    </div>
+  </main>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/highlight.min.js"></script>
+<script src="../../assets/js/nav.js"></script>
+<script>hljs.highlightAll(); function copyCode(btn){const code=btn.nextElementSibling.querySelector('code').innerText;navigator.clipboard.writeText(code).then(()=>{btn.textContent='✅ Copiado';setTimeout(()=>btn.textContent='📋 Copiar',2000);});}</script>
+</body>
+</html>

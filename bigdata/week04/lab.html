@@ -1,0 +1,235 @@
+﻿<!DOCTYPE html>
+<html lang="es" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Big Data — Taller Semana 04</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/styles/atom-one-dark.min.css">
+  <link rel="stylesheet" href="../../assets/css/shared.css">
+</head>
+<body>
+<script src="../../assets/js/auth.js"></script>
+<script>checkAuth('bigdata', '../login.html');</script>
+<nav class="navbar navbar-dark navbar-ister px-3 sticky-top">
+  <a class="navbar-brand" href="../../index.html">🏛 ISTER</a>
+  <span class="course-title ms-2">📊 Big Data</span>
+  <div class="ms-auto d-flex gap-2">
+    <button id="darkModeToggle" class="btn btn-sm btn-outline-light"><i id="themeIcon" class="bi bi-sun-fill"></i></button>
+    <button class="btn btn-sm btn-outline-danger" onclick="logout('bigdata','../login.html')"><i class="bi bi-box-arrow-right"></i></button>
+  </div>
+</nav>
+<div class="d-flex">
+  <nav class="sidebar bg-dark sidebar-nav">
+    <div class="nav-section">Navegación</div>
+    <a class="nav-link" href="../home.html"><i class="bi bi-house-fill"></i> Inicio</a>
+    <div class="nav-section mt-2">Semanas</div>
+    <div><a class="nav-link week-toggle" data-bs-toggle="collapse" data-bs-target="#sem1"><i class="bi bi-calendar-week"></i> Semana 01</a>
+      <div class="collapse" id="sem1"><a class="nav-link week-sub" href="../week01/page.html"><i class="bi bi-easel2"></i> Material</a><a class="nav-link week-sub" href="../week01/lab.html"><i class="bi bi-terminal"></i> Taller</a></div>
+    </div>
+    <div><a class="nav-link week-toggle" data-bs-toggle="collapse" data-bs-target="#sem2"><i class="bi bi-calendar-week"></i> Semana 02</a>
+      <div class="collapse" id="sem2"><a class="nav-link week-sub" href="../week02/page.html"><i class="bi bi-easel2"></i> Material</a><a class="nav-link week-sub" href="../week02/lab.html"><i class="bi bi-terminal"></i> Taller</a></div>
+    </div>
+    <div><a class="nav-link week-toggle" data-bs-toggle="collapse" data-bs-target="#sem3"><i class="bi bi-calendar-week"></i> Semana 03</a>
+      <div class="collapse" id="sem3"><a class="nav-link week-sub" href="../week03/page.html"><i class="bi bi-easel2"></i> Material</a><a class="nav-link week-sub" href="../week03/lab.html"><i class="bi bi-terminal"></i> Taller</a></div>
+    </div>
+    <div><a class="nav-link week-toggle" data-bs-toggle="collapse" data-bs-target="#sem4" aria-expanded="true"><i class="bi bi-calendar-week"></i> Semana 04</a>
+      <div class="collapse show" id="sem4"><a class="nav-link week-sub" href="page.html"><i class="bi bi-easel2"></i> Material</a><a class="nav-link week-sub active" href="lab.html"><i class="bi bi-terminal"></i> Taller</a></div>
+    </div>
+    <div><a class="nav-link week-toggle" data-bs-toggle="collapse" data-bs-target="#sem5"><i class="bi bi-calendar-week"></i> Semana 05</a>
+      <div class="collapse" id="sem5"><a class="nav-link week-sub" href="../week05/page.html"><i class="bi bi-easel2"></i> Material</a><a class="nav-link week-sub" href="../week05/lab.html"><i class="bi bi-terminal"></i> Taller</a></div>
+    </div>
+    <div><a class="nav-link week-toggle" data-bs-toggle="collapse" data-bs-target="#sem6"><i class="bi bi-calendar-week"></i> Semana 06</a>
+      <div class="collapse" id="sem6"><a class="nav-link week-sub" href="../week06/page.html"><i class="bi bi-easel2"></i> Material</a><a class="nav-link week-sub" href="../week06/lab.html"><i class="bi bi-terminal"></i> Taller</a></div>
+    </div>
+    <div><a class="nav-link week-toggle" data-bs-toggle="collapse" data-bs-target="#sem7"><i class="bi bi-calendar-week"></i> Semana 07</a>
+      <div class="collapse" id="sem7"><a class="nav-link week-sub" href="../week07/page.html"><i class="bi bi-easel2"></i> Material</a><a class="nav-link week-sub" href="../week07/lab.html"><i class="bi bi-terminal"></i> Taller</a></div>
+    </div>  
+  </nav>
+  <main class="main-content">
+    <nav aria-label="breadcrumb" class="breadcrumb-bar">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="../home.html">📊 Big Data</a></li>
+        <li class="breadcrumb-item"><a href="page.html">🗓 Semana 04</a></li>
+        <li class="breadcrumb-item active">💻 Taller Práctico</li>
+      </ol>
+    </nav>
+    <div class="week-header">
+      <h1>💻 Taller 04 — Batch vs Streaming y MapReduce en Python</h1>
+      <p class="subtitle">Semana 04 &nbsp;|&nbsp; Big Data &nbsp;|&nbsp; Duración estimada: 60 minutos</p>
+    </div>
+    <div class="row g-3 mb-4">
+      <div class="col-md-3"><div class="section-card text-center" style="padding:1rem;"><div style="font-size:1.8rem;">🎯</div><div class="small fw-bold mt-1">Objetivo</div><div class="small opacity-75">Comparar batch vs iterativo y aplicar MapReduce</div></div></div>
+      <div class="col-md-3"><div class="section-card text-center" style="padding:1rem;"><div style="font-size:1.8rem;">🐍</div><div class="small fw-bold mt-1">Lenguaje</div><div class="small opacity-75">Python 3.x</div></div></div>
+      <div class="col-md-3"><div class="section-card text-center" style="padding:1rem;"><div style="font-size:1.8rem;">📦</div><div class="small fw-bold mt-1">Librerías</div><div class="small opacity-75">pandas, time, collections, matplotlib</div></div></div>
+      <div class="col-md-3"><div class="section-card text-center" style="padding:1rem;"><div style="font-size:1.8rem;">⏱</div><div class="small fw-bold mt-1">Duración</div><div class="small opacity-75">60 minutos</div></div></div>
+    </div>
+
+    <div class="lab-step">
+      <h5>Paso 1 — Benchmark: Batch vs Iterativo</h5>
+      <div style="position:relative;">
+        <button class="copy-btn btn btn-secondary" onclick="copyCode(this)">📋 Copiar</button>
+        <pre class="code-block"><code class="language-python">import pandas as pd
+import numpy as np
+import time
+
+# Generar dataset grande
+np.random.seed(42)
+N = 500_000
+df = pd.DataFrame({
+    'transaccion_id': range(N),
+    'monto':    np.random.exponential(200, N),
+    'categoria': np.random.choice(['A', 'B', 'C', 'D'], N),
+    'aprobada':  np.random.choice([True, False], N, p=[0.92, 0.08])
+})
+
+print(f"Dataset: {N:,} registros\n")
+
+# ---- MÉTODO 1: Iterativo (fila por fila) ---- #
+print("Procesando de forma ITERATIVA...")
+inicio = time.time()
+total_iterativo = 0
+for _, fila in df.head(10000).iterrows():  # Solo 10k para que no tarde mucho
+    if fila['aprobada']:
+        total_iterativo += fila['monto']
+tiempo_iterativo = time.time() - inicio
+print(f"  10.000 filas iterativas: {tiempo_iterativo:.3f}s — Total: ${total_iterativo:,.2f}")
+
+# ---- MÉTODO 2: Batch (vectorizado con pandas) ---- #
+print("\nProcesando en modo BATCH (vectorizado)...")
+inicio = time.time()
+total_batch = df[df['aprobada']]['monto'].sum()
+tiempo_batch = time.time() - inicio
+print(f"  {N:,} filas batch: {tiempo_batch:.3f}s — Total: ${total_batch:,.2f}")
+
+print(f"\n⚡ Speedup: el batch es ~{(tiempo_iterativo * 50) / tiempo_batch:.0f}x más rápido (extrapolado)")</code></pre>
+      </div>
+    </div>
+
+    <div class="lab-step">
+      <h5>Paso 2 — Implementar MapReduce en Python</h5>
+      <div style="position:relative;">
+        <button class="copy-btn btn btn-secondary" onclick="copyCode(this)">📋 Copiar</button>
+        <pre class="code-block"><code class="language-python">from collections import defaultdict
+
+# --- MapReduce para calcular total de ventas por categoría ---
+
+# Datos de entrada (simular particiones del cluster)
+particiones = [
+    [('A', 100), ('B', 200), ('A', 150), ('C', 300)],
+    [('B', 250), ('C', 180), ('A', 90),  ('D', 500)],
+    [('D', 420), ('A', 200), ('B', 130), ('C', 90) ],
+    [('C', 280), ('D', 350), ('A', 110), ('B', 200)],
+]
+
+# FASE MAP: emitir (categoria, monto) por cada registro
+def mapper(particion):
+    return [(cat, monto) for cat, monto in particion]
+
+# FASE SHUFFLE: agrupar valores por clave
+def shuffle(pares_mapeados):
+    agrupado = defaultdict(list)
+    for clave, valor in pares_mapeados:
+        agrupado[clave].append(valor)
+    return dict(agrupado)
+
+# FASE REDUCE: sumar montos por categoría
+def reducer(agrupado):
+    return {cat: sum(montos) for cat, montos in agrupado.items()}
+
+# Ejecutar MapReduce
+print("=== MAPREDUCE: Ventas por Categoría ===\n")
+
+# MAP (paralelo en cada partición)
+todos_los_pares = []
+for i, particion in enumerate(particiones):
+    pares = mapper(particion)
+    print(f"  Mapper {i+1}: {pares}")
+    todos_los_pares.extend(pares)
+
+# SHUFFLE (transferir por red al reducer)
+print(f"\nShuffle — Total pares: {len(todos_los_pares)}")
+agrupado = shuffle(todos_los_pares)
+print(f"Grupos: {dict((k, len(v)) for k, v in agrupado.items())}")
+
+# REDUCE
+resultado = reducer(agrupado)
+print(f"\nResultado final:")
+for cat, total in sorted(resultado.items()):
+    print(f"  Categoría {cat}: ${total:,}")</code></pre>
+      </div>
+    </div>
+
+    <div class="lab-step">
+      <h5>Paso 3 — Simulación de procesamiento streaming</h5>
+      <div style="position:relative;">
+        <button class="copy-btn btn btn-secondary" onclick="copyCode(this)">📋 Copiar</button>
+        <pre class="code-block"><code class="language-python">import time
+from datetime import datetime
+
+# Simular un stream de transacciones en tiempo real
+def generar_transaccion():
+    """Genera una transacción simulada"""
+    return {
+        'id': np.random.randint(1000, 9999),
+        'monto': round(np.random.exponential(150), 2),
+        'es_fraude': np.random.random() < 0.03,
+        'timestamp': datetime.now().strftime('%H:%M:%S.%f')[:-3]
+    }
+
+# Procesador de stream (ventana deslizante)
+ventana = []
+VENTANA_SIZE = 10
+alertas_fraude = 0
+
+print("=== SIMULACIÓN STREAMING (20 transacciones) ===")
+print(f"{'Hora':<12} {'ID':<6} {'Monto':>10} {'Estado':<12}")
+print("-" * 45)
+
+for i in range(20):
+    tx = generar_transaccion()
+    ventana.append(tx)
+    if len(ventana) > VENTANA_SIZE:
+        ventana.pop(0)  # Mantener ventana deslizante
+
+    estado = "⚠ FRAUDE" if tx['es_fraude'] else "✅ OK"
+    if tx['es_fraude']:
+        alertas_fraude += 1
+
+    print(f"{tx['timestamp']:<12} {tx['id']:<6} ${tx['monto']:>8.2f}  {estado}")
+    time.sleep(0.1)  # Simular llegada de datos en tiempo real
+
+monto_ventana = sum(t['monto'] for t in ventana)
+print(f"\nVentana actual ({len(ventana)} tx): ${monto_ventana:,.2f}")
+print(f"Alertas de fraude detectadas: {alertas_fraude}")</code></pre>
+      </div>
+    </div>
+
+    <div class="section-card" style="border-color:rgba(230,126,34,0.4);">
+      <div class="section-title"><i class="bi bi-pencil-fill"></i> Ejercicios</div>
+      <ol class="small">
+        <li class="mb-2"><strong>Benchmark completo:</strong> Repite el benchmark del Paso 1 con tamaños de 1.000, 10.000, 100.000 y 500.000 filas. Grafica el tiempo vs tamaño para ambos métodos.</li>
+        <li class="mb-2"><strong>MapReduce avanzado:</strong> Implementa MapReduce para calcular el monto promedio (no solo la suma) por categoría. Pista: el reducer necesita contar y sumar por separado.</li>
+        <li class="mb-2"><strong>Word Count:</strong> Aplica MapReduce al clásico problema de conteo de palabras: dada una lista de 100 frases, cuenta cuántas veces aparece cada palabra.</li>
+        <li class="mb-2"><strong>Detección de fraude:</strong> Mejora el simulador de streaming: si detecta más de 2 fraudes en la ventana deslizante, genera una alerta de alto riesgo.</li>
+      </ol>
+    </div>
+    <div class="section-card" style="border-color:rgba(39,174,96,0.4);">
+      <div class="section-title" style="color:#27ae60;"><i class="bi bi-check-circle-fill"></i> Entrega</div>
+      <p class="small mb-0">Sube a <strong>Moodle</strong>: notebook con los 3 pasos y los 4 ejercicios. Incluye gráfico del benchmark y conclusiones sobre batch vs streaming.</p>
+    </div>
+    <div class="d-flex justify-content-between mt-3">
+      <a href="page.html" class="btn btn-outline-secondary btn-sm"><i class="bi bi-arrow-left me-1"></i> Material Sem. 04</a>
+      <a href="../home.html" class="btn btn-outline-warning btn-sm">Inicio del Curso <i class="bi bi-house ms-1"></i></a>
+    </div>
+  </main>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/highlight.min.js"></script>
+<script src="../../assets/js/nav.js"></script>
+<script>hljs.highlightAll(); function copyCode(btn){const code=btn.nextElementSibling.querySelector('code').innerText;navigator.clipboard.writeText(code).then(()=>{btn.textContent='✅ Copiado';setTimeout(()=>btn.textContent='📋 Copiar',2000);});}</script>
+</body>
+</html>
+
+

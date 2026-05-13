@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Big Data — Semana 03 — Variedad de Datos</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/night.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/styles/atom-one-dark.min.css">
+  <style>
+    :root { --ister-orange: #e67e22; }
+    .reveal h1, .reveal h2 { color: var(--ister-orange); }
+    .reveal h3 { color: #7ec8e3; }
+    .orange { color: var(--ister-orange); }
+    .badge-tag { background:var(--ister-orange); color:#fff; padding:3px 12px; border-radius:20px; font-size:0.65em; }
+    .card-slide { background:rgba(255,255,255,0.05); border-left:4px solid var(--ister-orange); border-radius:8px; padding:0.6em 1em; margin:0.4em 0; text-align:left; }
+    .v-card { background:rgba(255,255,255,0.07); border-radius:10px; padding:1em; }
+    .two-col { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+    .three-col { display:grid; grid-template-columns:1fr 1fr 1fr; gap:0.8rem; }
+    .reveal pre { font-size:0.7em; }
+  </style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+<section>
+  <p class="badge-tag">ISTER 2026-1 &nbsp;|&nbsp; Semana 03</p>
+  <h1 style="font-size:1.7em; margin-top:0.5em;">Variedad de <span style="color:#fff">Datos</span></h1>
+  <h3 style="font-size:0.9em; color:rgba(255,255,255,0.6);">Estructurados · Semi-estructurados · No estructurados</h3>
+  <p style="font-size:0.65em; opacity:0.5; margin-top:2em;">Ing. Juan Minango, PhD &nbsp;|&nbsp; Big Data &nbsp;|&nbsp; 2026-1</p>
+</section>
+
+<section>
+  <h2>🎯 Objetivos</h2>
+  <div class="card-slide">📌 Distinguir los tres tipos de datos: estructurados, semi-estructurados y no estructurados</div>
+  <div class="card-slide">📌 Comprender los formatos de datos más comunes: CSV, JSON, XML, texto</div>
+  <div class="card-slide">📌 Identificar las herramientas Python para procesar cada tipo de dato</div>
+  <div class="card-slide">📌 Aplicar técnicas de lectura y transformación de datos en Python</div>
+</section>
+
+<section>
+  <h2>🌐 La V de Variedad</h2>
+  <p style="font-size:0.82em;">La <strong class="orange">Variedad</strong> es una de las características más importantes del Big Data. El 80% de los datos generados en el mundo son <strong>no estructurados</strong>.</p>
+  <div class="three-col" style="margin-top:0.8em; font-size:0.7em;">
+    <div class="v-card" style="text-align:center; border-top:3px solid #27ae60;">
+      <div style="font-size:1.8em;">🗃</div>
+      <h3 style="font-size:0.9em; color:#27ae60;">Estructurados</h3>
+      <p>Formato fijo, tabular. Fácil de procesar y analizar.</p>
+      <p><em>~20% de los datos</em></p>
+    </div>
+    <div class="v-card" style="text-align:center; border-top:3px solid var(--ister-orange);">
+      <div style="font-size:1.8em;">📋</div>
+      <h3 style="font-size:0.9em; color:var(--ister-orange);">Semi-estructurados</h3>
+      <p>Estructura parcial, flexible. Requiere parsing.</p>
+      <p><em>~15% de los datos</em></p>
+    </div>
+    <div class="v-card" style="text-align:center; border-top:3px solid #e74c3c;">
+      <div style="font-size:1.8em;">🌐</div>
+      <h3 style="font-size:0.9em; color:#e74c3c;">No estructurados</h3>
+      <p>Sin formato definido. Requiere técnicas avanzadas.</p>
+      <p><em>~65% de los datos</em></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>🗃 Datos Estructurados</h2>
+  <p style="font-size:0.8em;">Organizados en filas y columnas con tipos de datos definidos. Compatible con bases de datos relacionales.</p>
+  <div class="two-col" style="font-size:0.72em; margin-top:0.6em;">
+    <div>
+      <h3 style="font-size:0.85em;">Formatos comunes</h3>
+      <div class="card-slide">📊 <strong>CSV</strong> — Comma Separated Values</div>
+      <div class="card-slide">📊 <strong>Excel</strong> (XLSX) — Hojas de cálculo</div>
+      <div class="card-slide">🗄 <strong>SQL</strong> — Bases de datos relacionales</div>
+      <div class="card-slide">📊 <strong>Parquet</strong> — Formato columnar para Big Data</div>
+    </div>
+    <div>
+      <h3 style="font-size:0.85em;">Características</h3>
+      <div class="card-slide">Schema definido y fijo</div>
+      <div class="card-slide">Fácil consulta con SQL</div>
+      <div class="card-slide">Alta compresión posible</div>
+      <div class="card-slide">Ejemplos: registros bancarios, inventarios, nóminas</div>
+    </div>
+  </div>
+  <pre style="margin-top:0.5em;"><code class="language-python">import pandas as pd
+df = pd.read_csv('ventas.csv')
+print(df.dtypes)  # Ver tipos de cada columna</code></pre>
+</section>
+
+<section>
+  <h2>📋 Datos Semi-estructurados</h2>
+  <p style="font-size:0.8em;">Tienen marcadores o etiquetas que separan los elementos, pero no tienen un esquema rígido predefinido.</p>
+  <div class="two-col" style="font-size:0.7em; margin-top:0.5em;">
+    <div>
+      <h3 style="font-size:0.85em;">JSON — JavaScript Object Notation</h3>
+      <pre><code class="language-json">{
+  "cliente": "Ana García",
+  "edad": 28,
+  "compras": [
+    {"producto": "Laptop", "precio": 899},
+    {"producto": "Mouse",  "precio": 25}
+  ],
+  "activo": true
+}</code></pre>
+    </div>
+    <div>
+      <h3 style="font-size:0.85em;">XML — Extensible Markup Language</h3>
+      <pre><code class="language-xml">&lt;cliente&gt;
+  &lt;nombre&gt;Ana García&lt;/nombre&gt;
+  &lt;edad&gt;28&lt;/edad&gt;
+  &lt;compras&gt;
+    &lt;item precio="899"&gt;Laptop&lt;/item&gt;
+    &lt;item precio="25"&gt;Mouse&lt;/item&gt;
+  &lt;/compras&gt;
+&lt;/cliente&gt;</code></pre>
+    </div>
+  </div>
+  <div class="card-slide" style="font-size:0.7em; margin-top:0.5em;">Uso: APIs REST, configuraciones, datos web, logs de aplicaciones, redes sociales</div>
+</section>
+
+<section>
+  <h2>🌐 Datos No Estructurados</h2>
+  <p style="font-size:0.8em;">No tienen un modelo de datos predefinido. Representan el 65% de los datos del mundo y son los más difíciles de analizar.</p>
+  <div class="three-col" style="font-size:0.68em; margin-top:0.8em;">
+    <div class="v-card">
+      <div style="font-size:1.5em; text-align:center;">📝</div>
+      <strong>Texto</strong>
+      <ul><li>Artículos, tweets</li><li>Correos, PDFs</li><li>Comentarios</li></ul>
+      <em>Técnica: NLP</em>
+    </div>
+    <div class="v-card">
+      <div style="font-size:1.5em; text-align:center;">🖼</div>
+      <strong>Imágenes</strong>
+      <ul><li>Fotos satelitales</li><li>Radiografías médicas</li><li>Capturas de pantalla</li></ul>
+      <em>Técnica: Computer Vision</em>
+    </div>
+    <div class="v-card">
+      <div style="font-size:1.5em; text-align:center;">🎵</div>
+      <strong>Audio/Video</strong>
+      <ul><li>Llamadas de soporte</li><li>Videos de vigilancia</li><li>Podcasts</li></ul>
+      <em>Técnica: Deep Learning</em>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>🐍 Herramientas Python por tipo</h2>
+  <div class="two-col" style="font-size:0.7em;">
+    <div>
+      <div class="card-slide"><strong class="orange">Estructurados</strong><br>pandas, numpy, sqlalchemy, openpyxl</div>
+      <div class="card-slide"><strong class="orange">Semi-estructurados</strong><br>json (stdlib), xml.etree, requests, BeautifulSoup</div>
+      <div class="card-slide"><strong class="orange">Texto</strong><br>NLTK, spaCy, transformers (HuggingFace)</div>
+    </div>
+    <div>
+      <div class="card-slide"><strong class="orange">Imágenes</strong><br>PIL/Pillow, OpenCV, scikit-image</div>
+      <div class="card-slide"><strong class="orange">Audio</strong><br>librosa, soundfile, speech_recognition</div>
+      <div class="card-slide"><strong class="orange">Grandes vol.</strong><br>Dask, PySpark, Vaex</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>📝 Resumen</h2>
+  <div class="card-slide">✔ <strong class="orange">Estructurados:</strong> formato tabular fijo — CSV, Excel, SQL</div>
+  <div class="card-slide">✔ <strong class="orange">Semi-estructurados:</strong> marcadores flexibles — JSON, XML, YAML</div>
+  <div class="card-slide">✔ <strong class="orange">No estructurados:</strong> texto libre, imágenes, audio, video (65% de los datos)</div>
+  <div class="card-slide">✔ Python ofrece librerías especializadas para cada tipo de dato</div>
+  <div class="card-slide">✔ El reto del Big Data es integrar y analizar todos los tipos juntos</div>
+  <p style="font-size:0.7em; opacity:0.6; margin-top:1em;">💻 <strong>Próximo:</strong> Taller — Leer y procesar JSON, CSV y texto plano en Python</p>
+</section>
+
+</div></div>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/highlight/highlight.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes/notes.js"></script>
+<script>Reveal.initialize({ hash:true, slideNumber:'c/t', transition:'slide', plugins:[RevealHighlight,RevealNotes] });</script>
+</body>
+</html>

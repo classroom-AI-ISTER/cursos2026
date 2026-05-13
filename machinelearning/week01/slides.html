@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Machine Learning — Semana 01 — Introducción al ML</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/night.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/styles/atom-one-dark.min.css">
+  <style>
+    :root { --ister-orange: #e67e22; }
+    .reveal h1, .reveal h2 { color: var(--ister-orange); }
+    .reveal h3 { color: #7ec8e3; }
+    .orange { color: var(--ister-orange); }
+    .badge-tag { background:var(--ister-orange); color:#fff; padding:3px 12px; border-radius:20px; font-size:0.65em; }
+    .card-slide { background:rgba(255,255,255,0.05); border-left:4px solid var(--ister-orange); border-radius:8px; padding:0.6em 1em; margin:0.4em 0; text-align:left; }
+    .v-card { background:rgba(255,255,255,0.07); border-radius:10px; padding:1em; }
+    .two-col { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+    .three-col { display:grid; grid-template-columns:1fr 1fr 1fr; gap:0.8rem; }
+    .reveal pre { font-size:0.7em; }
+  </style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+<section>
+  <p class="badge-tag">ISTER 2026-1 &nbsp;|&nbsp; Semana 01</p>
+  <h1 style="font-size:1.7em; margin-top:0.5em;">Introducción al<br><span style="color:#fff">Machine Learning</span></h1>
+  <h3 style="font-size:0.9em; color:rgba(255,255,255,0.6);">Ing. Juan Minango, PhD</h3>
+  <p style="font-size:0.65em; opacity:0.5; margin-top:2em;">Sistemas y Gestión de Data &nbsp;|&nbsp; Quinto Nivel &nbsp;|&nbsp; 2026-1</p>
+</section>
+
+<section>
+  <h2>🎯 Objetivos</h2>
+  <div class="card-slide">📌 Definir Machine Learning y diferenciarlo de la programación tradicional</div>
+  <div class="card-slide">📌 Identificar los tipos de ML: supervisado, no supervisado y refuerzo</div>
+  <div class="card-slide">📌 Comprender el pipeline básico de un proyecto de ML</div>
+  <div class="card-slide">📌 Construir el primer modelo de clasificación con scikit-learn</div>
+</section>
+
+<section>
+  <h2>¿Qué es el Machine Learning?</h2>
+  <p style="font-size:0.82em;">El <strong class="orange">Machine Learning (ML)</strong> es una rama de la Inteligencia Artificial que permite a los sistemas aprender y mejorar automáticamente a partir de la experiencia sin ser explícitamente programados.</p>
+  <div class="two-col" style="font-size:0.72em; margin-top:0.8em;">
+    <div class="v-card">
+      <h3 style="font-size:0.85em;">Programación Tradicional</h3>
+      <p style="text-align:center; font-size:0.9em;">Datos + Reglas → <strong class="orange">Respuestas</strong></p>
+      <p>El programador define las reglas manualmente: "IF precio &gt; 100 AND rating &gt; 4 THEN recomendar"</p>
+    </div>
+    <div class="v-card">
+      <h3 style="font-size:0.85em;">Machine Learning</h3>
+      <p style="text-align:center; font-size:0.9em;">Datos + Respuestas → <strong class="orange">Reglas</strong></p>
+      <p>El algoritmo aprende las reglas automáticamente observando miles de ejemplos</p>
+    </div>
+  </div>
+  <div class="card-slide" style="font-size:0.72em; margin-top:0.5em;">"El ML es la ciencia de hacer que las computadoras aprendan sin ser explícitamente programadas" — Arthur Samuel, 1959</div>
+</section>
+
+<section>
+  <h2>📊 Tipos de Machine Learning</h2>
+  <div class="three-col" style="font-size:0.7em; margin-top:0.5em;">
+    <div class="v-card" style="border-top:3px solid var(--ister-orange);">
+      <div style="text-align:center; font-size:1.5em;">👨‍🏫</div>
+      <h3 style="font-size:0.85em; color:var(--ister-orange);">Supervisado</h3>
+      <p>El modelo aprende de datos etiquetados (input → output conocido)</p>
+      <div class="card-slide">Clasificación: spam/no spam, enfermo/sano</div>
+      <div class="card-slide">Regresión: precio de una casa, temperatura</div>
+      <em style="font-size:0.85em;">Algoritmos: Regresión Lineal, SVM, Árboles, Random Forest</em>
+    </div>
+    <div class="v-card" style="border-top:3px solid #2980b9;">
+      <div style="text-align:center; font-size:1.5em;">🔍</div>
+      <h3 style="font-size:0.85em; color:#2980b9;">No Supervisado</h3>
+      <p>El modelo encuentra patrones en datos sin etiquetar</p>
+      <div class="card-slide">Clustering: segmentación de clientes</div>
+      <div class="card-slide">Reducción de dimensionalidad: PCA</div>
+      <em style="font-size:0.85em;">Algoritmos: K-Means, DBSCAN, PCA, Autoencoders</em>
+    </div>
+    <div class="v-card" style="border-top:3px solid #27ae60;">
+      <div style="text-align:center; font-size:1.5em;">🎮</div>
+      <h3 style="font-size:0.85em; color:#27ae60;">Por Refuerzo</h3>
+      <p>El agente aprende mediante recompensas y penalizaciones</p>
+      <div class="card-slide">Juegos: AlphaGo, OpenAI Five</div>
+      <div class="card-slide">Robótica, trading algorítmico</div>
+      <em style="font-size:0.85em;">Algoritmos: Q-Learning, PPO, A3C</em>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>🔄 Pipeline de Machine Learning</h2>
+  <div style="font-size:0.72em; display:flex; flex-direction:column; gap:0.4em;">
+    <div class="card-slide"><strong style="color:var(--ister-orange);">1. Definición del problema:</strong> ¿Qué queremos predecir? ¿Qué datos tenemos? ¿Supervisado o no?</div>
+    <div class="card-slide"><strong style="color:var(--ister-orange);">2. Recolección de datos:</strong> Fuentes de datos, APIs, bases de datos, scraping, Kaggle</div>
+    <div class="card-slide"><strong style="color:var(--ister-orange);">3. EDA — Análisis Exploratorio:</strong> pandas, matplotlib, seaborn — entender la distribución</div>
+    <div class="card-slide"><strong style="color:var(--ister-orange);">4. Preprocesamiento:</strong> Manejo de nulos, encoding, normalización, feature engineering</div>
+    <div class="card-slide"><strong style="color:var(--ister-orange);">5. Entrenamiento:</strong> Dividir en train/test, entrenar modelo, ajustar hiperparámetros</div>
+    <div class="card-slide"><strong style="color:var(--ister-orange);">6. Evaluación:</strong> Accuracy, F1, curva ROC — validación cruzada</div>
+    <div class="card-slide"><strong style="color:var(--ister-orange);">7. Despliegue:</strong> API REST, Flask/FastAPI, contenedor Docker, monitoreo</div>
+  </div>
+</section>
+
+<section>
+  <h2>🌸 Dataset Iris — El "Hola Mundo" del ML</h2>
+  <p style="font-size:0.82em;">El dataset <strong class="orange">Iris</strong> contiene 150 muestras de flores con 4 características y 3 clases.</p>
+  <div class="two-col" style="font-size:0.72em; margin-top:0.5em;">
+    <div class="v-card">
+      <h3 style="font-size:0.85em;">Características (features)</h3>
+      <div class="card-slide">🌸 Longitud del sépalo (cm)</div>
+      <div class="card-slide">🌸 Ancho del sépalo (cm)</div>
+      <div class="card-slide">🌺 Longitud del pétalo (cm)</div>
+      <div class="card-slide">🌺 Ancho del pétalo (cm)</div>
+    </div>
+    <div class="v-card">
+      <h3 style="font-size:0.85em;">Clases (targets)</h3>
+      <div class="card-slide">0 = Iris Setosa</div>
+      <div class="card-slide">1 = Iris Versicolor</div>
+      <div class="card-slide">2 = Iris Virginica</div>
+      <p style="margin-top:0.5em; font-size:0.9em;">50 muestras de cada clase = 150 total</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>🐍 Primer Modelo: Regresión Logística</h2>
+  <pre><code class="language-python">from sklearn.datasets import load_iris
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import accuracy_score, classification_report
+
+# 1. Cargar datos
+iris = load_iris()
+X, y = iris.data, iris.target
+print(f"Datos: {X.shape} | Clases: {iris.target_names}")
+
+# 2. Dividir en train/test (80/20)
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42, stratify=y
+)
+
+# 3. Entrenar modelo
+modelo = LogisticRegression(max_iter=200, random_state=42)
+modelo.fit(X_train, y_train)
+
+# 4. Evaluar
+y_pred = modelo.predict(X_test)
+print(f"\nAccuracy: {accuracy_score(y_test, y_pred):.4f}")
+print(classification_report(y_test, y_pred, target_names=iris.target_names))</code></pre>
+</section>
+
+<section>
+  <h2>📝 Resumen</h2>
+  <div class="card-slide">✔ ML = sistemas que aprenden de datos sin ser programados explícitamente</div>
+  <div class="card-slide">✔ <strong class="orange">Supervisado:</strong> datos etiquetados → clasificación o regresión</div>
+  <div class="card-slide">✔ <strong class="orange">No supervisado:</strong> datos sin etiquetas → clustering, reducción dimensional</div>
+  <div class="card-slide">✔ <strong class="orange">Refuerzo:</strong> agente aprende por recompensas en un entorno</div>
+  <div class="card-slide">✔ El pipeline de ML tiene 7 etapas: problema → datos → EDA → preprocesamiento → entrenamiento → evaluación → despliegue</div>
+  <div class="card-slide">✔ scikit-learn es la librería Python principal para ML clásico</div>
+  <p style="font-size:0.7em; opacity:0.6; margin-top:1em;">💻 <strong>Próximo:</strong> Taller — Primer modelo completo con Iris y regresión logística</p>
+</section>
+
+</div></div>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/highlight/highlight.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes/notes.js"></script>
+<script>Reveal.initialize({ hash:true, slideNumber:'c/t', transition:'slide', plugins:[RevealHighlight,RevealNotes] });</script>
+</body>
+</html>

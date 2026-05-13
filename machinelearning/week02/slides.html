@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Machine Learning — Semana 02 — Árboles de Decisión</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/night.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/styles/atom-one-dark.min.css">
+  <style>
+    :root { --ister-orange: #e67e22; }
+    .reveal h1, .reveal h2 { color: var(--ister-orange); }
+    .reveal h3 { color: #7ec8e3; }
+    .orange { color: var(--ister-orange); }
+    .badge-tag { background:var(--ister-orange); color:#fff; padding:3px 12px; border-radius:20px; font-size:0.65em; }
+    .card-slide { background:rgba(255,255,255,0.05); border-left:4px solid var(--ister-orange); border-radius:8px; padding:0.6em 1em; margin:0.4em 0; text-align:left; }
+    .v-card { background:rgba(255,255,255,0.07); border-radius:10px; padding:1em; }
+    .two-col { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+    .reveal pre { font-size:0.7em; }
+  </style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+<section>
+  <p class="badge-tag">ISTER 2026-1 &nbsp;|&nbsp; Semana 02</p>
+  <h1 style="font-size:1.7em; margin-top:0.5em;">Árboles de <span style="color:#fff">Decisión</span></h1>
+  <h3 style="font-size:0.9em; color:rgba(255,255,255,0.6);">Entropía · Gini · ID3 · scikit-learn</h3>
+  <p style="font-size:0.65em; opacity:0.5; margin-top:2em;">Ing. Juan Minango, PhD &nbsp;|&nbsp; Machine Learning &nbsp;|&nbsp; 2026-1</p>
+</section>
+
+<section>
+  <h2>🎯 Objetivos</h2>
+  <div class="card-slide">📌 Comprender la estructura de un árbol de decisión (nodo, rama, hoja)</div>
+  <div class="card-slide">📌 Entender los criterios de división: Entropía, Ganancia de información y Gini</div>
+  <div class="card-slide">📌 Conocer el algoritmo ID3 y sus variantes (C4.5, CART)</div>
+  <div class="card-slide">📌 Implementar y visualizar un árbol de decisión con scikit-learn en Python</div>
+</section>
+
+<section>
+  <h2>🌲 Estructura de un Árbol de Decisión</h2>
+  <p style="font-size:0.82em;">Un <strong class="orange">árbol de decisión</strong> es un modelo de ML que simula un proceso de toma de decisiones mediante una estructura jerárquica de preguntas.</p>
+  <div class="card-slide" style="font-size:0.72em;"><strong class="orange">Nodo raíz (Root):</strong> Primera pregunta — la característica más informativa</div>
+  <div class="card-slide" style="font-size:0.72em;"><strong class="orange">Nodos internos:</strong> Preguntas adicionales basadas en características</div>
+  <div class="card-slide" style="font-size:0.72em;"><strong class="orange">Ramas (Branches):</strong> Posibles respuestas a cada pregunta (Sí/No o rangos)</div>
+  <div class="card-slide" style="font-size:0.72em;"><strong class="orange">Hojas (Leaves):</strong> Predicción final — clase o valor</div>
+  <p style="font-size:0.75em; margin-top:0.6em; opacity:0.8;">Ejemplo: ¿Es spam? → ¿Contiene "gratis"? → ¿Tiene remitente desconocido? → <strong>SPAM / NO SPAM</strong></p>
+</section>
+
+<section>
+  <h2>📐 Entropía y Ganancia de Información</h2>
+  <p style="font-size:0.8em;">El criterio de <strong class="orange">entropía</strong> mide el "desorden" o impureza en un conjunto de datos:</p>
+  <div class="card-slide" style="font-size:0.72em; font-family:monospace;">H(S) = -Σ p(c) × log₂(p(c))</div>
+  <div class="two-col" style="font-size:0.72em; margin-top:0.6em;">
+    <div class="v-card">
+      <h3 style="font-size:0.85em;">Ejemplos</h3>
+      <div class="card-slide">H = 0: conjunto puro (todas misma clase)</div>
+      <div class="card-slide">H = 1: máxima impureza (50%-50% binario)</div>
+      <div class="card-slide">Queremos minimizar la entropía</div>
+    </div>
+    <div class="v-card">
+      <h3 style="font-size:0.85em;">Ganancia de Información</h3>
+      <div class="card-slide">IG(S,A) = H(S) - Σ (|Sv|/|S|) × H(Sv)</div>
+      <div class="card-slide">Elegir el atributo con MAYOR IG</div>
+      <div class="card-slide">Es el criterio del algoritmo ID3</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>📊 Índice de Gini</h2>
+  <p style="font-size:0.8em;">El <strong class="orange">índice de Gini</strong> es otro criterio de impureza (más rápido de calcular que la entropía):</p>
+  <div class="card-slide" style="font-size:0.72em; font-family:monospace;">Gini(S) = 1 - Σ p(c)²</div>
+  <div class="two-col" style="font-size:0.72em; margin-top:0.6em;">
+    <div class="v-card">
+      <h3 style="font-size:0.85em;">Características</h3>
+      <div class="card-slide">Rango: 0 (puro) a 0.5 (impuro, binario)</div>
+      <div class="card-slide">Más rápido de calcular que entropía</div>
+      <div class="card-slide">Usado por el algoritmo CART</div>
+      <div class="card-slide">Default en scikit-learn DecisionTree</div>
+    </div>
+    <div class="v-card">
+      <h3 style="font-size:0.85em;">Entropía vs Gini</h3>
+      <div class="card-slide">Resultados casi idénticos en práctica</div>
+      <div class="card-slide">Entropía: tiende a crear árboles más equilibrados</div>
+      <div class="card-slide">Gini: computacionalmente más eficiente</div>
+      <div class="card-slide">Diferencia de rendimiento: &lt;1%</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>🏗 Algoritmos: ID3, C4.5 y CART</h2>
+  <div class="card-slide" style="font-size:0.72em;"><strong class="orange">ID3</strong> (Quinlan, 1986): Usa Ganancia de Información. Solo atributos discretos. No maneja valores nulos ni poda.</div>
+  <div class="card-slide" style="font-size:0.72em;"><strong class="orange">C4.5</strong> (Quinlan, 1993): Mejora ID3 — Ratio de ganancia, atributos continuos, valores nulos, poda post-training.</div>
+  <div class="card-slide" style="font-size:0.72em;"><strong class="orange">CART</strong> (Breiman, 1984): Árbol binario, usa índice Gini, maneja regresión y clasificación. Base de scikit-learn.</div>
+  <div class="card-slide" style="font-size:0.72em; margin-top:0.4em;"><strong>Overfitting:</strong> Los árboles profundos memorizan el training set. Solución: limitar <code>max_depth</code> o aplicar poda (pruning).</div>
+</section>
+
+<section>
+  <h2>🐍 Árbol de Decisión en Python</h2>
+  <pre><code class="language-python">from sklearn.datasets import load_iris
+from sklearn.tree import DecisionTreeClassifier, export_text
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import accuracy_score
+import matplotlib.pyplot as plt
+from sklearn.tree import plot_tree
+
+iris = load_iris()
+X, y = iris.data, iris.target
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+
+# Árbol con control de overfitting
+arbol = DecisionTreeClassifier(
+    criterion='gini',   # o 'entropy'
+    max_depth=4,         # limitar profundidad
+    min_samples_split=5, # mínimo para dividir
+    random_state=42
+)
+arbol.fit(X_train, y_train)
+
+print(f"Accuracy: {accuracy_score(y_test, arbol.predict(X_test)):.4f}")
+print(f"Profundidad: {arbol.get_depth()}")
+print(f"Hojas: {arbol.get_n_leaves()}")
+
+# Visualizar árbol
+plt.figure(figsize=(16, 8))
+plot_tree(arbol, feature_names=iris.feature_names,
+          class_names=iris.target_names, filled=True, rounded=True)
+plt.savefig('arbol_decision.png', dpi=150, bbox_inches='tight')
+plt.show()</code></pre>
+</section>
+
+<section>
+  <h2>📝 Resumen</h2>
+  <div class="card-slide">✔ Un árbol de decisión divide los datos recursivamente en nodos basados en características</div>
+  <div class="card-slide">✔ <strong class="orange">Entropía + Ganancia de Información:</strong> criterio del algoritmo ID3</div>
+  <div class="card-slide">✔ <strong class="orange">Gini:</strong> criterio de CART, más eficiente, default en scikit-learn</div>
+  <div class="card-slide">✔ El overfitting se controla con <code>max_depth</code>, <code>min_samples_split</code> y poda</div>
+  <div class="card-slide">✔ scikit-learn facilita la implementación y visualización completa</div>
+  <p style="font-size:0.7em; opacity:0.6; margin-top:1em;">💻 <strong>Próximo:</strong> Taller — DecisionTreeClassifier en Iris + visualización + comparativa de criterios</p>
+</section>
+
+</div></div>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/highlight/highlight.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes/notes.js"></script>
+<script>Reveal.initialize({ hash:true, slideNumber:'c/t', transition:'slide', plugins:[RevealHighlight,RevealNotes] });</script>
+</body>
+</html>

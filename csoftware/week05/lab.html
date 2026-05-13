@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calidad de Software — Taller 05</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/styles/atom-one-dark.min.css">
+  <link rel="stylesheet" href="../../assets/css/shared.css">
+</head>
+<body>
+<script src="../../assets/js/auth.js"></script>
+<script>checkAuth('csoftware', '../login.html');</script>
+<nav class="navbar navbar-dark navbar-ister px-3 sticky-top">
+  <a class="navbar-brand" href="../../index.html">🏛 ISTER</a>
+  <span class="course-title ms-2">✅ Calidad de Software</span>
+  <div class="ms-auto d-flex gap-2">
+    <button id="darkModeToggle" class="btn btn-sm btn-outline-light"><i id="themeIcon" class="bi bi-sun-fill"></i></button>
+    <button class="btn btn-sm btn-outline-danger" onclick="logout('csoftware','../login.html')"><i class="bi bi-box-arrow-right"></i></button>
+  </div>
+</nav>
+<div class="d-flex">
+  <nav class="sidebar bg-dark sidebar-nav">
+    <div class="nav-section">Navegación</div>
+    <a class="nav-link" href="../home.html"><i class="bi bi-house-fill"></i> Inicio</a>
+    <div class="nav-section mt-2">Semanas</div>
+    <div><a class="nav-link week-toggle" data-bs-toggle="collapse" data-bs-target="#s1"><i class="bi bi-calendar-week"></i> Sem 01</a><div class="collapse" id="s1"><a class="nav-link week-sub" href="../week01/page.html"><i class="bi bi-easel2"></i> Material</a><a class="nav-link week-sub" href="../week01/lab.html"><i class="bi bi-terminal"></i> Taller</a></div></div>
+    <div><a class="nav-link week-toggle" data-bs-toggle="collapse" data-bs-target="#s2"><i class="bi bi-calendar-week"></i> Sem 02</a><div class="collapse" id="s2"><a class="nav-link week-sub" href="../week02/page.html"><i class="bi bi-easel2"></i> Material</a><a class="nav-link week-sub" href="../week02/lab.html"><i class="bi bi-terminal"></i> Taller</a></div></div>
+    <div><a class="nav-link week-toggle" data-bs-toggle="collapse" data-bs-target="#s3"><i class="bi bi-calendar-week"></i> Sem 03</a><div class="collapse" id="s3"><a class="nav-link week-sub" href="../week03/page.html"><i class="bi bi-easel2"></i> Material</a><a class="nav-link week-sub" href="../week03/lab.html"><i class="bi bi-terminal"></i> Taller</a></div></div>
+    <div><a class="nav-link week-toggle" data-bs-toggle="collapse" data-bs-target="#s4"><i class="bi bi-calendar-week"></i> Sem 04</a><div class="collapse" id="s4"><a class="nav-link week-sub" href="../week04/page.html"><i class="bi bi-easel2"></i> Material</a><a class="nav-link week-sub" href="../week04/lab.html"><i class="bi bi-terminal"></i> Taller</a></div></div>
+    <div><a class="nav-link week-toggle" data-bs-toggle="collapse" data-bs-target="#s5" aria-expanded="true"><i class="bi bi-calendar-week"></i> Sem 05</a><div class="collapse show" id="s5"><a class="nav-link week-sub" href="page.html"><i class="bi bi-easel2"></i> Material</a><a class="nav-link week-sub active" href="lab.html"><i class="bi bi-terminal"></i> Taller</a></div></div>
+    <div><a class="nav-link week-toggle" data-bs-toggle="collapse" data-bs-target="#s6"><i class="bi bi-calendar-week"></i> Sem 06</a><div class="collapse" id="s6"><a class="nav-link week-sub" href="../week06/page.html"><i class="bi bi-easel2"></i> Material</a><a class="nav-link week-sub" href="../week06/lab.html"><i class="bi bi-terminal"></i> Taller</a></div></div>
+    <div><a class="nav-link week-toggle" data-bs-toggle="collapse" data-bs-target="#s7"><i class="bi bi-calendar-week"></i> Sem 07</a><div class="collapse" id="s7"><a class="nav-link week-sub" href="../week07/page.html"><i class="bi bi-easel2"></i> Material</a><a class="nav-link week-sub" href="../week07/lab.html"><i class="bi bi-terminal"></i> Taller</a></div></div>
+  </nav>
+  <main class="main-content">
+    <nav aria-label="breadcrumb" class="breadcrumb-bar">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="../home.html">✅ Calidad de Software</a></li>
+        <li class="breadcrumb-item"><a href="page.html">🗓 Semana 05</a></li>
+        <li class="breadcrumb-item active">💻 Taller Práctico</li>
+      </ol>
+    </nav>
+    <div class="week-header">
+      <h1>💻 Taller 05 — Evaluación ISO 25010 con Radar Chart</h1>
+      <p class="subtitle">Semana 05 &nbsp;|&nbsp; Calidad de Software &nbsp;|&nbsp; Duración estimada: 60 minutos</p>
+    </div>
+
+    <div class="lab-step">
+      <h5>Paso 1 — Herramienta de evaluación ISO 25010</h5>
+      <div style="position:relative;">
+        <button class="copy-btn btn btn-secondary" onclick="copyCode(this)">📋 Copiar</button>
+        <pre class="code-block"><code class="language-python">from dataclasses import dataclass, field
+from typing import Dict, List
+import matplotlib.pyplot as plt
+import numpy as np
+
+CARACTERISTICAS = {
+    'Adecuación Funcional': ['Completitud funcional', 'Corrección funcional', 'Idoneidad funcional'],
+    'Eficiencia':           ['Comportamiento temporal', 'Utilización de recursos', 'Capacidad'],
+    'Compatibilidad':       ['Coexistencia', 'Interoperabilidad'],
+    'Usabilidad':           ['Reconocimiento de idoneidad', 'Capacidad de aprendizaje', 'Operabilidad', 'Protección frente a errores'],
+    'Fiabilidad':           ['Madurez', 'Disponibilidad', 'Tolerancia a fallos', 'Recuperabilidad'],
+    'Seguridad':            ['Confidencialidad', 'Integridad', 'No repudio', 'Autenticidad'],
+    'Mantenibilidad':       ['Modularidad', 'Reusabilidad', 'Analizabilidad', 'Modificabilidad', 'Testeabilidad'],
+    'Portabilidad':         ['Adaptabilidad', 'Instalabilidad', 'Reemplazabilidad']
+}
+
+def evaluar_sistema(nombre: str, evaluaciones: Dict[str, Dict[str, float]]) -> dict:
+    """
+    evaluaciones: {caracteristica: {subcaracteristica: puntuacion_0_10}}
+    Calcula el score de cada característica y el score global.
+    """
+    scores = {}
+    for caract, subcaracts in CARACTERISTICAS.items():
+        if caract in evaluaciones:
+            vals = [evaluaciones[caract].get(sc, 5.0) for sc in subcaracts]
+            scores[caract] = round(sum(vals) / len(vals), 2)
+        else:
+            scores[caract] = 5.0  # Valor neutro si no se evaluó
+
+    score_global = round(sum(scores.values()) / len(scores), 2)
+    nivel = 'Excelente' if score_global >= 8 else 'Bueno' if score_global >= 6 else 'Aceptable' if score_global >= 4 else 'Crítico'
+    return {'nombre': nombre, 'scores': scores, 'global': score_global, 'nivel': nivel}
+
+# Evaluar el sistema de gestión estudiantil
+ev = {
+    'Adecuación Funcional': {'Completitud funcional': 8.5, 'Corrección funcional': 9.0, 'Idoneidad funcional': 7.5},
+    'Eficiencia':           {'Comportamiento temporal': 6.5, 'Utilización de recursos': 7.0, 'Capacidad': 6.0},
+    'Compatibilidad':       {'Coexistencia': 8.0, 'Interoperabilidad': 7.5},
+    'Usabilidad':           {'Reconocimiento de idoneidad': 8.0, 'Capacidad de aprendizaje': 7.0, 'Operabilidad': 7.5, 'Protección frente a errores': 6.5},
+    'Fiabilidad':           {'Madurez': 7.0, 'Disponibilidad': 8.5, 'Tolerancia a fallos': 6.0, 'Recuperabilidad': 7.0},
+    'Seguridad':            {'Confidencialidad': 7.5, 'Integridad': 8.0, 'No repudio': 6.5, 'Autenticidad': 7.0},
+    'Mantenibilidad':       {'Modularidad': 6.0, 'Reusabilidad': 6.5, 'Analizabilidad': 7.0, 'Modificabilidad': 6.0, 'Testeabilidad': 5.5},
+    'Portabilidad':         {'Adaptabilidad': 7.5, 'Instalabilidad': 8.0, 'Reemplazabilidad': 7.0}
+}
+
+resultado = evaluar_sistema("Sistema Gestión Estudiantil v2.0", ev)
+print(f"Sistema: {resultado['nombre']}")
+print(f"Score Global: {resultado['global']}/10 — {resultado['nivel']}")
+print(f"\nPor característica:")
+for caract, score in resultado['scores'].items():
+    barra = '█' * int(score) + '░' * (10 - int(score))
+    print(f"  {caract:<30} {barra} {score:.1f}")</code></pre>
+      </div>
+    </div>
+
+    <div class="lab-step">
+      <h5>Paso 2 — Radar Chart de calidad ISO 25010</h5>
+      <div style="position:relative;">
+        <button class="copy-btn btn btn-secondary" onclick="copyCode(this)">📋 Copiar</button>
+        <pre class="code-block"><code class="language-python">def radar_chart_iso25010(resultado: dict, guardar: str = None):
+    categorias = list(resultado['scores'].keys())
+    valores = list(resultado['scores'].values())
+    N = len(categorias)
+
+    angulos = np.linspace(0, 2 * np.pi, N, endpoint=False).tolist()
+    valores_cierre = valores + [valores[0]]
+    angulos_cierre = angulos + [angulos[0]]
+
+    fig, ax = plt.subplots(figsize=(9, 9), subplot_kw=dict(polar=True))
+    ax.set_facecolor('#1a1a2e')
+    fig.patch.set_facecolor('#0f0f23')
+
+    # Cuadrículas de referencia
+    for nivel in [2, 4, 6, 8, 10]:
+        ax.plot(angulos_cierre, [nivel] * (N + 1), '--', color='gray', alpha=0.3, linewidth=0.5)
+
+    # Área del sistema
+    ax.fill(angulos, valores, alpha=0.25, color='#e67e22')
+    ax.plot(angulos_cierre, valores_cierre, 'o-', color='#e67e22', linewidth=2.5, markersize=7)
+
+    # Línea de calidad mínima aceptable (6.0)
+    ax.plot(angulos_cierre, [6.0] * (N + 1), '--', color='#2980b9', linewidth=1.5, alpha=0.7, label='Mínimo aceptable (6.0)')
+
+    ax.set_thetagrids(np.degrees(angulos), categorias, fontsize=9, color='white')
+    ax.set_ylim(0, 10)
+    ax.set_yticks([2, 4, 6, 8, 10])
+    ax.set_yticklabels(['2', '4', '6', '8', '10'], fontsize=8, color='gray')
+
+    ax.set_title(f"Evaluación ISO 25010\n{resultado['nombre']}\nScore Global: {resultado['global']}/10 — {resultado['nivel']}",
+                 fontsize=12, color='white', pad=30, fontweight='bold')
+    ax.legend(loc='upper right', bbox_to_anchor=(1.3, 1.1), fontsize=9, labelcolor='white',
+              facecolor='#1a1a2e', edgecolor='gray')
+
+    if guardar:
+        plt.savefig(guardar, dpi=150, bbox_inches='tight', facecolor='#0f0f23')
+    plt.show()
+    print(f"✅ Radar chart generado")
+
+radar_chart_iso25010(resultado, 'evaluacion_iso25010.png')</code></pre>
+      </div>
+    </div>
+
+    <div class="section-card" style="border-color:rgba(230,126,34,0.4);">
+      <div class="section-title"><i class="bi bi-pencil-fill"></i> Ejercicios</div>
+      <ol class="small">
+        <li class="mb-2"><strong>Comparativa:</strong> Evalúa un segundo sistema (por ejemplo, el mismo sistema pero después de una mejora) y genera un radar chart con ambos superpuestos.</li>
+        <li class="mb-2"><strong>Ponderación:</strong> Añade pesos a las características (ejemplo: Seguridad peso=2, Fiabilidad peso=1.5) y recalcula el score global ponderado.</li>
+        <li class="mb-2"><strong>ISO 25012:</strong> Crea una herramienta de evaluación de calidad de datos según ISO 25012. Evalúa un DataFrame pandas con las 10 características principales (exactitud, completitud, consistencia, etc.).</li>
+        <li class="mb-2"><strong>Reporte ejecutivo:</strong> Genera un reporte de evaluación en formato texto que incluya: score global, características por debajo de 6.0, plan de mejora priorizado y timeline estimado.</li>
+      </ol>
+    </div>
+    <div class="section-card" style="border-color:rgba(39,174,96,0.4);">
+      <div class="section-title" style="color:#27ae60;"><i class="bi bi-check-circle-fill"></i> Entrega</div>
+      <p class="small mb-0">Sube a <strong>Moodle</strong>: notebook, radar chart PNG, comparativa de dos sistemas y reporte ejecutivo en texto.</p>
+    </div>
+    <div class="d-flex justify-content-between mt-3">
+      <a href="page.html" class="btn btn-outline-secondary btn-sm"><i class="bi bi-arrow-left me-1"></i> Material Sem. 05</a>
+      <a href="../week06/page.html" class="btn btn-outline-warning btn-sm">Semana 06 <i class="bi bi-arrow-right ms-1"></i></a>
+    </div>
+  </main>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/highlight.min.js"></script>
+<script src="../../assets/js/nav.js"></script>
+<script>hljs.highlightAll(); function copyCode(btn){const code=btn.nextElementSibling.querySelector('code').innerText;navigator.clipboard.writeText(code).then(()=>{btn.textContent='✅ Copiado';setTimeout(()=>btn.textContent='📋 Copiar',2000);});}</script>
+</body>
+</html>

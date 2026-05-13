@@ -1,0 +1,249 @@
+﻿<!DOCTYPE html>
+<html lang="es" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calidad de Software — Taller Semana 04</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/styles/atom-one-dark.min.css">
+  <link rel="stylesheet" href="../../assets/css/shared.css">
+</head>
+<body>
+<script src="../../assets/js/auth.js"></script>
+<script>checkAuth('csoftware', '../login.html');</script>
+<nav class="navbar navbar-dark navbar-ister px-3 sticky-top">
+  <a class="navbar-brand" href="../../index.html">🏛 ISTER</a>
+  <span class="course-title ms-2">✅ Calidad de Software</span>
+  <div class="ms-auto d-flex gap-2">
+    <button id="darkModeToggle" class="btn btn-sm btn-outline-light"><i id="themeIcon" class="bi bi-sun-fill"></i></button>
+    <button class="btn btn-sm btn-outline-danger" onclick="logout('csoftware','../login.html')"><i class="bi bi-box-arrow-right"></i></button>
+  </div>
+</nav>
+<div class="d-flex">
+  <nav class="sidebar bg-dark sidebar-nav">
+    <div class="nav-section">Navegación</div>
+    <a class="nav-link" href="../home.html"><i class="bi bi-house-fill"></i> Inicio</a>
+    <div class="nav-section mt-2">Semanas</div>
+    <div><a class="nav-link week-toggle" data-bs-toggle="collapse" data-bs-target="#sem1"><i class="bi bi-calendar-week"></i> Semana 01</a>
+      <div class="collapse" id="sem1"><a class="nav-link week-sub" href="../week01/page.html"><i class="bi bi-easel2"></i> Material</a><a class="nav-link week-sub" href="../week01/lab.html"><i class="bi bi-terminal"></i> Taller</a></div>
+    </div>
+    <div><a class="nav-link week-toggle" data-bs-toggle="collapse" data-bs-target="#sem2"><i class="bi bi-calendar-week"></i> Semana 02</a>
+      <div class="collapse" id="sem2"><a class="nav-link week-sub" href="../week02/page.html"><i class="bi bi-easel2"></i> Material</a><a class="nav-link week-sub" href="../week02/lab.html"><i class="bi bi-terminal"></i> Taller</a></div>
+    </div>
+    <div><a class="nav-link week-toggle" data-bs-toggle="collapse" data-bs-target="#sem3"><i class="bi bi-calendar-week"></i> Semana 03</a>
+      <div class="collapse" id="sem3"><a class="nav-link week-sub" href="../week03/page.html"><i class="bi bi-easel2"></i> Material</a><a class="nav-link week-sub" href="../week03/lab.html"><i class="bi bi-terminal"></i> Taller</a></div>
+    </div>
+    <div><a class="nav-link week-toggle" data-bs-toggle="collapse" data-bs-target="#sem4" aria-expanded="true"><i class="bi bi-calendar-week"></i> Semana 04</a>
+      <div class="collapse show" id="sem4"><a class="nav-link week-sub" href="page.html"><i class="bi bi-easel2"></i> Material</a><a class="nav-link week-sub active" href="lab.html"><i class="bi bi-terminal"></i> Taller</a></div>
+    </div>
+    <div><a class="nav-link week-toggle" data-bs-toggle="collapse" data-bs-target="#sem5"><i class="bi bi-calendar-week"></i> Semana 05</a>
+      <div class="collapse" id="sem5"><a class="nav-link week-sub" href="../week05/page.html"><i class="bi bi-easel2"></i> Material</a><a class="nav-link week-sub" href="../week05/lab.html"><i class="bi bi-terminal"></i> Taller</a></div>
+    </div>
+    <div><a class="nav-link week-toggle" data-bs-toggle="collapse" data-bs-target="#sem6"><i class="bi bi-calendar-week"></i> Semana 06</a>
+      <div class="collapse" id="sem6"><a class="nav-link week-sub" href="../week06/page.html"><i class="bi bi-easel2"></i> Material</a><a class="nav-link week-sub" href="../week06/lab.html"><i class="bi bi-terminal"></i> Taller</a></div>
+    </div>
+    <div><a class="nav-link week-toggle" data-bs-toggle="collapse" data-bs-target="#sem7"><i class="bi bi-calendar-week"></i> Semana 07</a>
+      <div class="collapse" id="sem7"><a class="nav-link week-sub" href="../week07/page.html"><i class="bi bi-easel2"></i> Material</a><a class="nav-link week-sub" href="../week07/lab.html"><i class="bi bi-terminal"></i> Taller</a></div>
+    </div>  
+  </nav>
+  <main class="main-content">
+    <nav aria-label="breadcrumb" class="breadcrumb-bar">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="../home.html">✅ Calidad de Software</a></li>
+        <li class="breadcrumb-item"><a href="page.html">🗓 Semana 04</a></li>
+        <li class="breadcrumb-item active">💻 Taller Práctico</li>
+      </ol>
+    </nav>
+    <div class="week-header">
+      <h1>💻 Taller 04 — Sistema de Checklist ISO 12207 en Python</h1>
+      <p class="subtitle">Semana 04 &nbsp;|&nbsp; Calidad de Software &nbsp;|&nbsp; Duración estimada: 60 minutos</p>
+    </div>
+    <div class="row g-3 mb-4">
+      <div class="col-md-3"><div class="section-card text-center" style="padding:1rem;"><div style="font-size:1.8rem;">🎯</div><div class="small fw-bold mt-1">Objetivo</div><div class="small opacity-75">Implementar checklist ISO 12207 automatizado</div></div></div>
+      <div class="col-md-3"><div class="section-card text-center" style="padding:1rem;"><div style="font-size:1.8rem;">🐍</div><div class="small fw-bold mt-1">Lenguaje</div><div class="small opacity-75">Python 3.x</div></div></div>
+      <div class="col-md-3"><div class="section-card text-center" style="padding:1rem;"><div style="font-size:1.8rem;">📦</div><div class="small fw-bold mt-1">Librerías</div><div class="small opacity-75">dataclasses, json, datetime</div></div></div>
+      <div class="col-md-3"><div class="section-card text-center" style="padding:1rem;"><div style="font-size:1.8rem;">⏱</div><div class="small fw-bold mt-1">Duración</div><div class="small opacity-75">60 minutos</div></div></div>
+    </div>
+
+    <div class="lab-step">
+      <h5>Paso 1 — Modelo de datos del checklist</h5>
+      <div style="position:relative;">
+        <button class="copy-btn btn btn-secondary" onclick="copyCode(this)">📋 Copiar</button>
+        <pre class="code-block"><code class="language-python">from dataclasses import dataclass, field
+from typing import List, Optional
+from datetime import datetime
+from enum import Enum
+
+class Prioridad(Enum):
+    CRITICA  = "Crítica"
+    ALTA     = "Alta"
+    MEDIA    = "Media"
+    BAJA     = "Baja"
+
+class Estado(Enum):
+    CUMPLE     = "✅ Cumple"
+    NO_CUMPLE  = "❌ No cumple"
+    PARCIAL    = "⚠️  Parcialmente"
+    NA         = "— N/A"
+
+@dataclass
+class ItemChecklist:
+    codigo: str
+    proceso: str
+    criterio: str
+    prioridad: Prioridad
+    estado: Estado = Estado.NO_CUMPLE
+    evidencia: str = ""
+    responsable: str = ""
+    observaciones: str = ""
+
+@dataclass
+class ChecklistISO12207:
+    proyecto: str
+    version: str
+    fecha: str = field(default_factory=lambda: datetime.now().strftime('%Y-%m-%d'))
+    evaluador: str = "Ing. Juan Minango, PhD"
+    items: List[ItemChecklist] = field(default_factory=list)
+
+    def agregar_item(self, item: ItemChecklist) -> None:
+        self.items.append(item)
+
+    def cumplimiento_porcentaje(self) -> float:
+        relevantes = [i for i in self.items if i.estado != Estado.NA]
+        if not relevantes: return 0.0
+        puntos = sum(
+            1.0 if i.estado == Estado.CUMPLE else
+            0.5 if i.estado == Estado.PARCIAL else 0.0
+            for i in relevantes
+        )
+        return round(puntos / len(relevantes) * 100, 1)
+
+print("✅ Modelo de datos definido")</code></pre>
+      </div>
+    </div>
+
+    <div class="lab-step">
+      <h5>Paso 2 — Cargar checklist ISO 12207 completo</h5>
+      <div style="position:relative;">
+        <button class="copy-btn btn btn-secondary" onclick="copyCode(this)">📋 Copiar</button>
+        <pre class="code-block"><code class="language-python">def crear_checklist_proyecto(nombre_proyecto: str) -> ChecklistISO12207:
+    """Crea un checklist ISO 12207 estándar para un proyecto."""
+    cl = ChecklistISO12207(proyecto=nombre_proyecto, version="1.0")
+
+    items = [
+        # Proceso de Adquisición
+        ("ACQ-01", "Adquisición", "Requisitos del sistema documentados y aprobados", Prioridad.CRITICA),
+        ("ACQ-02", "Adquisición", "Criterios de aceptación definidos", Prioridad.ALTA),
+
+        # Procesos Técnicos
+        ("TEC-01", "Requisitos",  "Especificación de requisitos (SRS) completa", Prioridad.CRITICA),
+        ("TEC-02", "Diseño",      "Documento de arquitectura del sistema", Prioridad.ALTA),
+        ("TEC-03", "Diseño",      "Diagramas UML (casos de uso, clases, secuencia)", Prioridad.MEDIA),
+        ("TEC-04", "Implementación", "Código fuente en repositorio versionado (Git)", Prioridad.CRITICA),
+        ("TEC-05", "Implementación", "Estándares de codificación aplicados (PEP8)", Prioridad.ALTA),
+        ("TEC-06", "Pruebas",     "Plan de pruebas definido y ejecutado", Prioridad.ALTA),
+        ("TEC-07", "Pruebas",     "Cobertura de pruebas >= 80%", Prioridad.ALTA),
+        ("TEC-08", "Integración", "Pruebas de integración ejecutadas", Prioridad.MEDIA),
+
+        # Procesos de Soporte
+        ("SOP-01", "Documentación", "Manual de usuario elaborado", Prioridad.ALTA),
+        ("SOP-02", "Documentación", "Documentación técnica del código (docstrings)", Prioridad.MEDIA),
+        ("SOP-03", "Config.",     "Gestión de configuración implementada", Prioridad.ALTA),
+        ("SOP-04", "Aseg. Calidad", "Revisiones de código (code review) realizadas", Prioridad.ALTA),
+        ("SOP-05", "Aseg. Calidad", "Análisis estático de código ejecutado (pylint)", Prioridad.MEDIA),
+        ("SOP-06", "Auditoría",   "Registro de cambios (CHANGELOG) actualizado", Prioridad.BAJA),
+    ]
+
+    for codigo, proceso, criterio, prioridad in items:
+        cl.agregar_item(ItemChecklist(codigo, proceso, criterio, prioridad))
+
+    return cl
+
+checklist = crear_checklist_proyecto("Sistema de Gestión Estudiantil v2.0")
+print(f"✅ Checklist creado: {len(checklist.items)} criterios ISO 12207")</code></pre>
+      </div>
+    </div>
+
+    <div class="lab-step">
+      <h5>Paso 3 — Evaluar el proyecto y generar reporte</h5>
+      <div style="position:relative;">
+        <button class="copy-btn btn btn-secondary" onclick="copyCode(this)">📋 Copiar</button>
+        <pre class="code-block"><code class="language-python"># Simular evaluación de un proyecto real
+evaluaciones = {
+    "ACQ-01": (Estado.CUMPLE,    "Aprobado el 2026-03-01", "Ana García"),
+    "ACQ-02": (Estado.CUMPLE,    "Criterios en documento contrato v1.2", "Ana García"),
+    "TEC-01": (Estado.CUMPLE,    "SRS_v2.1.pdf aprobado", "Juan Pérez"),
+    "TEC-02": (Estado.PARCIAL,   "Solo diagrama de componentes, falta C4", "Juan Pérez"),
+    "TEC-03": (Estado.CUMPLE,    "UML completo en Lucidchart", "María López"),
+    "TEC-04": (Estado.CUMPLE,    "GitHub: github.com/ister/sge", "Equipo Dev"),
+    "TEC-05": (Estado.NO_CUMPLE, "Pendiente revisión con pylint", ""),
+    "TEC-06": (Estado.CUMPLE,    "Plan de pruebas v1.0 ejecutado", "Carlos R."),
+    "TEC-07": (Estado.NO_CUMPLE, "Cobertura actual: 62%", ""),
+    "TEC-08": (Estado.PARCIAL,   "Solo integración BD, falta API", "Carlos R."),
+    "SOP-01": (Estado.NO_CUMPLE, "En construcción", ""),
+    "SOP-02": (Estado.PARCIAL,   "50% de funciones documentadas", "Equipo Dev"),
+    "SOP-03": (Estado.CUMPLE,    "Git + tags semánticos", "Equipo Dev"),
+    "SOP-04": (Estado.CUMPLE,    "Code review en cada PR", "Equipo Dev"),
+    "SOP-05": (Estado.NO_CUMPLE, "Pendiente implementar en CI/CD", ""),
+    "SOP-06": (Estado.CUMPLE,    "CHANGELOG.md actualizado", "Ana García"),
+}
+
+for item in checklist.items:
+    if item.codigo in evaluaciones:
+        estado, evidencia, responsable = evaluaciones[item.codigo]
+        item.estado = estado
+        item.evidencia = evidencia
+        item.responsable = responsable
+
+# Generar reporte tabular
+def imprimir_reporte(cl: ChecklistISO12207):
+    print(f"\n{'='*70}")
+    print(f"REPORTE ISO 12207 — {cl.proyecto}")
+    print(f"Fecha: {cl.fecha} | Evaluador: {cl.evaluador}")
+    print(f"{'='*70}")
+    print(f"{'Código':<8} {'Proceso':<16} {'Estado':<20} {'Criterio'}")
+    print(f"{'-'*70}")
+    for item in cl.items:
+        print(f"{item.codigo:<8} {item.proceso:<16} {item.estado.value:<20} {item.criterio[:35]}")
+    cumpl = cl.cumplimiento_porcentaje()
+    nivel = "✅ APROBADO" if cumpl >= 80 else ("⚠️  EN PROCESO" if cumpl >= 60 else "❌ CRÍTICO")
+    print(f"\n{'='*70}")
+    print(f"CUMPLIMIENTO TOTAL: {cumpl}% — {nivel}")
+    pendientes = [i for i in cl.items if i.estado == Estado.NO_CUMPLE and i.prioridad in (Prioridad.CRITICA, Prioridad.ALTA)]
+    if pendientes:
+        print(f"\n⚠️  ACCIONES PRIORITARIAS ({len(pendientes)} items):")
+        for p in pendientes:
+            print(f"   [{p.prioridad.value}] {p.codigo}: {p.criterio}")
+
+imprimir_reporte(checklist)</code></pre>
+      </div>
+    </div>
+
+    <div class="section-card" style="border-color:rgba(230,126,34,0.4);">
+      <div class="section-title"><i class="bi bi-pencil-fill"></i> Ejercicios</div>
+      <ol class="small">
+        <li class="mb-2"><strong>Exportar a JSON:</strong> Implementa un método <code>exportar_json()</code> en la clase <code>ChecklistISO12207</code> que guarde el reporte en un archivo <code>reporte_iso12207.json</code>.</li>
+        <li class="mb-2"><strong>Plan de acción:</strong> Agrega un campo <code>fecha_compromiso</code> a cada <code>ItemChecklist</code> y genera un plan de acción ordenado por prioridad y fecha.</li>
+        <li class="mb-2"><strong>Evolución temporal:</strong> Simula 3 evaluaciones del mismo proyecto en fechas distintas (enero, marzo, mayo 2026). Grafica cómo mejora el porcentaje de cumplimiento con matplotlib.</li>
+        <li class="mb-2"><strong>Checklist ISO 9001:</strong> Crea un segundo checklist (esta vez de ISO 9001:2015) con al menos 10 criterios propios y aplícalo a un proyecto que hayas desarrollado.</li>
+      </ol>
+    </div>
+    <div class="section-card" style="border-color:rgba(39,174,96,0.4);">
+      <div class="section-title" style="color:#27ae60;"><i class="bi bi-check-circle-fill"></i> Entrega</div>
+      <p class="small mb-0">Sube a <strong>Moodle</strong>: notebook con el sistema completo, el JSON exportado, el gráfico de evolución y el checklist ISO 9001 propio.</p>
+    </div>
+    <div class="d-flex justify-content-between mt-3">
+      <a href="page.html" class="btn btn-outline-secondary btn-sm"><i class="bi bi-arrow-left me-1"></i> Material Sem. 04</a>
+      <a href="../home.html" class="btn btn-outline-warning btn-sm">Inicio del Curso <i class="bi bi-house ms-1"></i></a>
+    </div>
+  </main>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/highlight.min.js"></script>
+<script src="../../assets/js/nav.js"></script>
+<script>hljs.highlightAll(); function copyCode(btn){const code=btn.nextElementSibling.querySelector('code').innerText;navigator.clipboard.writeText(code).then(()=>{btn.textContent='✅ Copiado';setTimeout(()=>btn.textContent='📋 Copiar',2000);});}</script>
+</body>
+</html>
+
+

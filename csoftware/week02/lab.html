@@ -1,0 +1,234 @@
+﻿<!DOCTYPE html>
+<html lang="es" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calidad de Software — Taller Semana 02</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/styles/atom-one-dark.min.css">
+  <link rel="stylesheet" href="../../assets/css/shared.css">
+</head>
+<body>
+<script src="../../assets/js/auth.js"></script>
+<script>checkAuth('csoftware', '../login.html');</script>
+<nav class="navbar navbar-dark navbar-ister px-3 sticky-top">
+  <a class="navbar-brand" href="../../index.html">🏛 ISTER</a>
+  <span class="course-title ms-2">✅ Calidad de Software</span>
+  <div class="ms-auto d-flex gap-2">
+    <button id="darkModeToggle" class="btn btn-sm btn-outline-light"><i id="themeIcon" class="bi bi-sun-fill"></i></button>
+    <button class="btn btn-sm btn-outline-danger" onclick="logout('csoftware','../login.html')"><i class="bi bi-box-arrow-right"></i></button>
+  </div>
+</nav>
+<div class="d-flex">
+  <nav class="sidebar bg-dark sidebar-nav">
+    <div class="nav-section">Navegación</div>
+    <a class="nav-link" href="../home.html"><i class="bi bi-house-fill"></i> Inicio</a>
+    <div class="nav-section mt-2">Semanas</div>
+    <div><a class="nav-link week-toggle" data-bs-toggle="collapse" data-bs-target="#sem1"><i class="bi bi-calendar-week"></i> Semana 01</a>
+      <div class="collapse" id="sem1"><a class="nav-link week-sub" href="../week01/page.html"><i class="bi bi-easel2"></i> Material</a><a class="nav-link week-sub" href="../week01/lab.html"><i class="bi bi-terminal"></i> Taller</a></div>
+    </div>
+    <div><a class="nav-link week-toggle" data-bs-toggle="collapse" data-bs-target="#sem2" aria-expanded="true"><i class="bi bi-calendar-week"></i> Semana 02</a>
+      <div class="collapse show" id="sem2"><a class="nav-link week-sub" href="page.html"><i class="bi bi-easel2"></i> Material</a><a class="nav-link week-sub active" href="lab.html"><i class="bi bi-terminal"></i> Taller</a></div>
+    </div>
+    <div><a class="nav-link week-toggle" data-bs-toggle="collapse" data-bs-target="#sem3"><i class="bi bi-calendar-week"></i> Semana 03</a>
+      <div class="collapse" id="sem3"><a class="nav-link week-sub" href="../week03/page.html"><i class="bi bi-easel2"></i> Material</a><a class="nav-link week-sub" href="../week03/lab.html"><i class="bi bi-terminal"></i> Taller</a></div>
+    </div>
+    <div><a class="nav-link week-toggle" data-bs-toggle="collapse" data-bs-target="#sem4"><i class="bi bi-calendar-week"></i> Semana 04</a>
+      <div class="collapse" id="sem4"><a class="nav-link week-sub" href="../week04/page.html"><i class="bi bi-easel2"></i> Material</a><a class="nav-link week-sub" href="../week04/lab.html"><i class="bi bi-terminal"></i> Taller</a></div>
+    </div>
+    <div><a class="nav-link week-toggle" data-bs-toggle="collapse" data-bs-target="#sem5"><i class="bi bi-calendar-week"></i> Semana 05</a>
+      <div class="collapse" id="sem5"><a class="nav-link week-sub" href="../week05/page.html"><i class="bi bi-easel2"></i> Material</a><a class="nav-link week-sub" href="../week05/lab.html"><i class="bi bi-terminal"></i> Taller</a></div>
+    </div>
+    <div><a class="nav-link week-toggle" data-bs-toggle="collapse" data-bs-target="#sem6"><i class="bi bi-calendar-week"></i> Semana 06</a>
+      <div class="collapse" id="sem6"><a class="nav-link week-sub" href="../week06/page.html"><i class="bi bi-easel2"></i> Material</a><a class="nav-link week-sub" href="../week06/lab.html"><i class="bi bi-terminal"></i> Taller</a></div>
+    </div>
+    <div><a class="nav-link week-toggle" data-bs-toggle="collapse" data-bs-target="#sem7"><i class="bi bi-calendar-week"></i> Semana 07</a>
+      <div class="collapse" id="sem7"><a class="nav-link week-sub" href="../week07/page.html"><i class="bi bi-easel2"></i> Material</a><a class="nav-link week-sub" href="../week07/lab.html"><i class="bi bi-terminal"></i> Taller</a></div>
+    </div>  
+  </nav>
+  <main class="main-content">
+    <nav aria-label="breadcrumb" class="breadcrumb-bar">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="../home.html">✅ Calidad de Software</a></li>
+        <li class="breadcrumb-item"><a href="page.html">🗓 Semana 02</a></li>
+        <li class="breadcrumb-item active">💻 Taller Práctico</li>
+      </ol>
+    </nav>
+    <div class="week-header">
+      <h1>💻 Taller 02 — Análisis de Calidad con subprocess y Python</h1>
+      <p class="subtitle">Semana 02 &nbsp;|&nbsp; Calidad de Software &nbsp;|&nbsp; Duración estimada: 60 minutos</p>
+    </div>
+    <div class="row g-3 mb-4">
+      <div class="col-md-3"><div class="section-card text-center" style="padding:1rem;"><div style="font-size:1.8rem;">🎯</div><div class="small fw-bold mt-1">Objetivo</div><div class="small opacity-75">Usar pylint y radon para evaluar código real</div></div></div>
+      <div class="col-md-3"><div class="section-card text-center" style="padding:1rem;"><div style="font-size:1.8rem;">🐍</div><div class="small fw-bold mt-1">Lenguaje</div><div class="small opacity-75">Python 3.x</div></div></div>
+      <div class="col-md-3"><div class="section-card text-center" style="padding:1rem;"><div style="font-size:1.8rem;">📦</div><div class="small fw-bold mt-1">Librerías</div><div class="small opacity-75">subprocess, pylint, radon</div></div></div>
+      <div class="col-md-3"><div class="section-card text-center" style="padding:1rem;"><div style="font-size:1.8rem;">⏱</div><div class="small fw-bold mt-1">Duración</div><div class="small opacity-75">60 minutos</div></div></div>
+    </div>
+
+    <div class="lab-step">
+      <h5>Paso 1 — Instalación de herramientas</h5>
+      <div style="position:relative;">
+        <button class="copy-btn btn btn-secondary" onclick="copyCode(this)">📋 Copiar</button>
+        <pre class="code-block"><code class="language-python">import subprocess
+import sys
+
+# Instalar pylint y radon
+paquetes = ['pylint', 'radon']
+for paquete in paquetes:
+    resultado = subprocess.run(
+        [sys.executable, '-m', 'pip', 'install', paquete],
+        capture_output=True, text=True
+    )
+    if resultado.returncode == 0:
+        print(f"✅ {paquete} instalado correctamente")
+    else:
+        print(f"❌ Error instalando {paquete}: {resultado.stderr}")</code></pre>
+      </div>
+    </div>
+
+    <div class="lab-step">
+      <h5>Paso 2 — Crear módulo de prueba con problemas conocidos</h5>
+      <div style="position:relative;">
+        <button class="copy-btn btn btn-secondary" onclick="copyCode(this)">📋 Copiar</button>
+        <pre class="code-block"><code class="language-python">from pathlib import Path
+
+# Crear un archivo Python con problemas de calidad para analizar
+codigo_problema = '''
+import math,sys
+x=10
+y=20
+
+def calcular_descuento(precio,tipo,cliente,region,canal,extra):
+    """Calcula descuento — demasiados parámetros"""
+    if tipo=="vip":
+        if cliente=="premium":
+            if region=="norte":
+                if canal=="online":
+                    return precio*0.5
+                else:
+                    return precio*0.6
+            else:
+                return precio*0.7
+        else:
+            return precio*0.8
+    elif tipo=="normal":
+        return precio*0.9
+    else:
+        return precio
+
+def suma(a,b): return a+b
+def resta(a,b): return a-b
+def mult(a,b): return a*b
+
+lista=[1,2,3,4,5]
+for i in range(len(lista)):
+    print(lista[i])
+'''
+
+archivo = Path('modulo_problemas.py')
+archivo.write_text(codigo_problema)
+print(f"✅ Archivo creado: {archivo.absolute()}")</code></pre>
+      </div>
+    </div>
+
+    <div class="lab-step">
+      <h5>Paso 3 — Analizar con pylint</h5>
+      <div style="position:relative;">
+        <button class="copy-btn btn btn-secondary" onclick="copyCode(this)">📋 Copiar</button>
+        <pre class="code-block"><code class="language-python">def analizar_pylint(archivo: str) -> dict:
+    """Ejecuta pylint y parsea el resultado."""
+    resultado = subprocess.run(
+        [sys.executable, '-m', 'pylint', archivo,
+         '--output-format=text', '--score=yes'],
+        capture_output=True, text=True
+    )
+    salida = resultado.stdout + resultado.stderr
+
+    # Extraer score
+    import re
+    match = re.search(r'Your code has been rated at ([\d\.\-]+)/10', salida)
+    score = float(match.group(1)) if match else None
+
+    # Contar tipos de mensajes
+    errores   = len(re.findall(r'^modulo.*E\d+', salida, re.MULTILINE))
+    warnings  = len(re.findall(r'^modulo.*W\d+', salida, re.MULTILINE))
+    convenciones = len(re.findall(r'^modulo.*C\d+', salida, re.MULTILINE))
+
+    return {
+        'score': score,
+        'errores': errores,
+        'warnings': warnings,
+        'convenciones': convenciones,
+        'salida_completa': salida
+    }
+
+resultado_pylint = analizar_pylint('modulo_problemas.py')
+print("=== RESULTADO PYLINT ===")
+print(f"Score: {resultado_pylint['score']}/10")
+print(f"Errores: {resultado_pylint['errores']}")
+print(f"Advertencias: {resultado_pylint['warnings']}")
+print(f"Convenciones: {resultado_pylint['convenciones']}")
+print("\n--- Detalle ---")
+print(resultado_pylint['salida_completa'])</code></pre>
+      </div>
+    </div>
+
+    <div class="lab-step">
+      <h5>Paso 4 — Analizar con radon (complejidad y mantenibilidad)</h5>
+      <div style="position:relative;">
+        <button class="copy-btn btn btn-secondary" onclick="copyCode(this)">📋 Copiar</button>
+        <pre class="code-block"><code class="language-python">from radon.complexity import cc_visit, cc_rank
+from radon.metrics import mi_visit, mi_rank
+
+codigo = Path('modulo_problemas.py').read_text()
+
+# Complejidad Ciclomática
+print("=== COMPLEJIDAD CICLOMÁTICA (radon cc) ===")
+bloques = cc_visit(codigo)
+for bloque in bloques:
+    rango = cc_rank(bloque.complexity)
+    emoji = '✅' if rango in ('A', 'B') else ('⚠️' if rango == 'C' else '❌')
+    print(f"  {emoji} {bloque.name:<30} CC={bloque.complexity} ({rango})")
+
+# Índice de Mantenibilidad
+mi = mi_visit(codigo, multi=True)
+rango_mi = mi_rank(mi)
+print(f"\n=== ÍNDICE DE MANTENIBILIDAD ===")
+print(f"  MI = {mi:.1f} ({rango_mi})")
+if rango_mi == 'A':
+    print("  ✅ Alta mantenibilidad")
+elif rango_mi == 'B':
+    print("  ⚠️  Mantenibilidad moderada")
+else:
+    print("  ❌ Baja mantenibilidad — requiere refactorización")</code></pre>
+      </div>
+    </div>
+
+    <div class="section-card" style="border-color:rgba(230,126,34,0.4);">
+      <div class="section-title"><i class="bi bi-pencil-fill"></i> Ejercicios</div>
+      <ol class="small">
+        <li class="mb-2"><strong>Refactorización:</strong> Mejora <code>modulo_problemas.py</code> hasta obtener un score pylint ≥ 8/10. Documenta cada cambio que hiciste.</li>
+        <li class="mb-2"><strong>Comparativa:</strong> Crea una función que ejecute ambos análisis (pylint + radon) y muestre un dashboard consolidado con todos los indicadores.</li>
+        <li class="mb-2"><strong>Nivel CMMI:</strong> Basado en los resultados de calidad, ¿en qué nivel CMMI ubicarías este proyecto? Justifica con evidencia de los reportes.</li>
+        <li class="mb-2"><strong>Código propio:</strong> Analiza un archivo Python de un proyecto personal o ejercicio anterior. ¿Qué problemas detecta pylint? ¿Cuál es su MI?</li>
+      </ol>
+    </div>
+    <div class="section-card" style="border-color:rgba(39,174,96,0.4);">
+      <div class="section-title" style="color:#27ae60;"><i class="bi bi-check-circle-fill"></i> Entrega</div>
+      <p class="small mb-0">Sube a <strong>Moodle</strong>: notebook con los 4 pasos, el código refactorizado con score ≥ 8 y el análisis CMMI justificado.</p>
+    </div>
+    <div class="d-flex justify-content-between mt-3">
+      <a href="page.html" class="btn btn-outline-secondary btn-sm"><i class="bi bi-arrow-left me-1"></i> Material Sem. 02</a>
+      <a href="../week03/page.html" class="btn btn-outline-warning btn-sm">Semana 03 <i class="bi bi-arrow-right ms-1"></i></a>
+    </div>
+  </main>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/highlight.min.js"></script>
+<script src="../../assets/js/nav.js"></script>
+<script>hljs.highlightAll(); function copyCode(btn){const code=btn.nextElementSibling.querySelector('code').innerText;navigator.clipboard.writeText(code).then(()=>{btn.textContent='✅ Copiado';setTimeout(()=>btn.textContent='📋 Copiar',2000);});}</script>
+</body>
+</html>
+
+

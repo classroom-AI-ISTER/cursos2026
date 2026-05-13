@@ -1,0 +1,155 @@
+﻿<!DOCTYPE html>
+<html lang="es" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Machine Learning Taller 06</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/styles/atom-one-dark.min.css">
+  <link rel="stylesheet" href="../../assets/css/shared.css">
+</head><body>
+<script src="../../assets/js/auth.js"></script>
+<script>checkAuth('ml', '../login.html');</script>
+<nav class="navbar navbar-dark navbar-ister px-3 sticky-top">
+  <a class="navbar-brand" href="../../index.html">🏛 ISTER</a>
+  <span class="course-title ms-2">🤖 Machine Learning</span>
+  <div class="ms-auto d-flex gap-2">
+    <button id="darkModeToggle" class="btn btn-sm btn-outline-light"><i id="themeIcon" class="bi bi-sun-fill"></i></button>
+    <button class="btn btn-sm btn-outline-danger" onclick="logout('ml','../login.html')"><i class="bi bi-box-arrow-right"></i></button>
+  </div>
+</nav>
+<div class="d-flex">
+  <nav class="sidebar bg-dark sidebar-nav">
+    <div class="nav-section">Navegacion</div>
+    <a class="nav-link" href="../home.html"><i class="bi bi-house-fill"></i> Inicio</a>
+    <div class="nav-section mt-2">Semanas</div>
+    <div><a class="nav-link week-toggle" data-bs-toggle="collapse" data-bs-target="#s01"><i class="bi bi-calendar-week"></i> Sem 01</a><div class="collapse" id="s01"><a class="nav-link week-sub" href="../week01/page.html"><i class="bi bi-easel2"></i> Material</a><a class="nav-link week-sub" href="../week01/lab.html"><i class="bi bi-terminal"></i> Taller</a></div></div>
+    <div><a class="nav-link week-toggle" data-bs-toggle="collapse" data-bs-target="#s02"><i class="bi bi-calendar-week"></i> Sem 02</a><div class="collapse" id="s02"><a class="nav-link week-sub" href="../week02/page.html"><i class="bi bi-easel2"></i> Material</a><a class="nav-link week-sub" href="../week02/lab.html"><i class="bi bi-terminal"></i> Taller</a></div></div>
+    <div><a class="nav-link week-toggle" data-bs-toggle="collapse" data-bs-target="#s03"><i class="bi bi-calendar-week"></i> Sem 03</a><div class="collapse" id="s03"><a class="nav-link week-sub" href="../week03/page.html"><i class="bi bi-easel2"></i> Material</a><a class="nav-link week-sub" href="../week03/lab.html"><i class="bi bi-terminal"></i> Taller</a></div></div>
+    <div><a class="nav-link week-toggle" data-bs-toggle="collapse" data-bs-target="#s04"><i class="bi bi-calendar-week"></i> Sem 04</a><div class="collapse" id="s04"><a class="nav-link week-sub" href="../week04/page.html"><i class="bi bi-easel2"></i> Material</a><a class="nav-link week-sub" href="../week04/lab.html"><i class="bi bi-terminal"></i> Taller</a></div></div>
+    <div><a class="nav-link week-toggle" data-bs-toggle="collapse" data-bs-target="#s05"><i class="bi bi-calendar-week"></i> Sem 05</a><div class="collapse" id="s05"><a class="nav-link week-sub" href="../week05/page.html"><i class="bi bi-easel2"></i> Material</a><a class="nav-link week-sub" href="../week05/lab.html"><i class="bi bi-terminal"></i> Taller</a></div></div>
+    <div><a class="nav-link week-toggle" data-bs-toggle="collapse" data-bs-target="#s06" aria-expanded="true"><i class="bi bi-calendar-week"></i> Sem 06</a><div class="collapse show" id="s06"><a class="nav-link week-sub" href="page.html"><i class="bi bi-easel2"></i> Material</a><a class="nav-link week-sub active" href="lab.html"><i class="bi bi-terminal"></i> Taller</a></div></div>
+    <div><a class="nav-link week-toggle" data-bs-toggle="collapse" data-bs-target="#s07"><i class="bi bi-calendar-week"></i> Sem 07</a><div class="collapse" id="s07"><a class="nav-link week-sub" href="../week07/page.html"><i class="bi bi-easel2"></i> Material</a><a class="nav-link week-sub" href="../week07/lab.html"><i class="bi bi-terminal"></i> Taller</a></div></div>
+  </nav>
+  <main class="main-content">
+    <nav aria-label="breadcrumb" class="breadcrumb-bar"><ol class="breadcrumb">
+      <li class="breadcrumb-item"><a href="../home.html">🤖 Machine Learning</a></li>
+      <li class="breadcrumb-item"><a href="page.html">Sem 06</a></li>
+      <li class="breadcrumb-item active">Taller</li>
+    </ol></nav>
+    <div class="week-header"><h1>Taller 06 — K-NN: K optimo, Comparativa y Regresion</h1><p class="subtitle">Semana 06 | Machine Learning | 60 min</p></div>    <div class="lab-step"><h5>Paso 1 — Curva de K óptimo</h5>
+    <div style="position:relative;"><button class="copy-btn btn btn-secondary" onclick="copyCode(this)">Copiar</button>
+    <pre class="code-block"><code class="language-python">from sklearn.neighbors import KNeighborsClassifier
+from sklearn.datasets import load_iris
+from sklearn.model_selection import train_test_split, cross_val_score
+from sklearn.preprocessing import StandardScaler
+import matplotlib.pyplot as plt
+import numpy as np
+
+iris = load_iris()
+X, y = iris.data, iris.target
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42, stratify=y)
+
+scaler = StandardScaler()
+X_tr = scaler.fit_transform(X_train)
+X_te = scaler.transform(X_test)
+
+# Curva de K
+ks = range(1, 26)
+cv_scores, test_scores = [], []
+for k in ks:
+    knn = KNeighborsClassifier(n_neighbors=k)
+    cv_scores.append(cross_val_score(knn, X_tr, y_train, cv=5).mean())
+    knn.fit(X_tr, y_train)
+    test_scores.append(knn.score(X_te, y_test))
+
+mejor_k = ks[np.argmax(cv_scores)]
+print(f"Mejor K (CV): {mejor_k} | CV Score: {max(cv_scores):.4f} | Test Score: {test_scores[mejor_k-1]:.4f}")
+
+# Graficar
+plt.figure(figsize=(10, 5))
+plt.plot(ks, cv_scores,   'o-', color='#e67e22', label='CV Score (5-fold)', linewidth=2)
+plt.plot(ks, test_scores, 's-', color='#2980b9', label='Test Score', linewidth=2)
+plt.axvline(x=mejor_k, color='#27ae60', linestyle='--', alpha=0.7, label=f'K óptimo = {mejor_k}')
+plt.xlabel('K (número de vecinos)')
+plt.ylabel('Accuracy')
+plt.title('Curva de K óptimo — K-Nearest Neighbors')
+plt.legend(); plt.grid(alpha=0.3)
+plt.tight_layout(); plt.savefig('curva_k.png', dpi=150); plt.show()</code></pre></div></div>
+
+    <div class="lab-step"><h5>Paso 2 — Comparativa K-NN vs SVM vs Random Forest</h5>
+    <div style="position:relative;"><button class="copy-btn btn btn-secondary" onclick="copyCode(this)">Copiar</button>
+    <pre class="code-block"><code class="language-python">from sklearn.svm import SVC
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.model_selection import cross_val_score, StratifiedKFold
+
+cv = StratifiedKFold(n_splits=10, shuffle=True, random_state=42)
+
+modelos = {
+    f'K-NN (K={mejor_k}, Euclidiana)':  KNeighborsClassifier(n_neighbors=mejor_k),
+    f'K-NN (K={mejor_k}, Manhattan)':   KNeighborsClassifier(n_neighbors=mejor_k, metric='manhattan'),
+    f'K-NN (K={mejor_k}, Ponderado)':   KNeighborsClassifier(n_neighbors=mejor_k, weights='distance'),
+    'SVM (RBF, C=1)':                   SVC(kernel='rbf', C=1, gamma='scale', random_state=42),
+    'Random Forest (100)':               RandomForestClassifier(n_estimators=100, random_state=42),
+}
+
+print(f"{'Modelo':<40} {'Mean':>8} {'Std':>8} {'Min':>8} {'Max':>8}")
+print("-" * 76)
+for nombre, modelo in modelos.items():
+    scores = cross_val_score(modelo, X_tr, y_train, cv=cv)
+    print(f"{nombre:<40} {scores.mean():>8.4f} {scores.std():>8.4f} {scores.min():>8.4f} {scores.max():>8.4f}")</code></pre></div></div>
+
+    <div class="lab-step"><h5>Paso 3 — K-NN para Regresión</h5>
+    <div style="position:relative;"><button class="copy-btn btn btn-secondary" onclick="copyCode(this)">Copiar</button>
+    <pre class="code-block"><code class="language-python">from sklearn.neighbors import KNeighborsRegressor
+from sklearn.metrics import mean_squared_error, r2_score
+import pandas as pd
+
+# Dataset: predecir consumo de agua según temperatura y produccion
+np.random.seed(42)
+n = 500
+temperatura = np.random.uniform(10, 40, n)
+produccion  = np.random.uniform(100, 1000, n)
+# Función no lineal: consumo depende de temperatura^2 y produccion
+consumo = 2.5 * temperatura**1.3 + 0.15 * produccion + np.random.normal(0, 20, n)
+
+X_reg = np.column_stack([temperatura, produccion])
+y_reg = consumo
+
+X_tr_r, X_te_r, y_tr_r, y_te_r = train_test_split(X_reg, y_reg, test_size=0.2, random_state=42)
+scaler_r = StandardScaler()
+X_tr_rs = scaler_r.fit_transform(X_tr_r)
+X_te_rs = scaler_r.transform(X_te_r)
+
+print("=== K-NN REGRESIÓN: Predicción de Consumo ===")
+for k in [3, 7, 15]:
+    knn_r = KNeighborsRegressor(n_neighbors=k, weights='distance')
+    knn_r.fit(X_tr_rs, y_tr_r)
+    y_pred = knn_r.predict(X_te_rs)
+    rmse = mean_squared_error(y_te_r, y_pred, squared=False)
+    r2   = r2_score(y_te_r, y_pred)
+    print(f"  K={k:>2}: RMSE={rmse:.2f} | R²={r2:.4f}")</code></pre></div></div>
+
+    <div class="section-card" style="border-color:rgba(230,126,34,0.4);">
+      <div class="section-title"><i class="bi bi-pencil-fill"></i> Ejercicios</div>
+      <ol class="small">
+        <li class="mb-2"><strong>Maldición de la dimensionalidad:</strong> Genera datasets con 2, 10, 50 y 100 features (misma clase). Calcula la distancia media entre puntos en cada caso. ¿Qué ocurre?</li>
+        <li class="mb-2"><strong>KD-Tree vs Ball-Tree:</strong> Compara el tiempo de predicción de K-NN con <code>algorithm='kd_tree'</code> vs <code>algorithm='ball_tree'</code> en un dataset de 100K puntos.</li>
+        <li class="mb-2"><strong>Sistem de recomendación:</strong> Implementa un recomendador de películas basado en K-NN: dados los ratings de 100 usuarios × 50 películas, encuentra los 5 usuarios más similares a uno dado y recomienda películas que ese usuario no ha visto.</li>
+        <li class="mb-2"><strong>PCA + K-NN:</strong> Aplica PCA para reducir dimensionalidad a 2 componentes en el dataset de dígitos, luego aplica K-NN. ¿Cómo cambia el accuracy? ¿Y el tiempo de predicción?</li>
+      </ol>
+    </div>    <div class="section-card" style="border-color:rgba(39,174,96,0.4);">
+      <div class="section-title" style="color:#27ae60;"><i class="bi bi-check-circle-fill"></i> Entrega</div>
+      <p class="small mb-0">Sube a <strong>Moodle</strong>: notebook con pasos y ejercicios completos.</p>
+    </div>
+    <div class="d-flex justify-content-between mt-3">
+      <a href="page.html" class="btn btn-outline-secondary btn-sm"><i class="bi bi-arrow-left me-1"></i> Material</a>
+      <a href="../week07/page.html" class="btn btn-outline-warning btn-sm">Semana 07 <i class="bi bi-arrow-right ms-1"></i></a>
+    </div>
+  </main>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/highlight.min.js"></script>
+<script src="../../assets/js/nav.js"></script>
+<script>hljs.highlightAll(); function copyCode(btn){const c=btn.nextElementSibling.querySelector('code').innerText;navigator.clipboard.writeText(c).then(()=>{btn.textContent='Copiado';setTimeout(()=>btn.textContent='Copiar',2000);});}</script>
+</body></html>

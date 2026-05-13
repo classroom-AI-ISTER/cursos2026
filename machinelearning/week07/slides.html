@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Machine Learning — Semana 07 — Clustering K-Means y DBSCAN</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/night.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/styles/atom-one-dark.min.css">
+  <style>
+    :root { --ister-orange: #e67e22; }
+    .reveal h1, .reveal h2 { color: var(--ister-orange); }
+    .reveal h3 { color: #7ec8e3; }
+    .orange { color: var(--ister-orange); }
+    .badge-tag { background:var(--ister-orange); color:#fff; padding:3px 12px; border-radius:20px; font-size:0.65em; }
+    .card-slide { background:rgba(255,255,255,0.05); border-left:4px solid var(--ister-orange); border-radius:8px; padding:0.6em 1em; margin:0.4em 0; text-align:left; }
+    .v-card { background:rgba(255,255,255,0.07); border-radius:10px; padding:1em; }
+    .two-col { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+    .reveal pre { font-size:0.68em; }
+  </style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+<section>
+  <p class="badge-tag">ISTER 2026-1 &nbsp;|&nbsp; Semana 07</p>
+  <h1 style="font-size:1.6em; margin-top:0.5em;">Aprendizaje No Supervisado<br><span style="color:#fff">K-Means y DBSCAN</span></h1>
+  <h3 style="font-size:0.9em; color:rgba(255,255,255,0.6);">Clustering · Segmentación · Detección de Anomalías</h3>
+  <p style="font-size:0.65em; opacity:0.5; margin-top:2em;">Ing. Juan Minango, PhD &nbsp;|&nbsp; Machine Learning &nbsp;|&nbsp; 2026-1</p>
+</section>
+
+<section>
+  <h2>🎯 Objetivos</h2>
+  <div class="card-slide">📌 Comprender el aprendizaje no supervisado y sus aplicaciones</div>
+  <div class="card-slide">📌 Dominar el algoritmo K-Means y el método del codo (Elbow)</div>
+  <div class="card-slide">📌 Entender DBSCAN para clustering de formas arbitrarias y detección de outliers</div>
+  <div class="card-slide">📌 Aplicar clustering a segmentación de clientes con Python</div>
+</section>
+
+<section>
+  <h2>🔍 Aprendizaje No Supervisado</h2>
+  <p style="font-size:0.82em;">En el <strong class="orange">aprendizaje no supervisado</strong>, el algoritmo descubre patrones en datos SIN etiquetas. El objetivo es encontrar estructura oculta en los datos.</p>
+  <div class="two-col" style="font-size:0.72em; margin-top:0.6em;">
+    <div class="v-card">
+      <h3 style="font-size:0.85em;">Tipos principales</h3>
+      <div class="card-slide"><strong>Clustering:</strong> agrupar datos similares (K-Means, DBSCAN, Hierarchical)</div>
+      <div class="card-slide"><strong>Reducción de dimensión:</strong> PCA, t-SNE, UMAP</div>
+      <div class="card-slide"><strong>Detección de anomalías:</strong> Isolation Forest, Autoencoder</div>
+      <div class="card-slide"><strong>Reglas de asociación:</strong> Apriori, FP-Growth</div>
+    </div>
+    <div class="v-card">
+      <h3 style="font-size:0.85em;">Aplicaciones reales</h3>
+      <div class="card-slide">👥 Segmentación de clientes (marketing)</div>
+      <div class="card-slide">🔧 Detección de anomalías en equipos industriales</div>
+      <div class="card-slide">🧬 Agrupamiento de genes (bioinformática)</div>
+      <div class="card-slide">📰 Agrupamiento de documentos / noticias</div>
+      <div class="card-slide">🌍 Compresión de imágenes por colores</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>🔵 K-Means — Algoritmo</h2>
+  <p style="font-size:0.8em;"><strong class="orange">K-Means</strong> divide el dataset en K grupos, minimizando la distancia intra-cluster (suma de cuadrados dentro del cluster - WCSS).</p>
+  <div class="card-slide" style="font-size:0.72em;"><strong>Paso 1:</strong> Inicializar K centroides aleatoriamente (o con K-Means++)</div>
+  <div class="card-slide" style="font-size:0.72em;"><strong>Paso 2:</strong> Asignar cada punto al centroide más cercano (distancia Euclidiana)</div>
+  <div class="card-slide" style="font-size:0.72em;"><strong>Paso 3:</strong> Recalcular los centroides como la media de los puntos asignados</div>
+  <div class="card-slide" style="font-size:0.72em;"><strong>Paso 4:</strong> Repetir pasos 2 y 3 hasta convergencia (centroides no cambian)</div>
+  <div class="two-col" style="font-size:0.7em; margin-top:0.5em;">
+    <div class="v-card"><strong>✅ Ventajas:</strong> Rápido O(n·K·i), fácil de implementar, escala bien</div>
+    <div class="v-card"><strong>❌ Limitaciones:</strong> Hay que definir K, solo clusters esféricos, sensible a outliers</div>
+  </div>
+</section>
+
+<section>
+  <h2>📐 Método del Codo (Elbow Method)</h2>
+  <p style="font-size:0.8em;">Para encontrar el <strong class="orange">K óptimo</strong>, graficamos WCSS (Within-Cluster Sum of Squares) vs K y buscamos el "codo" donde la reducción de WCSS se hace marginal.</p>
+  <pre><code class="language-python">from sklearn.cluster import KMeans
+import matplotlib.pyplot as plt
+
+wcss = []
+ks = range(1, 11)
+for k in ks:
+    km = KMeans(n_clusters=k, init='k-means++', random_state=42, n_init=10)
+    km.fit(X)
+    wcss.append(km.inertia_)
+
+plt.plot(ks, wcss, 'bo-', linewidth=2)
+plt.xlabel('Número de clusters K')
+plt.ylabel('WCSS (Inercia)')
+plt.title('Método del Codo — K-Means')
+plt.xticks(ks)
+plt.grid(alpha=0.3)
+plt.show()
+# El codo está donde la curva dobla más abruptamente</code></pre>
+</section>
+
+<section>
+  <h2>🌊 DBSCAN — Clustering de Densidad</h2>
+  <p style="font-size:0.8em;"><strong class="orange">DBSCAN (Density-Based Spatial Clustering of Applications with Noise)</strong> agrupa puntos basándose en densidad, sin necesitar especificar K.</p>
+  <div class="two-col" style="font-size:0.7em; margin-top:0.5em;">
+    <div>
+      <h3 style="font-size:0.85em;">Parámetros clave</h3>
+      <div class="card-slide"><strong>eps:</strong> radio de vecindad de cada punto</div>
+      <div class="card-slide"><strong>min_samples:</strong> mínimo de vecinos para ser "punto núcleo"</div>
+      <h3 style="font-size:0.85em; margin-top:0.5em;">Tipos de puntos</h3>
+      <div class="card-slide"><strong>Núcleo (core):</strong> tiene ≥ min_samples vecinos en eps</div>
+      <div class="card-slide"><strong>Borde (border):</strong> en eps de un núcleo pero menos vecinos</div>
+      <div class="card-slide"><strong>Ruido (noise):</strong> etiqueta = -1, son outliers</div>
+    </div>
+    <div class="v-card">
+      <h3 style="font-size:0.85em;">DBSCAN vs K-Means</h3>
+      <div class="card-slide">✅ No necesita especificar K</div>
+      <div class="card-slide">✅ Detecta clusters de forma arbitraria</div>
+      <div class="card-slide">✅ Identifica outliers automáticamente</div>
+      <div class="card-slide">❌ Sensible a eps y min_samples</div>
+      <div class="card-slide">❌ No escala bien con alta dimensionalidad</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>🐍 Segmentación de Clientes con K-Means</h2>
+  <pre><code class="language-python">from sklearn.cluster import KMeans, DBSCAN
+from sklearn.preprocessing import StandardScaler
+import pandas as pd
+import numpy as np
+
+np.random.seed(42)
+n = 300
+clientes = pd.DataFrame({
+    'edad':             np.random.randint(18, 70, n),
+    'ingreso_mensual':  np.random.exponential(1500, n).round(0) + 500,
+    'gasto_mensual':    np.random.exponential(400, n).round(0) + 100,
+    'compras_anuales':  np.random.randint(1, 50, n)
+})
+
+scaler = StandardScaler()
+X = scaler.fit_transform(clientes)
+
+# K-Means con K=4 segmentos
+km = KMeans(n_clusters=4, init='k-means++', random_state=42, n_init=10)
+clientes['segmento_kmeans'] = km.fit_predict(X)
+
+# DBSCAN para detectar outliers
+db = DBSCAN(eps=0.8, min_samples=5)
+clientes['segmento_dbscan'] = db.fit_predict(X)
+n_outliers = (clientes['segmento_dbscan'] == -1).sum()
+
+print("=== K-MEANS: Perfil por segmento ===")
+print(clientes.groupby('segmento_kmeans')[['ingreso_mensual','gasto_mensual']].mean().round(0))
+print(f"\nDBSCAN detectó {n_outliers} outliers ({n_outliers/n*100:.1f}%)")</code></pre>
+</section>
+
+<section>
+  <h2>📝 Resumen</h2>
+  <div class="card-slide">✔ El aprendizaje no supervisado descubre estructura en datos SIN etiquetas</div>
+  <div class="card-slide">✔ <strong class="orange">K-Means:</strong> rápido, iterativo, requiere definir K, solo clusters esféricos</div>
+  <div class="card-slide">✔ <strong class="orange">Método del Codo:</strong> graficar WCSS vs K para encontrar el K óptimo</div>
+  <div class="card-slide">✔ <strong class="orange">DBSCAN:</strong> basado en densidad, detecta outliers, no necesita K, soporta formas arbitrarias</div>
+  <div class="card-slide">✔ La segmentación de clientes es una de las aplicaciones más valiosas del clustering</div>
+  <p style="font-size:0.7em; opacity:0.6; margin-top:1em;">💻 <strong>Próximo:</strong> Taller — Segmentación de clientes con K-Means + visualización 2D + DBSCAN para outliers</p>
+</section>
+
+</div></div>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/highlight/highlight.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes/notes.js"></script>
+<script>Reveal.initialize({ hash:true, slideNumber:'c/t', transition:'slide', plugins:[RevealHighlight,RevealNotes] });</script>
+</body>
+</html>

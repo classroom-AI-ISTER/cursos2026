@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Big Data — Semana 07 — Plataformas de Procesamiento Distribuido</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/night.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/styles/atom-one-dark.min.css">
+  <style>
+    :root { --ister-orange: #e67e22; }
+    .reveal h1, .reveal h2 { color: var(--ister-orange); }
+    .reveal h3 { color: #7ec8e3; }
+    .orange { color: var(--ister-orange); }
+    .badge-tag { background:var(--ister-orange); color:#fff; padding:3px 12px; border-radius:20px; font-size:0.65em; }
+    .card-slide { background:rgba(255,255,255,0.05); border-left:4px solid var(--ister-orange); border-radius:8px; padding:0.6em 1em; margin:0.4em 0; text-align:left; }
+    .v-card { background:rgba(255,255,255,0.07); border-radius:10px; padding:1em; }
+    .two-col { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+    .three-col { display:grid; grid-template-columns:1fr 1fr 1fr; gap:0.8rem; }
+    .reveal pre { font-size:0.68em; }
+  </style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+<section>
+  <p class="badge-tag">ISTER 2026-1 &nbsp;|&nbsp; Semana 07</p>
+  <h1 style="font-size:1.55em; margin-top:0.5em;">Plataformas de Procesamiento<br><span style="color:#fff">Distribuido</span></h1>
+  <h3 style="font-size:0.9em; color:rgba(255,255,255,0.6);">Hadoop Ecosystem · Apache Spark · Teorema CAP</h3>
+  <p style="font-size:0.65em; opacity:0.5; margin-top:2em;">Ing. Juan Minango, PhD &nbsp;|&nbsp; Big Data &nbsp;|&nbsp; 2026-1</p>
+</section>
+
+<section>
+  <h2>🎯 Objetivos</h2>
+  <div class="card-slide">📌 Comprender el ecosistema Hadoop y sus componentes principales</div>
+  <div class="card-slide">📌 Diferenciar Hadoop MapReduce vs Apache Spark</div>
+  <div class="card-slide">📌 Entender el Teorema CAP y sus implicaciones en sistemas distribuidos</div>
+  <div class="card-slide">📌 Simular procesamiento paralelo distribuido con Python multiprocessing</div>
+</section>
+
+<section>
+  <h2>🐘 El Ecosistema Hadoop</h2>
+  <p style="font-size:0.8em;">Hadoop es un <strong class="orange">framework de código abierto</strong> para almacenamiento y procesamiento distribuido de grandes datasets en clusters de hardware commodity.</p>
+  <div class="three-col" style="font-size:0.68em; margin-top:0.6em;">
+    <div class="v-card">
+      <strong class="orange">Almacenamiento</strong>
+      <div class="card-slide"><strong>HDFS:</strong> Sistema de archivos distribuido. Divide archivos en bloques de 128MB replicados en 3 nodos.</div>
+      <div class="card-slide"><strong>HBase:</strong> BD columnar NoSQL sobre HDFS</div>
+    </div>
+    <div class="v-card">
+      <strong class="orange">Procesamiento</strong>
+      <div class="card-slide"><strong>MapReduce:</strong> Motor clásico. Lee de disco, procesa, escribe en disco.</div>
+      <div class="card-slide"><strong>YARN:</strong> Gestor de recursos del cluster</div>
+      <div class="card-slide"><strong>Spark:</strong> Motor en memoria, 100x más rápido</div>
+    </div>
+    <div class="v-card">
+      <strong class="orange">Herramientas</strong>
+      <div class="card-slide"><strong>Hive:</strong> SQL sobre Hadoop</div>
+      <div class="card-slide"><strong>Pig:</strong> Lenguaje de flujo de datos</div>
+      <div class="card-slide"><strong>Sqoop:</strong> Importar datos desde RDBMS</div>
+      <div class="card-slide"><strong>Flume:</strong> Ingesta de logs en tiempo real</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>⚡ Apache Spark vs Hadoop MapReduce</h2>
+  <div style="font-size:0.70em; overflow-x:auto;">
+    <table style="width:100%; border-collapse:collapse;">
+      <tr style="background:rgba(230,126,34,0.3);">
+        <th style="padding:0.5em; border:1px solid rgba(255,255,255,0.2);">Aspecto</th>
+        <th style="padding:0.5em; border:1px solid rgba(255,255,255,0.2);">Hadoop MapReduce</th>
+        <th style="padding:0.5em; border:1px solid rgba(255,255,255,0.2);">Apache Spark</th>
+      </tr>
+      <tr style="background:rgba(255,255,255,0.03);">
+        <td style="padding:0.5em; border:1px solid rgba(255,255,255,0.1);">Velocidad</td><td style="padding:0.5em; border:1px solid rgba(255,255,255,0.1);">Lento (I/O disco)</td><td style="padding:0.5em; border:1px solid rgba(255,255,255,0.1);">Hasta 100x más rápido (RAM)</td>
+      </tr>
+      <tr><td style="padding:0.5em; border:1px solid rgba(255,255,255,0.1);">Procesamiento</td><td style="padding:0.5em; border:1px solid rgba(255,255,255,0.1);">Solo Batch</td><td style="padding:0.5em; border:1px solid rgba(255,255,255,0.1);">Batch + Streaming + ML + SQL</td></tr>
+      <tr style="background:rgba(255,255,255,0.03);"><td style="padding:0.5em; border:1px solid rgba(255,255,255,0.1);">Tolerancia a fallos</td><td style="padding:0.5em; border:1px solid rgba(255,255,255,0.1);">Sí (HDFS)</td><td style="padding:0.5em; border:1px solid rgba(255,255,255,0.1);">Sí (RDD lineage)</td></tr>
+      <tr><td style="padding:0.5em; border:1px solid rgba(255,255,255,0.1);">ML integrado</td><td style="padding:0.5em; border:1px solid rgba(255,255,255,0.1);">No nativo</td><td style="padding:0.5em; border:1px solid rgba(255,255,255,0.1);">Sí (MLlib)</td></tr>
+      <tr style="background:rgba(255,255,255,0.03);"><td style="padding:0.5em; border:1px solid rgba(255,255,255,0.1);">API</td><td style="padding:0.5em; border:1px solid rgba(255,255,255,0.1);">Java (verboso)</td><td style="padding:0.5em; border:1px solid rgba(255,255,255,0.1);">Python, Scala, Java, R</td></tr>
+    </table>
+  </div>
+</section>
+
+<section>
+  <h2>📐 Teorema CAP</h2>
+  <p style="font-size:0.8em;">El <strong class="orange">Teorema CAP</strong> (Brewer, 2000) afirma que un sistema distribuido solo puede garantizar <em>dos de tres</em> propiedades simultáneamente:</p>
+  <div class="three-col" style="font-size:0.7em; margin-top:0.6em;">
+    <div class="v-card" style="text-align:center; border-top:3px solid #27ae60;">
+      <div style="font-size:1.5em;">✅</div>
+      <strong style="color:#27ae60;">Consistencia (C)</strong>
+      <p>Todos los nodos ven los mismos datos al mismo tiempo</p>
+    </div>
+    <div class="v-card" style="text-align:center; border-top:3px solid var(--ister-orange);">
+      <div style="font-size:1.5em;">⚡</div>
+      <strong style="color:var(--ister-orange);">Disponibilidad (A)</strong>
+      <p>El sistema responde siempre (aunque no sea la última versión)</p>
+    </div>
+    <div class="v-card" style="text-align:center; border-top:3px solid #2980b9;">
+      <div style="font-size:1.5em;">🌐</div>
+      <strong style="color:#2980b9;">Tolerancia partición (P)</strong>
+      <p>Funciona aunque fallen nodos o redes</p>
+    </div>
+  </div>
+  <div class="card-slide" style="font-size:0.7em; margin-top:0.5em;"><strong>Elecciones:</strong> CP (MongoDB, HBase) | AP (Cassandra, CouchDB) | CA (PostgreSQL — no distribuido puro)</div>
+</section>
+
+<section>
+  <h2>🐍 Procesamiento Paralelo con multiprocessing</h2>
+  <pre><code class="language-python">from multiprocessing import Pool
+import time
+import numpy as np
+
+def procesar_particion(args):
+    """Simula un mapper de Hadoop en un proceso separado"""
+    particion_id, datos = args
+    resultado = {
+        'particion': particion_id,
+        'suma':      sum(datos),
+        'media':     np.mean(datos),
+        'max':       max(datos),
+        'registros': len(datos)
+    }
+    return resultado
+
+# Dividir 1M de registros en 8 particiones (como HDFS)
+np.random.seed(42)
+datos_totales = np.random.exponential(100, 1_000_000).tolist()
+n_particiones = 8
+tama = len(datos_totales) // n_particiones
+particiones = [(i, datos_totales[i*tama:(i+1)*tama]) for i in range(n_particiones)]
+
+# Procesar en paralelo (como nodos Hadoop)
+inicio = time.time()
+with Pool(processes=n_particiones) as pool:
+    resultados = pool.map(procesar_particion, particiones)
+tiempo = time.time() - inicio
+
+# REDUCE: combinar resultados
+total_global = sum(r['suma'] for r in resultados)
+registros_total = sum(r['registros'] for r in resultados)
+print(f"Procesado en {tiempo:.2f}s | Total: ${total_global:,.0f} | Registros: {registros_total:,}")</code></pre>
+</section>
+
+<section>
+  <h2>📝 Resumen</h2>
+  <div class="card-slide">✔ Hadoop = framework distribuido con HDFS (almacenamiento) + MapReduce/YARN (procesamiento)</div>
+  <div class="card-slide">✔ <strong class="orange">Apache Spark</strong>: hasta 100x más rápido que MapReduce, soporte Batch + Streaming + ML</div>
+  <div class="card-slide">✔ Ecosistema Hadoop: Hive (SQL), HBase (NoSQL), Sqoop, Flume, Pig</div>
+  <div class="card-slide">✔ <strong class="orange">Teorema CAP</strong>: un sistema distribuido solo puede garantizar 2 de 3: Consistencia, Disponibilidad, Tolerancia a particiones</div>
+  <div class="card-slide">✔ Python multiprocessing simula el paradigma de procesamiento distribuido</div>
+  <p style="font-size:0.7em; opacity:0.6; margin-top:1em;">💻 <strong>Próximo:</strong> Taller — Procesamiento paralelo distribuido con multiprocessing y benchmark de escalabilidad</p>
+</section>
+
+</div></div>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/highlight/highlight.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes/notes.js"></script>
+<script>Reveal.initialize({ hash:true, slideNumber:'c/t', transition:'slide', plugins:[RevealHighlight,RevealNotes] });</script>
+</body>
+</html>

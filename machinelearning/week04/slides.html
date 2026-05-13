@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Machine Learning — Semana 04 — Evaluación de Modelos</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/night.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/styles/atom-one-dark.min.css">
+  <style>
+    :root { --ister-orange: #e67e22; }
+    .reveal h1, .reveal h2 { color: var(--ister-orange); }
+    .reveal h3 { color: #7ec8e3; }
+    .orange { color: var(--ister-orange); }
+    .badge-tag { background:var(--ister-orange); color:#fff; padding:3px 12px; border-radius:20px; font-size:0.65em; }
+    .card-slide { background:rgba(255,255,255,0.05); border-left:4px solid var(--ister-orange); border-radius:8px; padding:0.6em 1em; margin:0.4em 0; text-align:left; }
+    .v-card { background:rgba(255,255,255,0.07); border-radius:10px; padding:1em; }
+    .two-col { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+    .reveal pre { font-size:0.7em; }
+  </style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+<section>
+  <p class="badge-tag">ISTER 2026-1 &nbsp;|&nbsp; Semana 04</p>
+  <h1 style="font-size:1.7em; margin-top:0.5em;">Evaluación de <span style="color:#fff">Modelos ML</span></h1>
+  <h3 style="font-size:0.9em; color:rgba(255,255,255,0.6);">Accuracy · Precision · Recall · F1 · ROC</h3>
+  <p style="font-size:0.65em; opacity:0.5; margin-top:2em;">Ing. Juan Minango, PhD &nbsp;|&nbsp; Machine Learning &nbsp;|&nbsp; 2026-1</p>
+</section>
+
+<section>
+  <h2>🎯 Objetivos</h2>
+  <div class="card-slide">📌 Comprender por qué el accuracy no siempre es suficiente</div>
+  <div class="card-slide">📌 Interpretar la matriz de confusión y sus métricas derivadas</div>
+  <div class="card-slide">📌 Calcular Precision, Recall y F1-Score con sklearn.metrics</div>
+  <div class="card-slide">📌 Generar e interpretar curvas ROC y AUC</div>
+  <div class="card-slide">📌 Aplicar validación cruzada (Cross-Validation)</div>
+</section>
+
+<section>
+  <h2>⚠️ El Problema del Accuracy</h2>
+  <p style="font-size:0.82em;">El <strong class="orange">accuracy</strong> es una métrica simple: proporción de predicciones correctas. Pero puede ser engañoso.</p>
+  <div class="card-slide" style="font-size:0.72em;"><strong>Escenario:</strong> Detección de fraude bancario — 97% de transacciones son normales, 3% son fraudes.</div>
+  <div class="card-slide" style="font-size:0.72em;"><strong>Modelo "inteligente":</strong> Predice siempre "NO fraude" → Accuracy = 97% ¡Pero detecta 0 fraudes!</div>
+  <div class="card-slide" style="font-size:0.72em; border-color:#e74c3c;"><strong class="orange">Problema:</strong> Con datasets desbalanceados, accuracy puede ser completamente inútil</div>
+  <p style="font-size:0.75em; margin-top:0.6em; opacity:0.8;">→ Necesitamos métricas más específicas: Precision, Recall, F1, AUC-ROC</p>
+</section>
+
+<section>
+  <h2>🔢 Matriz de Confusión</h2>
+  <p style="font-size:0.8em;">La <strong class="orange">matriz de confusión</strong> resume el rendimiento de un clasificador binario:</p>
+  <div style="font-size:0.72em; overflow-x:auto; margin-top:0.5em;">
+    <table style="width:100%; border-collapse:collapse; text-align:center;">
+      <tr style="background:rgba(0,0,0,0.3);">
+        <td style="padding:0.5em; border:1px solid rgba(255,255,255,0.2);"></td>
+        <td style="padding:0.5em; border:1px solid rgba(255,255,255,0.2); color:#2ecc71;"><strong>Predicho: Positivo</strong></td>
+        <td style="padding:0.5em; border:1px solid rgba(255,255,255,0.2); color:#e74c3c;"><strong>Predicho: Negativo</strong></td>
+      </tr>
+      <tr style="background:rgba(255,255,255,0.05);">
+        <td style="padding:0.5em; border:1px solid rgba(255,255,255,0.2); color:#2ecc71;"><strong>Real: Positivo</strong></td>
+        <td style="padding:0.5em; border:1px solid rgba(255,255,255,0.2); background:rgba(46,204,113,0.2);">TP (Verdadero Positivo)</td>
+        <td style="padding:0.5em; border:1px solid rgba(255,255,255,0.2); background:rgba(231,76,60,0.15);">FN (Falso Negativo)</td>
+      </tr>
+      <tr>
+        <td style="padding:0.5em; border:1px solid rgba(255,255,255,0.2); color:#e74c3c;"><strong>Real: Negativo</strong></td>
+        <td style="padding:0.5em; border:1px solid rgba(255,255,255,0.2); background:rgba(231,76,60,0.15);">FP (Falso Positivo)</td>
+        <td style="padding:0.5em; border:1px solid rgba(255,255,255,0.2); background:rgba(46,204,113,0.2);">TN (Verdadero Negativo)</td>
+      </tr>
+    </table>
+  </div>
+</section>
+
+<section>
+  <h2>📐 Precision, Recall y F1</h2>
+  <div class="two-col" style="font-size:0.72em;">
+    <div>
+      <div class="card-slide"><strong class="orange">Precision</strong> = TP / (TP + FP)<br><em>De los que predije como positivos, ¿cuántos lo eran?</em><br>Alta Precision → pocos falsos positivos</div>
+      <div class="card-slide"><strong class="orange">Recall / Sensibilidad</strong> = TP / (TP + FN)<br><em>De todos los positivos reales, ¿cuántos detecté?</em><br>Alto Recall → pocos falsos negativos</div>
+      <div class="card-slide"><strong class="orange">F1-Score</strong> = 2 × (P × R) / (P + R)<br><em>Media armónica de Precision y Recall</em></div>
+    </div>
+    <div class="v-card">
+      <h3 style="font-size:0.85em;">¿Cuál priorizar?</h3>
+      <div class="card-slide"><strong>Spam:</strong> Priorizar Precision<br><em>(mejor perder un spam que borrar emails legítimos)</em></div>
+      <div class="card-slide"><strong>COVID / Fraude:</strong> Priorizar Recall<br><em>(mejor falsa alarma que perder un caso real)</em></div>
+      <div class="card-slide"><strong>Equilibrio:</strong> Usar F1<br><em>(cuando ambas métricas importan por igual)</em></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>📈 Curva ROC y AUC</h2>
+  <p style="font-size:0.8em;">La <strong class="orange">curva ROC</strong> (Receiver Operating Characteristic) grafica el TPR vs FPR a distintos umbrales de clasificación.</p>
+  <div class="card-slide" style="font-size:0.72em;"><strong>TPR (True Positive Rate)</strong> = Recall = TP / (TP + FN)</div>
+  <div class="card-slide" style="font-size:0.72em;"><strong>FPR (False Positive Rate)</strong> = FP / (FP + TN)</div>
+  <div class="card-slide" style="font-size:0.72em;"><strong>AUC</strong> = Área bajo la curva ROC<br>AUC = 1.0 → modelo perfecto | AUC = 0.5 → modelo aleatorio</div>
+  <pre style="font-size:0.65em; margin-top:0.3em;"><code class="language-python">from sklearn.metrics import roc_curve, auc
+y_prob = modelo.predict_proba(X_test)[:, 1]  # probabilidades
+fpr, tpr, _ = roc_curve(y_test, y_prob)
+roc_auc = auc(fpr, tpr)
+print(f"AUC-ROC: {roc_auc:.4f}")</code></pre>
+</section>
+
+<section>
+  <h2>🔄 Validación Cruzada (Cross-Validation)</h2>
+  <p style="font-size:0.8em;">La <strong class="orange">validación cruzada k-fold</strong> evalúa el modelo k veces en diferentes particiones del dataset para obtener una estimación más robusta del rendimiento.</p>
+  <pre><code class="language-python">from sklearn.model_selection import cross_val_score, StratifiedKFold
+from sklearn.ensemble import RandomForestClassifier
+
+modelo = RandomForestClassifier(n_estimators=100, random_state=42)
+cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
+
+metricas = ['accuracy', 'precision_macro', 'recall_macro', 'f1_macro']
+for metrica in metricas:
+    scores = cross_val_score(modelo, X, y, cv=cv, scoring=metrica)
+    print(f"{metrica:<20}: {scores.mean():.4f} ± {scores.std():.4f}")</code></pre>
+</section>
+
+<section>
+  <h2>📝 Resumen</h2>
+  <div class="card-slide">✔ El <strong class="orange">accuracy</strong> es engañoso con datasets desbalanceados</div>
+  <div class="card-slide">✔ La <strong class="orange">matriz de confusión</strong> (TP, FP, TN, FN) es la base de todas las métricas</div>
+  <div class="card-slide">✔ <strong class="orange">Precision:</strong> minimiza falsos positivos — <strong class="orange">Recall:</strong> minimiza falsos negativos</div>
+  <div class="card-slide">✔ <strong class="orange">F1-Score:</strong> balance entre Precision y Recall para evaluar holísticamente</div>
+  <div class="card-slide">✔ <strong class="orange">AUC-ROC:</strong> mide la capacidad discriminativa del modelo a todos los umbrales</div>
+  <div class="card-slide">✔ <strong class="orange">Cross-Validation:</strong> estimación robusta del rendimiento generalizable</div>
+  <p style="font-size:0.7em; opacity:0.6; margin-top:1em;">💻 <strong>Próximo:</strong> Taller — Evaluación completa de modelos con todas las métricas + curva ROC</p>
+</section>
+
+</div></div>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/highlight/highlight.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes/notes.js"></script>
+<script>Reveal.initialize({ hash:true, slideNumber:'c/t', transition:'slide', plugins:[RevealHighlight,RevealNotes] });</script>
+</body>
+</html>

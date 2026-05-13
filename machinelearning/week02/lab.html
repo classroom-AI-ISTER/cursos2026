@@ -1,0 +1,187 @@
+﻿<!DOCTYPE html>
+<html lang="es" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Machine Learning — Taller Semana 02</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/styles/atom-one-dark.min.css">
+  <link rel="stylesheet" href="../../assets/css/shared.css">
+</head>
+<body>
+<script src="../../assets/js/auth.js"></script>
+<script>checkAuth('ml', '../login.html');</script>
+<nav class="navbar navbar-dark navbar-ister px-3 sticky-top">
+  <a class="navbar-brand" href="../../index.html">🏛 ISTER</a>
+  <span class="course-title ms-2">🤖 Machine Learning</span>
+  <div class="ms-auto d-flex gap-2">
+    <button id="darkModeToggle" class="btn btn-sm btn-outline-light"><i id="themeIcon" class="bi bi-sun-fill"></i></button>
+    <button class="btn btn-sm btn-outline-danger" onclick="logout('ml','../login.html')"><i class="bi bi-box-arrow-right"></i></button>
+  </div>
+</nav>
+<div class="d-flex">
+  <nav class="sidebar bg-dark sidebar-nav">
+    <div class="nav-section">Navegación</div>
+    <a class="nav-link" href="../home.html"><i class="bi bi-house-fill"></i> Inicio</a>
+    <div class="nav-section mt-2">Semanas</div>
+    <div><a class="nav-link week-toggle" data-bs-toggle="collapse" data-bs-target="#sem1"><i class="bi bi-calendar-week"></i> Semana 01</a>
+      <div class="collapse" id="sem1"><a class="nav-link week-sub" href="../week01/page.html"><i class="bi bi-easel2"></i> Material</a><a class="nav-link week-sub" href="../week01/lab.html"><i class="bi bi-terminal"></i> Taller</a></div>
+    </div>
+    <div><a class="nav-link week-toggle" data-bs-toggle="collapse" data-bs-target="#sem2" aria-expanded="true"><i class="bi bi-calendar-week"></i> Semana 02</a>
+      <div class="collapse show" id="sem2"><a class="nav-link week-sub" href="page.html"><i class="bi bi-easel2"></i> Material</a><a class="nav-link week-sub active" href="lab.html"><i class="bi bi-terminal"></i> Taller</a></div>
+    </div>
+    <div><a class="nav-link week-toggle" data-bs-toggle="collapse" data-bs-target="#sem3"><i class="bi bi-calendar-week"></i> Semana 03</a>
+      <div class="collapse" id="sem3"><a class="nav-link week-sub" href="../week03/page.html"><i class="bi bi-easel2"></i> Material</a><a class="nav-link week-sub" href="../week03/lab.html"><i class="bi bi-terminal"></i> Taller</a></div>
+    </div>
+    <div><a class="nav-link week-toggle" data-bs-toggle="collapse" data-bs-target="#sem4"><i class="bi bi-calendar-week"></i> Semana 04</a>
+      <div class="collapse" id="sem4"><a class="nav-link week-sub" href="../week04/page.html"><i class="bi bi-easel2"></i> Material</a><a class="nav-link week-sub" href="../week04/lab.html"><i class="bi bi-terminal"></i> Taller</a></div>
+    </div>
+    <div><a class="nav-link week-toggle" data-bs-toggle="collapse" data-bs-target="#sem5"><i class="bi bi-calendar-week"></i> Semana 05</a>
+      <div class="collapse" id="sem5"><a class="nav-link week-sub" href="../week05/page.html"><i class="bi bi-easel2"></i> Material</a><a class="nav-link week-sub" href="../week05/lab.html"><i class="bi bi-terminal"></i> Taller</a></div>
+    </div>
+    <div><a class="nav-link week-toggle" data-bs-toggle="collapse" data-bs-target="#sem6"><i class="bi bi-calendar-week"></i> Semana 06</a>
+      <div class="collapse" id="sem6"><a class="nav-link week-sub" href="../week06/page.html"><i class="bi bi-easel2"></i> Material</a><a class="nav-link week-sub" href="../week06/lab.html"><i class="bi bi-terminal"></i> Taller</a></div>
+    </div>
+    <div><a class="nav-link week-toggle" data-bs-toggle="collapse" data-bs-target="#sem7"><i class="bi bi-calendar-week"></i> Semana 07</a>
+      <div class="collapse" id="sem7"><a class="nav-link week-sub" href="../week07/page.html"><i class="bi bi-easel2"></i> Material</a><a class="nav-link week-sub" href="../week07/lab.html"><i class="bi bi-terminal"></i> Taller</a></div>
+    </div>  
+  </nav>
+  <main class="main-content">
+    <nav aria-label="breadcrumb" class="breadcrumb-bar">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="../home.html">🤖 Machine Learning</a></li>
+        <li class="breadcrumb-item"><a href="page.html">🗓 Semana 02</a></li>
+        <li class="breadcrumb-item active">💻 Taller Práctico</li>
+      </ol>
+    </nav>
+    <div class="week-header">
+      <h1>💻 Taller 02 — Árbol de Decisión: Iris con Visualización</h1>
+      <p class="subtitle">Semana 02 &nbsp;|&nbsp; Machine Learning &nbsp;|&nbsp; Duración estimada: 60 minutos</p>
+    </div>
+    <div class="row g-3 mb-4">
+      <div class="col-md-3"><div class="section-card text-center" style="padding:1rem;"><div style="font-size:1.8rem;">🎯</div><div class="small fw-bold mt-1">Objetivo</div><div class="small opacity-75">DecisionTree en Iris + visualización + análisis de overfitting</div></div></div>
+      <div class="col-md-3"><div class="section-card text-center" style="padding:1rem;"><div style="font-size:1.8rem;">🐍</div><div class="small fw-bold mt-1">Lenguaje</div><div class="small opacity-75">Python 3.x</div></div></div>
+      <div class="col-md-3"><div class="section-card text-center" style="padding:1rem;"><div style="font-size:1.8rem;">📦</div><div class="small fw-bold mt-1">Librerías</div><div class="small opacity-75">scikit-learn, matplotlib</div></div></div>
+      <div class="col-md-3"><div class="section-card text-center" style="padding:1rem;"><div style="font-size:1.8rem;">⏱</div><div class="small fw-bold mt-1">Duración</div><div class="small opacity-75">60 minutos</div></div></div>
+    </div>
+
+    <div class="lab-step">
+      <h5>Paso 1 — Árbol de Decisión básico</h5>
+      <div style="position:relative;">
+        <button class="copy-btn btn btn-secondary" onclick="copyCode(this)">📋 Copiar</button>
+        <pre class="code-block"><code class="language-python">from sklearn.datasets import load_iris
+from sklearn.tree import DecisionTreeClassifier, plot_tree, export_text
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import accuracy_score
+import matplotlib.pyplot as plt
+import numpy as np
+
+iris = load_iris()
+X, y = iris.data, iris.target
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42, stratify=y)
+
+# Árbol sin restricciones (overfitting)
+arbol_completo = DecisionTreeClassifier(random_state=42)
+arbol_completo.fit(X_train, y_train)
+
+# Árbol con max_depth=3
+arbol_podado = DecisionTreeClassifier(max_depth=3, random_state=42)
+arbol_podado.fit(X_train, y_train)
+
+print("=== COMPARATIVA ===")
+for nombre, arbol in [("Sin restricción", arbol_completo), ("max_depth=3", arbol_podado)]:
+    tr = accuracy_score(y_train, arbol.predict(X_train))
+    te = accuracy_score(y_test,  arbol.predict(X_test))
+    prof = arbol.get_depth()
+    hojas = arbol.get_n_leaves()
+    print(f"{nombre:<20}: Train={tr:.4f} | Test={te:.4f} | Profundidad={prof} | Hojas={hojas}")</code></pre>
+      </div>
+    </div>
+
+    <div class="lab-step">
+      <h5>Paso 2 — Visualizar el árbol</h5>
+      <div style="position:relative;">
+        <button class="copy-btn btn btn-secondary" onclick="copyCode(this)">📋 Copiar</button>
+        <pre class="code-block"><code class="language-python"># Visualización del árbol podado (más legible)
+fig, ax = plt.subplots(figsize=(18, 8))
+plot_tree(
+    arbol_podado,
+    feature_names=iris.feature_names,
+    class_names=iris.target_names,
+    filled=True,
+    rounded=True,
+    fontsize=10,
+    ax=ax
+)
+ax.set_title('Árbol de Decisión (max_depth=3) — Dataset Iris', fontsize=14)
+plt.tight_layout()
+plt.savefig('arbol_decision.png', dpi=150, bbox_inches='tight')
+plt.show()
+
+# Representación en texto
+print("=== ÁRBOL EN TEXTO ===")
+print(export_text(arbol_podado, feature_names=iris.feature_names))</code></pre>
+      </div>
+    </div>
+
+    <div class="lab-step">
+      <h5>Paso 3 — Análisis de profundidad vs accuracy (curva de overfitting)</h5>
+      <div style="position:relative;">
+        <button class="copy-btn btn btn-secondary" onclick="copyCode(this)">📋 Copiar</button>
+        <pre class="code-block"><code class="language-python">profundidades = range(1, 16)
+acc_train, acc_test = [], []
+
+for depth in profundidades:
+    dt = DecisionTreeClassifier(max_depth=depth, random_state=42)
+    dt.fit(X_train, y_train)
+    acc_train.append(accuracy_score(y_train, dt.predict(X_train)))
+    acc_test.append(accuracy_score(y_test,  dt.predict(X_test)))
+
+# Graficar curva de overfitting
+plt.figure(figsize=(10, 5))
+plt.plot(profundidades, acc_train, 'o-', color='#e67e22', label='Train', linewidth=2)
+plt.plot(profundidades, acc_test,  's-', color='#2980b9', label='Test',  linewidth=2)
+plt.axvline(x=acc_test.index(max(acc_test))+1, color='#27ae60', linestyle='--', alpha=0.7,
+            label=f'Mejor profundidad: {acc_test.index(max(acc_test))+1}')
+plt.xlabel('Profundidad del Árbol')
+plt.ylabel('Accuracy')
+plt.title('Overfitting: Train vs Test Accuracy por Profundidad')
+plt.legend()
+plt.grid(alpha=0.3)
+plt.tight_layout()
+plt.savefig('overfitting_curve.png', dpi=150)
+plt.show()
+
+mejor_depth = acc_test.index(max(acc_test)) + 1
+print(f"Mejor profundidad: {mejor_depth} | Accuracy test: {max(acc_test):.4f}")</code></pre>
+      </div>
+    </div>
+
+    <div class="section-card" style="border-color:rgba(230,126,34,0.4);">
+      <div class="section-title"><i class="bi bi-pencil-fill"></i> Ejercicios</div>
+      <ol class="small">
+        <li class="mb-2"><strong>Criterio Entropía:</strong> Repite el análisis de profundidad usando <code>criterion='entropy'</code>. ¿Los resultados son significativamente diferentes a Gini?</li>
+        <li class="mb-2"><strong>Feature Importance:</strong> Accede a <code>arbol_podado.feature_importances_</code> y grafica qué características son más importantes para la clasificación.</li>
+        <li class="mb-2"><strong>Frontera de decisión:</strong> Usa solo las 2 primeras características (largo y ancho del sépalo) y grafica la frontera de decisión del árbol con un mapa de colores de fondo.</li>
+        <li class="mb-2"><strong>Dataset Wine:</strong> Aplica DecisionTreeClassifier al dataset <code>load_wine()</code>. ¿Cuál es la profundidad óptima? ¿Qué características son más importantes para clasificar el vino?</li>
+      </ol>
+    </div>
+    <div class="section-card" style="border-color:rgba(39,174,96,0.4);">
+      <div class="section-title" style="color:#27ae60;"><i class="bi bi-check-circle-fill"></i> Entrega</div>
+      <p class="small mb-0">Sube a <strong>Moodle</strong>: notebook con el árbol visualizado, la curva de overfitting y los 4 ejercicios resueltos.</p>
+    </div>
+    <div class="d-flex justify-content-between mt-3">
+      <a href="page.html" class="btn btn-outline-secondary btn-sm"><i class="bi bi-arrow-left me-1"></i> Material Sem. 02</a>
+      <a href="../week03/page.html" class="btn btn-outline-warning btn-sm">Semana 03 <i class="bi bi-arrow-right ms-1"></i></a>
+    </div>
+  </main>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/highlight.min.js"></script>
+<script src="../../assets/js/nav.js"></script>
+<script>hljs.highlightAll(); function copyCode(btn){const code=btn.nextElementSibling.querySelector('code').innerText;navigator.clipboard.writeText(code).then(()=>{btn.textContent='✅ Copiado';setTimeout(()=>btn.textContent='📋 Copiar',2000);});}</script>
+</body>
+</html>
+
+

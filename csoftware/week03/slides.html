@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Calidad de Software — Semana 03 — Calidad de Sistemas TI</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/night.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/styles/atom-one-dark.min.css">
+  <style>
+    :root { --ister-orange: #e67e22; }
+    .reveal h1, .reveal h2 { color: var(--ister-orange); }
+    .reveal h3 { color: #7ec8e3; }
+    .orange { color: var(--ister-orange); }
+    .badge-tag { background:var(--ister-orange); color:#fff; padding:3px 12px; border-radius:20px; font-size:0.65em; }
+    .card-slide { background:rgba(255,255,255,0.05); border-left:4px solid var(--ister-orange); border-radius:8px; padding:0.6em 1em; margin:0.4em 0; text-align:left; }
+    .v-card { background:rgba(255,255,255,0.07); border-radius:10px; padding:1em; }
+    .two-col { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+    .four-col { display:grid; grid-template-columns:1fr 1fr 1fr 1fr; gap:0.6rem; }
+    .reveal pre { font-size:0.7em; }
+  </style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+<section>
+  <p class="badge-tag">ISTER 2026-1 &nbsp;|&nbsp; Semana 03</p>
+  <h1 style="font-size:1.7em; margin-top:0.5em;">Calidad de <span style="color:#fff">Sistemas TI</span></h1>
+  <h3 style="font-size:0.9em; color:rgba(255,255,255,0.6);">Atributos de calidad · ISO 25010</h3>
+  <p style="font-size:0.65em; opacity:0.5; margin-top:2em;">Ing. Juan Minango, PhD &nbsp;|&nbsp; Calidad de Software &nbsp;|&nbsp; 2026-1</p>
+</section>
+
+<section>
+  <h2>🎯 Objetivos</h2>
+  <div class="card-slide">📌 Identificar los atributos de calidad de sistemas TI según ISO 25010</div>
+  <div class="card-slide">📌 Comprender las características: funcionalidad, fiabilidad, usabilidad, eficiencia</div>
+  <div class="card-slide">📌 Aplicar pruebas unitarias con unittest para evaluar la fiabilidad</div>
+  <div class="card-slide">📌 Medir atributos de calidad en código Python real</div>
+</section>
+
+<section>
+  <h2>📐 ISO 25010 — Características de Calidad</h2>
+  <p style="font-size:0.8em;">La norma <strong class="orange">ISO/IEC 25010:2011</strong> define el modelo de calidad del producto software con 8 características principales:</p>
+  <div class="four-col" style="font-size:0.65em; margin-top:0.8em;">
+    <div class="v-card" style="text-align:center; border-top:2px solid var(--ister-orange);">⚙️<br><strong>Funcionalidad</strong></div>
+    <div class="v-card" style="text-align:center; border-top:2px solid #27ae60;">🛡<br><strong>Fiabilidad</strong></div>
+    <div class="v-card" style="text-align:center; border-top:2px solid #2980b9;">👤<br><strong>Usabilidad</strong></div>
+    <div class="v-card" style="text-align:center; border-top:2px solid #8e44ad;">⚡<br><strong>Eficiencia</strong></div>
+    <div class="v-card" style="text-align:center; border-top:2px solid #e74c3c;">🔧<br><strong>Mantenibilidad</strong></div>
+    <div class="v-card" style="text-align:center; border-top:2px solid #f39c12;">🔒<br><strong>Seguridad</strong></div>
+    <div class="v-card" style="text-align:center; border-top:2px solid #1abc9c;">🔌<br><strong>Compatibilidad</strong></div>
+    <div class="v-card" style="text-align:center; border-top:2px solid #95a5a6;">📦<br><strong>Portabilidad</strong></div>
+  </div>
+</section>
+
+<section>
+  <h2>⚙️ Funcionalidad y 🛡 Fiabilidad</h2>
+  <div class="two-col" style="font-size:0.72em;">
+    <div>
+      <h3 style="font-size:0.85em; color: var(--ister-orange);">Funcionalidad</h3>
+      <div class="card-slide"><strong>Completitud:</strong> ¿hace todo lo requerido?</div>
+      <div class="card-slide"><strong>Corrección:</strong> ¿produce resultados exactos?</div>
+      <div class="card-slide"><strong>Idoneidad:</strong> ¿facilita los objetivos del usuario?</div>
+      <p style="font-size:0.85em; margin-top:0.5em;"><strong>Cómo medir:</strong> Test de aceptación, pruebas funcionales, validación de requisitos</p>
+    </div>
+    <div>
+      <h3 style="font-size:0.85em; color:#27ae60;">Fiabilidad</h3>
+      <div class="card-slide"><strong>Madurez:</strong> frecuencia de fallos</div>
+      <div class="card-slide"><strong>Disponibilidad:</strong> % de tiempo operativo (uptime)</div>
+      <div class="card-slide"><strong>Tolerancia a fallos:</strong> comportamiento en errores</div>
+      <div class="card-slide"><strong>Recuperabilidad:</strong> tiempo de recuperación</div>
+      <p style="font-size:0.85em; margin-top:0.5em;"><strong>Métricas:</strong> MTBF, MTTR, tasa de fallos</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>👤 Usabilidad y ⚡ Eficiencia</h2>
+  <div class="two-col" style="font-size:0.72em;">
+    <div>
+      <h3 style="font-size:0.85em; color:#2980b9;">Usabilidad</h3>
+      <div class="card-slide"><strong>Aprendizaje:</strong> facilidad para aprender a usar</div>
+      <div class="card-slide"><strong>Operabilidad:</strong> facilidad de uso y control</div>
+      <div class="card-slide"><strong>Reconocimiento:</strong> comprensión de la funcionalidad</div>
+      <div class="card-slide"><strong>Estética:</strong> interacción agradable</div>
+      <p style="font-size:0.85em; margin-top:0.5em;"><strong>Medición:</strong> Pruebas de usuario, escala SUS, heurísticas de Nielsen</p>
+    </div>
+    <div>
+      <h3 style="font-size:0.85em; color:#8e44ad;">Eficiencia del rendimiento</h3>
+      <div class="card-slide"><strong>Comportamiento temporal:</strong> tiempos de respuesta, throughput</div>
+      <div class="card-slide"><strong>Utilización de recursos:</strong> CPU, RAM, I/O, red</div>
+      <div class="card-slide"><strong>Capacidad:</strong> límites de usuarios/transacciones</div>
+      <p style="font-size:0.85em; margin-top:0.5em;"><strong>Herramientas:</strong> Apache JMeter, Locust, cProfile (Python)</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>🐍 Pruebas Unitarias con unittest</h2>
+  <pre><code class="language-python">import unittest
+
+class Calculadora:
+    def sumar(self, a, b): return a + b
+    def dividir(self, a, b):
+        if b == 0:
+            raise ValueError("División por cero no permitida")
+        return a / b
+
+class TestCalculadora(unittest.TestCase):
+    def setUp(self):
+        self.calc = Calculadora()
+
+    def test_suma_positivos(self):
+        self.assertEqual(self.calc.sumar(3, 5), 8)
+
+    def test_suma_negativos(self):
+        self.assertEqual(self.calc.sumar(-3, -5), -8)
+
+    def test_division_normal(self):
+        self.assertAlmostEqual(self.calc.dividir(10, 3), 3.333, places=2)
+
+    def test_division_por_cero(self):
+        with self.assertRaises(ValueError):
+            self.calc.dividir(5, 0)
+
+if __name__ == '__main__':
+    unittest.main(verbosity=2)</code></pre>
+</section>
+
+<section>
+  <h2>📝 Resumen</h2>
+  <div class="card-slide">✔ <strong class="orange">ISO 25010</strong> define 8 características de calidad del producto software</div>
+  <div class="card-slide">✔ <strong class="orange">Funcionalidad:</strong> el sistema hace lo que debe hacer correctamente</div>
+  <div class="card-slide">✔ <strong class="orange">Fiabilidad:</strong> el sistema opera sin fallos en condiciones normales y adversas</div>
+  <div class="card-slide">✔ <strong class="orange">Usabilidad:</strong> facilidad de aprendizaje y uso efectivo</div>
+  <div class="card-slide">✔ <strong class="orange">Eficiencia:</strong> rendimiento óptimo bajo restricciones de recursos</div>
+  <div class="card-slide">✔ Las <strong>pruebas unitarias</strong> con unittest son la base para medir fiabilidad</div>
+  <p style="font-size:0.7em; opacity:0.6; margin-top:1em;">💻 <strong>Próximo:</strong> Taller — Escribir suite de pruebas unitarias completa con unittest</p>
+</section>
+
+</div></div>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/highlight/highlight.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes/notes.js"></script>
+<script>Reveal.initialize({ hash:true, slideNumber:'c/t', transition:'slide', plugins:[RevealHighlight,RevealNotes] });</script>
+</body>
+</html>

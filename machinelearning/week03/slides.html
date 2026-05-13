@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Machine Learning — Semana 03 — Técnicas de Ensemble</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/night.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/styles/atom-one-dark.min.css">
+  <style>
+    :root { --ister-orange: #e67e22; }
+    .reveal h1, .reveal h2 { color: var(--ister-orange); }
+    .reveal h3 { color: #7ec8e3; }
+    .orange { color: var(--ister-orange); }
+    .badge-tag { background:var(--ister-orange); color:#fff; padding:3px 12px; border-radius:20px; font-size:0.65em; }
+    .card-slide { background:rgba(255,255,255,0.05); border-left:4px solid var(--ister-orange); border-radius:8px; padding:0.6em 1em; margin:0.4em 0; text-align:left; }
+    .v-card { background:rgba(255,255,255,0.07); border-radius:10px; padding:1em; }
+    .two-col { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+    .three-col { display:grid; grid-template-columns:1fr 1fr 1fr; gap:0.8rem; }
+    .reveal pre { font-size:0.7em; }
+  </style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+<section>
+  <p class="badge-tag">ISTER 2026-1 &nbsp;|&nbsp; Semana 03</p>
+  <h1 style="font-size:1.7em; margin-top:0.5em;">Técnicas de <span style="color:#fff">Ensemble</span></h1>
+  <h3 style="font-size:0.9em; color:rgba(255,255,255,0.6);">Bagging · Random Forest · Boosting</h3>
+  <p style="font-size:0.65em; opacity:0.5; margin-top:2em;">Ing. Juan Minango, PhD &nbsp;|&nbsp; Machine Learning &nbsp;|&nbsp; 2026-1</p>
+</section>
+
+<section>
+  <h2>🎯 Objetivos</h2>
+  <div class="card-slide">📌 Comprender el concepto de ensemble: "la unión hace la fuerza"</div>
+  <div class="card-slide">📌 Diferenciar Bagging, Random Forest y Boosting</div>
+  <div class="card-slide">📌 Implementar RandomForestClassifier y compararlo con un árbol simple</div>
+  <div class="card-slide">📌 Entender la importancia de características (feature importance)</div>
+</section>
+
+<section>
+  <h2>🤝 ¿Qué son los Métodos Ensemble?</h2>
+  <p style="font-size:0.82em;">Los <strong class="orange">métodos ensemble</strong> combinan múltiples modelos "débiles" para crear un modelo "fuerte" con mejor generalización y menor varianza.</p>
+  <div class="card-slide" style="font-size:0.72em;">📖 <em>"La sabiduría de las masas"</em>: si preguntas a muchos expertos y promedias sus respuestas, sueles obtener mejor resultado que preguntando a uno solo.</div>
+  <div class="two-col" style="font-size:0.72em; margin-top:0.6em;">
+    <div class="v-card">
+      <h3 style="font-size:0.85em;">Beneficios</h3>
+      <div class="card-slide">✅ Mayor accuracy que un solo modelo</div>
+      <div class="card-slide">✅ Menor overfitting (más robusto)</div>
+      <div class="card-slide">✅ Más estable ante datos ruidosos</div>
+    </div>
+    <div class="v-card">
+      <h3 style="font-size:0.85em;">Tipos principales</h3>
+      <div class="card-slide">🎯 <strong>Bagging:</strong> modelos paralelos, promediar</div>
+      <div class="card-slide">🌳 <strong>Random Forest:</strong> bagging + aleatoriedad en features</div>
+      <div class="card-slide">⚡ <strong>Boosting:</strong> modelos secuenciales, corrección de errores</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>🎯 Bagging — Bootstrap Aggregating</h2>
+  <p style="font-size:0.8em;"><strong class="orange">Bagging</strong> entrena múltiples modelos en subconjuntos aleatorios del dataset (con reemplazo) y combina sus predicciones.</p>
+  <div class="card-slide" style="font-size:0.72em;"><strong>Paso 1:</strong> Crear N muestras bootstrap (aleatorias con reemplazo) del dataset</div>
+  <div class="card-slide" style="font-size:0.72em;"><strong>Paso 2:</strong> Entrenar un modelo independiente en cada muestra</div>
+  <div class="card-slide" style="font-size:0.72em;"><strong>Paso 3:</strong> Para clasificación: votación mayoritaria; para regresión: promedio</div>
+  <p style="font-size:0.72em; margin-top:0.5em; opacity:0.8;">→ Reduce la <strong>varianza</strong> del modelo base. Funciona mejor cuando los modelos base tienen alta varianza (árboles profundos).</p>
+</section>
+
+<section>
+  <h2>🌳 Random Forest</h2>
+  <p style="font-size:0.8em;"><strong class="orange">Random Forest</strong> extiende el Bagging añadiendo aleatoriedad en la selección de características (features) en cada split:</p>
+  <div class="card-slide" style="font-size:0.72em;">En cada nodo, solo considera <strong>√(total_features)</strong> características aleatorias (para clasificación)</div>
+  <div class="card-slide" style="font-size:0.72em;">Esto descorrelaciona los árboles, haciéndolos más diversos y el ensemble más poderoso</div>
+  <div class="card-slide" style="font-size:0.72em;"><strong>OOB Score:</strong> las muestras no usadas en bootstrap sirven para validación automática</div>
+  <div class="two-col" style="font-size:0.7em; margin-top:0.6em;">
+    <div class="v-card"><strong>Hiperparámetros clave:</strong><br><code>n_estimators</code>: # árboles (100-500)<br><code>max_depth</code>: profundidad por árbol<br><code>max_features</code>: features por split<br><code>min_samples_leaf</code>: hojas mínimas</div>
+    <div class="v-card"><strong>Ventajas sobre árbol único:</strong><br>✅ Accuracy mucho mayor<br>✅ Robusto a outliers<br>✅ Maneja datos faltantes<br>✅ Feature importance gratis</div>
+  </div>
+</section>
+
+<section>
+  <h2>⚡ Boosting — AdaBoost y XGBoost</h2>
+  <p style="font-size:0.8em;"><strong class="orange">Boosting</strong> entrena modelos secuencialmente: cada nuevo modelo se enfoca en los errores del anterior.</p>
+  <div class="two-col" style="font-size:0.72em; margin-top:0.5em;">
+    <div class="v-card">
+      <h3 style="font-size:0.85em;">AdaBoost (1995)</h3>
+      <div class="card-slide">Asigna pesos a las muestras mal clasificadas</div>
+      <div class="card-slide">Cada árbol se enfoca en los errores previos</div>
+      <div class="card-slide">Suma ponderada de predicciones</div>
+      <em>Simple, pero sensible a outliers</em>
+    </div>
+    <div class="v-card">
+      <h3 style="font-size:0.85em;">XGBoost (2016)</h3>
+      <div class="card-slide">Optimización con gradiente (Gradient Boosting)</div>
+      <div class="card-slide">Regularización L1/L2 incorporada</div>
+      <div class="card-slide">Paralelizable y muy eficiente</div>
+      <em>Estado del arte en tabular data</em>
+    </div>
+  </div>
+  <p style="font-size:0.7em; margin-top:0.5em; opacity:0.8;">Bagging ↔ reduce varianza &nbsp;|&nbsp; Boosting ↔ reduce sesgo (bias)</p>
+</section>
+
+<section>
+  <h2>🐍 Random Forest vs Árbol Simple</h2>
+  <pre><code class="language-python">from sklearn.ensemble import RandomForestClassifier, AdaBoostClassifier
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.datasets import load_iris
+from sklearn.model_selection import cross_val_score
+
+iris = load_iris()
+X, y = iris.data, iris.target
+
+modelos = {
+    'Árbol (max_depth=4)':  DecisionTreeClassifier(max_depth=4, random_state=42),
+    'Random Forest 100':    RandomForestClassifier(n_estimators=100, random_state=42),
+    'AdaBoost':             AdaBoostClassifier(n_estimators=50, random_state=42),
+}
+
+print(f"{'Modelo':<25} {'CV Accuracy':>12} {'±':>6}")
+print("-" * 45)
+for nombre, modelo in modelos.items():
+    scores = cross_val_score(modelo, X, y, cv=5, scoring='accuracy')
+    print(f"{nombre:<25} {scores.mean():.4f}     {scores.std():.4f}")</code></pre>
+</section>
+
+<section>
+  <h2>📝 Resumen</h2>
+  <div class="card-slide">✔ Los métodos ensemble combinan múltiples modelos para mejor rendimiento</div>
+  <div class="card-slide">✔ <strong class="orange">Bagging:</strong> modelos paralelos en subsets bootstrap → reduce varianza</div>
+  <div class="card-slide">✔ <strong class="orange">Random Forest:</strong> Bagging + aleatoriedad en features → descorrelaciona árboles</div>
+  <div class="card-slide">✔ <strong class="orange">Boosting:</strong> modelos secuenciales que corrigen errores → reduce sesgo</div>
+  <div class="card-slide">✔ Random Forest proporciona <em>feature importance</em> gratis</div>
+  <div class="card-slide">✔ XGBoost es el algoritmo más usado en competencias de datos (Kaggle)</div>
+  <p style="font-size:0.7em; opacity:0.6; margin-top:1em;">💻 <strong>Próximo:</strong> Taller — RandomForest vs árbol simple: comparativa de accuracy y feature importance</p>
+</section>
+
+</div></div>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/highlight/highlight.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes/notes.js"></script>
+<script>Reveal.initialize({ hash:true, slideNumber:'c/t', transition:'slide', plugins:[RevealHighlight,RevealNotes] });</script>
+</body>
+</html>

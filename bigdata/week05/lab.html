@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Big Data — Taller Semana 05</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/styles/atom-one-dark.min.css">
+  <link rel="stylesheet" href="../../assets/css/shared.css">
+</head>
+<body>
+<script src="../../assets/js/auth.js"></script>
+<script>checkAuth('bigdata', '../login.html');</script>
+<nav class="navbar navbar-dark navbar-ister px-3 sticky-top">
+  <a class="navbar-brand" href="../../index.html">🏛 ISTER</a>
+  <span class="course-title ms-2">📊 Big Data</span>
+  <div class="ms-auto d-flex gap-2">
+    <button id="darkModeToggle" class="btn btn-sm btn-outline-light"><i id="themeIcon" class="bi bi-sun-fill"></i></button>
+    <button class="btn btn-sm btn-outline-danger" onclick="logout('bigdata','../login.html')"><i class="bi bi-box-arrow-right"></i></button>
+  </div>
+</nav>
+<div class="d-flex">
+  <nav class="sidebar bg-dark sidebar-nav">
+    <div class="nav-section">Navegación</div>
+    <a class="nav-link" href="../home.html"><i class="bi bi-house-fill"></i> Inicio</a>
+    <div class="nav-section mt-2">Semanas</div>
+    <div><a class="nav-link week-toggle" data-bs-toggle="collapse" data-bs-target="#s1"><i class="bi bi-calendar-week"></i> Semana 01</a><div class="collapse" id="s1"><a class="nav-link week-sub" href="../week01/page.html"><i class="bi bi-easel2"></i> Material</a><a class="nav-link week-sub" href="../week01/lab.html"><i class="bi bi-terminal"></i> Taller</a></div></div>
+    <div><a class="nav-link week-toggle" data-bs-toggle="collapse" data-bs-target="#s2"><i class="bi bi-calendar-week"></i> Semana 02</a><div class="collapse" id="s2"><a class="nav-link week-sub" href="../week02/page.html"><i class="bi bi-easel2"></i> Material</a><a class="nav-link week-sub" href="../week02/lab.html"><i class="bi bi-terminal"></i> Taller</a></div></div>
+    <div><a class="nav-link week-toggle" data-bs-toggle="collapse" data-bs-target="#s3"><i class="bi bi-calendar-week"></i> Semana 03</a><div class="collapse" id="s3"><a class="nav-link week-sub" href="../week03/page.html"><i class="bi bi-easel2"></i> Material</a><a class="nav-link week-sub" href="../week03/lab.html"><i class="bi bi-terminal"></i> Taller</a></div></div>
+    <div><a class="nav-link week-toggle" data-bs-toggle="collapse" data-bs-target="#s4"><i class="bi bi-calendar-week"></i> Semana 04</a><div class="collapse" id="s4"><a class="nav-link week-sub" href="../week04/page.html"><i class="bi bi-easel2"></i> Material</a><a class="nav-link week-sub" href="../week04/lab.html"><i class="bi bi-terminal"></i> Taller</a></div></div>
+    <div><a class="nav-link week-toggle" data-bs-toggle="collapse" data-bs-target="#s5" aria-expanded="true"><i class="bi bi-calendar-week"></i> Semana 05</a><div class="collapse show" id="s5"><a class="nav-link week-sub" href="page.html"><i class="bi bi-easel2"></i> Material</a><a class="nav-link week-sub active" href="lab.html"><i class="bi bi-terminal"></i> Taller</a></div></div>
+    <div><a class="nav-link week-toggle" data-bs-toggle="collapse" data-bs-target="#s6"><i class="bi bi-calendar-week"></i> Semana 06</a><div class="collapse" id="s6"><a class="nav-link week-sub" href="../week06/page.html"><i class="bi bi-easel2"></i> Material</a><a class="nav-link week-sub" href="../week06/lab.html"><i class="bi bi-terminal"></i> Taller</a></div></div>
+    <div><a class="nav-link week-toggle" data-bs-toggle="collapse" data-bs-target="#s7"><i class="bi bi-calendar-week"></i> Semana 07</a><div class="collapse" id="s7"><a class="nav-link week-sub" href="../week07/page.html"><i class="bi bi-easel2"></i> Material</a><a class="nav-link week-sub" href="../week07/lab.html"><i class="bi bi-terminal"></i> Taller</a></div></div>
+  </nav>
+  <main class="main-content">
+    <nav aria-label="breadcrumb" class="breadcrumb-bar">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="../home.html">📊 Big Data</a></li>
+        <li class="breadcrumb-item"><a href="page.html">🗓 Semana 05</a></li>
+        <li class="breadcrumb-item active">💻 Taller Práctico</li>
+      </ol>
+    </nav>
+    <div class="week-header">
+      <h1>💻 Taller 05 — Sistema Bancario OLTP con Python y SQLite</h1>
+      <p class="subtitle">Semana 05 &nbsp;|&nbsp; Big Data &nbsp;|&nbsp; Duración estimada: 60 minutos</p>
+    </div>
+    <div class="row g-3 mb-4">
+      <div class="col-md-3"><div class="section-card text-center" style="padding:1rem;"><div style="font-size:1.8rem;">🎯</div><div class="small fw-bold mt-1">Objetivo</div><div class="small opacity-75">Simular OLTP con transacciones ACID en SQLite</div></div></div>
+      <div class="col-md-3"><div class="section-card text-center" style="padding:1rem;"><div style="font-size:1.8rem;">🐍</div><div class="small fw-bold mt-1">Lenguaje</div><div class="small opacity-75">Python 3.x</div></div></div>
+      <div class="col-md-3"><div class="section-card text-center" style="padding:1rem;"><div style="font-size:1.8rem;">📦</div><div class="small fw-bold mt-1">Librerías</div><div class="small opacity-75">sqlite3, pandas, datetime</div></div></div>
+      <div class="col-md-3"><div class="section-card text-center" style="padding:1rem;"><div style="font-size:1.8rem;">⏱</div><div class="small fw-bold mt-1">Duración</div><div class="small opacity-75">60 minutos</div></div></div>
+    </div>
+
+    <div class="lab-step">
+      <h5>Paso 1 — Crear la base de datos OLTP bancaria</h5>
+      <div style="position:relative;">
+        <button class="copy-btn btn btn-secondary" onclick="copyCode(this)">📋 Copiar</button>
+        <pre class="code-block"><code class="language-python">import sqlite3
+import pandas as pd
+from datetime import datetime
+
+# BD en archivo para persistencia
+conn = sqlite3.connect('banco_oltp.db')
+conn.execute("PRAGMA journal_mode=WAL")   # Write-Ahead Logging (mejor concurrencia)
+conn.execute("PRAGMA foreign_keys=ON")    # Activar llaves foráneas
+
+# Crear tablas normalizadas (3NF)
+conn.executescript('''
+CREATE TABLE IF NOT EXISTS clientes (
+    id         INTEGER PRIMARY KEY AUTOINCREMENT,
+    nombre     TEXT NOT NULL,
+    cedula     TEXT UNIQUE NOT NULL,
+    email      TEXT,
+    creado     TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS cuentas (
+    id          INTEGER PRIMARY KEY AUTOINCREMENT,
+    cliente_id  INTEGER NOT NULL REFERENCES clientes(id),
+    numero      TEXT UNIQUE NOT NULL,
+    tipo        TEXT CHECK(tipo IN ('AHORRO','CORRIENTE')) DEFAULT 'AHORRO',
+    saldo       REAL NOT NULL CHECK(saldo >= 0),
+    activa      INTEGER DEFAULT 1
+);
+
+CREATE TABLE IF NOT EXISTS transacciones (
+    id             INTEGER PRIMARY KEY AUTOINCREMENT,
+    cuenta_origen  INTEGER REFERENCES cuentas(id),
+    cuenta_destino INTEGER REFERENCES cuentas(id),
+    tipo           TEXT NOT NULL,
+    monto          REAL NOT NULL CHECK(monto > 0),
+    descripcion    TEXT,
+    fecha          TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+''')
+
+# Insertar datos iniciales
+clientes_data = [
+    ('Ana García Pérez', '1001234567', 'ana@email.com'),
+    ('Luis Martínez Torres', '1007654321', 'luis@email.com'),
+    ('María López Vega', '1009876543', 'maria@email.com'),
+]
+conn.executemany("INSERT OR IGNORE INTO clientes(nombre,cedula,email) VALUES(?,?,?)", clientes_data)
+
+cuentas_data = [
+    (1, 'AHO-001', 'AHORRO', 2500.00),
+    (2, 'AHO-002', 'AHORRO', 1200.00),
+    (3, 'COR-001', 'CORRIENTE', 5000.00),
+]
+conn.executemany("INSERT OR IGNORE INTO cuentas(cliente_id,numero,tipo,saldo) VALUES(?,?,?,?)", cuentas_data)
+conn.commit()
+
+print("✅ Base de datos OLTP bancaria creada")
+df_cuentas = pd.read_sql("SELECT c.nombre, cu.numero, cu.tipo, cu.saldo FROM clientes c JOIN cuentas cu ON c.id=cu.cliente_id", conn)
+print(df_cuentas)</code></pre>
+      </div>
+    </div>
+
+    <div class="lab-step">
+      <h5>Paso 2 — Implementar transacción ACID de transferencia</h5>
+      <div style="position:relative;">
+        <button class="copy-btn btn btn-secondary" onclick="copyCode(this)">📋 Copiar</button>
+        <pre class="code-block"><code class="language-python">def transferir(conn, cuenta_origen: str, cuenta_destino: str, monto: float, descripcion: str = "") -> dict:
+    """
+    Transferencia bancaria con propiedades ACID completas.
+    ATOMICIDAD: si cualquier paso falla, se hace ROLLBACK.
+    CONSISTENCIA: verifica saldo suficiente antes de debitar.
+    AISLAMIENTO: usa transacción BEGIN IMMEDIATE.
+    DURABILIDAD: COMMIT escribe en WAL garantizando persistencia.
+    """
+    try:
+        with conn:  # Maneja BEGIN/COMMIT/ROLLBACK automáticamente
+            # Verificar cuenta origen y saldo (CONSISTENCIA)
+            origen = conn.execute(
+                "SELECT id, saldo FROM cuentas WHERE numero=? AND activa=1", (cuenta_origen,)
+            ).fetchone()
+            if not origen:
+                raise ValueError(f"Cuenta origen {cuenta_origen} no encontrada o inactiva")
+
+            destino = conn.execute(
+                "SELECT id FROM cuentas WHERE numero=? AND activa=1", (cuenta_destino,)
+            ).fetchone()
+            if not destino:
+                raise ValueError(f"Cuenta destino {cuenta_destino} no encontrada")
+
+            if origen[1] < monto:
+                raise ValueError(f"Saldo insuficiente: tiene ${origen[1]:.2f}, necesita ${monto:.2f}")
+
+            # ATOMICIDAD: ambas operaciones o ninguna
+            conn.execute("UPDATE cuentas SET saldo = saldo - ? WHERE id=?", (monto, origen[0]))
+            conn.execute("UPDATE cuentas SET saldo = saldo + ? WHERE id=?", (monto, destino[0]))
+            conn.execute(
+                "INSERT INTO transacciones(cuenta_origen,cuenta_destino,tipo,monto,descripcion) VALUES(?,?,?,?,?)",
+                (origen[0], destino[0], 'TRANSFERENCIA', monto, descripcion)
+            )
+
+        return {'estado': 'EXITOSA', 'monto': monto, 'desde': cuenta_origen, 'hacia': cuenta_destino}
+
+    except ValueError as e:
+        return {'estado': 'RECHAZADA', 'motivo': str(e)}
+
+# Probar transferencias
+print("=== TRANSFERENCIAS ===")
+ops = [
+    ('AHO-001', 'AHO-002', 500.00, 'Pago renta'),
+    ('AHO-002', 'COR-001', 2000.00, 'Excede saldo — debe fallar'),
+    ('COR-001', 'AHO-001', 1000.00, 'Devolución'),
+]
+for origen, destino, monto, desc in ops:
+    r = transferir(conn, origen, destino, monto, desc)
+    print(f"  {desc}: {r['estado']}")
+
+# Ver estado actual
+print("\n=== SALDOS ACTUALIZADOS ===")
+print(pd.read_sql("SELECT numero, tipo, saldo FROM cuentas", conn))</code></pre>
+      </div>
+    </div>
+
+    <div class="lab-step">
+      <h5>Paso 3 — Análisis del historial transaccional</h5>
+      <div style="position:relative;">
+        <button class="copy-btn btn btn-secondary" onclick="copyCode(this)">📋 Copiar</button>
+        <pre class="code-block"><code class="language-python">import matplotlib.pyplot as plt
+
+# Historial de transacciones
+df_tx = pd.read_sql("""
+    SELECT t.id, t.tipo, t.monto, t.descripcion, t.fecha,
+           co.numero AS origen, cd.numero AS destino
+    FROM transacciones t
+    LEFT JOIN cuentas co ON t.cuenta_origen = co.id
+    LEFT JOIN cuentas cd ON t.cuenta_destino = cd.id
+    ORDER BY t.fecha
+""", conn)
+print("=== HISTORIAL DE TRANSACCIONES ===")
+print(df_tx.to_string(index=False))
+
+# Estadísticas OLTP
+print(f"\n=== KPIs OLTP ===")
+print(f"Total transacciones: {len(df_tx)}")
+print(f"Monto total procesado: ${df_tx['monto'].sum():,.2f}")
+print(f"Monto promedio: ${df_tx['monto'].mean():,.2f}")
+
+conn.close()
+print("\n✅ Conexión cerrada. DURABILIDAD: los datos persisten en banco_oltp.db")</code></pre>
+      </div>
+    </div>
+
+    <div class="section-card" style="border-color:rgba(230,126,34,0.4);">
+      <div class="section-title"><i class="bi bi-pencil-fill"></i> Ejercicios</div>
+      <ol class="small">
+        <li class="mb-2"><strong>Integridad referencial:</strong> Intenta insertar una transacción con un ID de cuenta que no existe. ¿Qué sucede? ¿Qué propiedad ACID protege esto?</li>
+        <li class="mb-2"><strong>Depósito y Retiro:</strong> Implementa las funciones <code>depositar(conn, cuenta, monto)</code> y <code>retirar(conn, cuenta, monto)</code> con validaciones ACID completas.</li>
+        <li class="mb-2"><strong>Carga masiva:</strong> Genera 10.000 transacciones aleatorias usando un bucle. Mide cuánto tarda (time.time()). ¿Cuántas transacciones por segundo procesas?</li>
+        <li class="mb-2"><strong>Concurrencia simulada:</strong> Usa threading para simular 3 "cajeros" realizando transferencias simultáneas. ¿Las propiedades ACID protegen la integridad del saldo?</li>
+      </ol>
+    </div>
+    <div class="section-card" style="border-color:rgba(39,174,96,0.4);">
+      <div class="section-title" style="color:#27ae60;"><i class="bi bi-check-circle-fill"></i> Entrega</div>
+      <p class="small mb-0">Sube a <strong>Moodle</strong>: notebook con los 3 pasos + 4 ejercicios + análisis de transacciones por segundo vs sistemas reales (Visa: 24.000 tx/seg).</p>
+    </div>
+    <div class="d-flex justify-content-between mt-3">
+      <a href="page.html" class="btn btn-outline-secondary btn-sm"><i class="bi bi-arrow-left me-1"></i> Material Sem. 05</a>
+      <a href="../week06/page.html" class="btn btn-outline-warning btn-sm">Semana 06 <i class="bi bi-arrow-right ms-1"></i></a>
+    </div>
+  </main>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/highlight.min.js"></script>
+<script src="../../assets/js/nav.js"></script>
+<script>hljs.highlightAll(); function copyCode(btn){const code=btn.nextElementSibling.querySelector('code').innerText;navigator.clipboard.writeText(code).then(()=>{btn.textContent='✅ Copiado';setTimeout(()=>btn.textContent='📋 Copiar',2000);});}</script>
+</body>
+</html>
